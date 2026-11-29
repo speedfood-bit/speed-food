@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPEED FOOD — Delivery Partner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-slate-50 text-slate-900 font-['Plus_Jakarta_Sans'] pb-12">
+
+  <header class="bg-gradient-to-r from-[#0F172A] to-rose-600 text-white px-4 py-4 flex justify-between items-center">
+    <div><h1 class="font-extrabold text-lg">SPEED <span class="text-pink-200">FOOD</span> • Rider</h1><p id="riderBadge" class="text-xs text-pink-100">Not signed in</p></div>
+    <div class="flex gap-2"><a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">Home</a><button id="logoutBtn" onclick="doLogout()" class="hidden px-3 py-1.5 rounded-xl bg-[#0F172A] text-xs font-bold">Logout</button></div>
+  </header>
+
+  <section id="authSec" class="max-w-md mx-auto mt-10 px-4">
+    <form onsubmit="submitAuth(event)" class="bg-white p-6 rounded-3xl shadow-lg border space-y-3">
+      <h2 id="aTitle" class="font-extrabold text-xl">Delivery Partner Sign In</h2>
+      <p id="aErr" class="hidden text-xs text-red-600 bg-red-50 p-2 rounded-xl"></p>
+      <input id="rName" placeholder="Full Name" class="hidden w-full px-3 py-2.5 rounded-xl border text-sm"/>
+      <input id="rEmail" type="email" required placeholder="Email" class="w-full px-3 py-2.5 rounded-xl border text-sm"/>
+      <input id="rPass" type="password" required minlength="6" placeholder="Password" class="w-full px-3 py-2.5 rounded-xl border text-sm"/>
+      <button class="w-full py-3 rounded-xl bg-rose-600 text-white font-bold text-sm">Continue</button>
+      <button type="button" onclick="toggleMode()" id="mBtn" class="w-full text-xs text-rose-600 font-bold">Register as Delivery Partner</button>
+    </form>
+  </section>
+
+  <main id="dashSec" class="hidden max-w-4xl mx-auto px-4 pt-6 space-y-6">
+    <div class="grid grid-cols-2 gap-4">
+      <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Completed Trips</p><p id="tripCount" class="text-2xl font-extrabold">0</p></div>
+      <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Estimated Earnings</p><p id="earnTotal" class="text-2xl font-extrabold text-emerald-600">৳0</p></div>
+    </div>
+    <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold">📍 Available Pickup Requests</h3><div id="availList" class="space-y-3 text-sm"></div></div>
+    <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold">🛵 My Deliveries</h3><div id="myDeliveries" class="space-y-3 text-sm"></div></div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, updateDoc, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCwBCPQqsSrOxFeJxuhEgU7aEctKxU7DUc",
+      authDomain: "speed-food-d516d.firebaseapp.com",
+      projectId: "speed-food-d516d",
+      storageBucket: "speed-food-d516d.firebasestorage.app",
+      messagingSenderId: "323024738823",
+      appId: "1:323024738823:web:7a94852517bd3ed94d68a2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app), db = getFirestore(app);
+    let user = null, isSignup = false;
+
+    onAuthStateChanged(auth, (u) => {
+      user = u;
+      document.getElementById('authSec').classList.toggle('hidden', !!u);
+      document.getElementById('dashSec').classList.toggle('hidden', !u);
+      document.getElementById('logoutBtn').classList.toggle('hidden', !u);
+      if (!u) return;
+      document.getElementById('riderBadge').innerText = `Delivery ID: ${u.uid.slice(0,8).toUpperCase()}`;
+
+      onSnapshot(query(collection(db, 'orders'), where('status', '==', 'ready_for_pickup')), (snap) => {
+        document.getElementById('availList').innerHTML = snap.docs.map(d => {
+          const o = d.data();
+          return `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-100 flex justify-between items-center"><div><p class="font-bold">${o.orderNumber} • ${o.deliveryAddress}</p><p class="text-xs text-slate-600">Total: ৳${o.totalAmount}</p></div><button onclick="claim('${d.id}')" class="px-4 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold">Accept</button></div>`;
+        }).join('') || '<p class="text-xs text-slate-400">No ready pickups right now.</p>';
+      });
+
+      onSnapshot(query(collection(db, 'orders'), where('deliveryPartnerId', '==', u.uid)), (snap) => {
+        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const done = list.filter(o => o.status === 'delivered').length;
+        document.getElementById('tripCount').innerText = done;
+        document.getElementById('earnTotal').innerText = '৳' + (done * 60);
+        document.getElementById('myDeliveries').innerHTML = list.map(o => `
+          <div class="p-4 rounded-2xl bg-slate-50 border flex flex-wrap justify-between items-center gap-2">
+            <div><span class="text-xs font-bold text-rose-600">${o.orderNumber} • ${o.status.toUpperCase()}</span><p class="font-bold text-xs">${o.deliveryAddress}</p></div>
+            <div class="flex gap-2">
+              <button onclick="upd('${o.id}','picked_up')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">Picked Up</button>
+              <button onclick="upd('${o.id}','delivered')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Delivered</button>
+            </div>
+          </div>`).join('') || '<p class="text-xs text-slate-400">No assigned deliveries.</p>';
+      });
+    });
+
+    window.toggleMode = () => { isSignup = !isSignup; document.getElementById('aTitle').innerText = isSignup ? 'Rider Registration' : 'Delivery Partner Sign In'; document.getElementById('rName').classList.toggle('hidden', !isSignup); document.getElementById('mBtn').innerText = isSignup ? 'Already registered? Sign In' : 'Register as Delivery Partner'; };
+    window.submitAuth = async (e) => {
+      e.preventDefault();
+      try {
+        if (isSignup) {
+          const cred = await createUserWithEmailAndPassword(auth, document.getElementById('rEmail').value, document.getElementById('rPass').value);
+          await setDoc(doc(db, 'users', cred.user.uid), { uid: cred.user.uid, fullName: document.getElementById('rName').value || 'Rider', email: document.getElementById('rEmail').value, role: 'delivery', isVerified: false, isActive: true, createdAt: new Date().toISOString() });
+        } else await signInWithEmailAndPassword(auth, document.getElementById('rEmail').value, document.getElementById('rPass').value);
+      } catch (ex) { document.getElementById('aErr').innerText = ex.message; document.getElementById('aErr').classList.remove('hidden'); }
+    };
+    window.doLogout = () => signOut(auth);
+    window.claim = (id) => updateDoc(doc(db, 'orders', id), { deliveryPartnerId: user.uid, status: 'assigned_to_rider' });
+    window.upd = (id, status) => updateDoc(doc(db, 'orders', id), { status });
+  </script>
+</body>
+</html>

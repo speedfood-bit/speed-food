@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPEED FOOD — Super Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-slate-50 text-slate-900 font-['Plus_Jakarta_Sans'] pb-12">
+
+  <header class="bg-[#0F172A] text-white px-4 py-4 flex justify-between items-center">
+    <h1 class="font-extrabold text-lg">SPEED <span class="text-pink-500">FOOD</span> • Super Admin</h1>
+    <div class="flex gap-2"><a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold">Storefront</a><button id="logoutBtn" onclick="doLogout()" class="hidden px-3 py-1.5 rounded-xl bg-rose-600 text-xs font-bold">Logout</button></div>
+  </header>
+
+  <section id="authSec" class="max-w-md mx-auto mt-10 px-4">
+    <form onsubmit="submitAuth(event)" class="bg-white p-6 rounded-3xl shadow-lg border space-y-3">
+      <h2 class="font-extrabold text-xl">Admin Login</h2>
+      <p id="aErr" class="hidden text-xs text-red-600 bg-red-50 p-2 rounded-xl"></p>
+      <input id="adEmail" type="email" required placeholder="Admin Email" class="w-full px-3 py-2.5 rounded-xl border text-sm"/>
+      <input id="adPass" type="password" required placeholder="Password" class="w-full px-3 py-2.5 rounded-xl border text-sm"/>
+      <button class="w-full py-3 rounded-xl bg-[#0F172A] text-white font-bold text-sm">Sign In</button>
+    </form>
+  </section>
+
+  <div id="deniedSec" class="hidden max-w-md mx-auto mt-10 bg-rose-50 border border-rose-200 p-6 rounded-3xl text-center space-y-2">
+    <h3 class="font-extrabold text-rose-700">Access Denied</h3>
+    <p class="text-xs text-rose-600">Only users with <b>role: "admin"</b> in Firestore can access this dashboard.</p>
+  </div>
+
+  <main id="dashSec" class="hidden max-w-7xl mx-auto px-4 pt-6 space-y-6">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Total Users</p><p id="cUsers" class="text-2xl font-extrabold">0</p></div>
+      <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Total Shops</p><p id="cShops" class="text-2xl font-extrabold">0</p></div>
+      <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Total Orders</p><p id="cOrders" class="text-2xl font-extrabold text-rose-600">0</p></div>
+      <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Gross Revenue</p><p id="cRev" class="text-2xl font-extrabold text-emerald-600">৳0</p></div>
+    </div>
+
+    <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold">👥 Users, Sellers & Delivery Approvals</h3><div id="usersList" class="space-y-2 text-sm"></div></div>
+    <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold">📦 Platform Orders</h3><div id="ordersList" class="space-y-2 text-sm"></div></div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, updateDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCwBCPQqsSrOxFeJxuhEgU7aEctKxU7DUc",
+      authDomain: "speed-food-d516d.firebaseapp.com",
+      projectId: "speed-food-d516d",
+      storageBucket: "speed-food-d516d.firebasestorage.app",
+      messagingSenderId: "323024738823",
+      appId: "1:323024738823:web:7a94852517bd3ed94d68a2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app), db = getFirestore(app);
+
+    onAuthStateChanged(auth, async (u) => {
+      document.getElementById('authSec').classList.toggle('hidden', !!u);
+      document.getElementById('logoutBtn').classList.toggle('hidden', !u);
+      document.getElementById('deniedSec').classList.add('hidden');
+      document.getElementById('dashSec').classList.add('hidden');
+      if (!u) return;
+
+      const snap = await getDoc(doc(db, 'users', u.uid));
+      if (!snap.exists() || snap.data().role !== 'admin') { document.getElementById('deniedSec').classList.remove('hidden'); return; }
+      document.getElementById('dashSec').classList.remove('hidden');
+
+      onSnapshot(collection(db, 'users'), (s) => {
+        document.getElementById('cUsers').innerText = s.size;
+        document.getElementById('usersList').innerHTML = s.docs.map(d => {
+          const x = d.data();
+          return `<div class="p-3 rounded-2xl bg-slate-50 border flex flex-wrap justify-between items-center gap-2"><div><p class="font-bold">${x.fullName} (${x.role})</p><p class="text-xs text-slate-500">${x.email}</p></div><div class="flex gap-2"><button onclick="tog('${d.id}','isVerified',${!x.isVerified})" class="px-3 py-1 rounded-lg text-xs font-bold ${x.isVerified?'bg-emerald-600 text-white':'bg-amber-500 text-white'}">${x.isVerified?'Verified':'Approve'}</button><button onclick="tog('${d.id}','isActive',${!x.isActive})" class="px-3 py-1 rounded-lg text-xs font-bold ${x.isActive!==false?'bg-slate-200':'bg-red-600 text-white'}">${x.isActive!==false?'Suspend':'Activate'}</button></div></div>`;
+        }).join('');
+      });
+
+      onSnapshot(collection(db, 'shops'), (s) => document.getElementById('cShops').innerText = s.size);
+      onSnapshot(collection(db, 'orders'), (s) => {
+        document.getElementById('cOrders').innerText = s.size;
+        document.getElementById('cRev').innerText = '৳' + s.docs.reduce((sum,d)=> sum + (d.data().totalAmount||0), 0);
+        document.getElementById('ordersList').innerHTML = s.docs.map(d => {
+          const o = d.data();
+          return `<div class="p-3 rounded-2xl bg-slate-50 border flex justify-between items-center"><div><span class="font-bold text-rose-600">${o.orderNumber}</span> • ৳${o.totalAmount} (${o.status})</div><button onclick="cancelOrd('${d.id}')" class="px-3 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold">Cancel</button></div>`;
+        }).join('');
+      });
+    });
+
+    window.submitAuth = async (e) => {
+      e.preventDefault();
+      try { await signInWithEmailAndPassword(auth, document.getElementById('adEmail').value, document.getElementById('adPass').value); }
+      catch (ex) { document.getElementById('aErr').innerText = ex.message; document.getElementById('aErr').classList.remove('hidden'); }
+    };
+    window.doLogout = () => signOut(auth);
+    window.tog = (id, field, val) => updateDoc(doc(db, 'users', id), { [field]: val });
+    window.cancelOrd = (id) => updateDoc(doc(db, 'orders', id), { status: 'cancelled' });
+  </script>
+</body>
+</html>

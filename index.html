@@ -3,794 +3,268 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPEED FOOD — Fast Delivery • Fresh Food • Better Life</title>
+  <title>SPEED FOOD — Fast Delivery • Fresh Food</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              red: '#E11D48',
-              crimson: '#EF233C',
-              pink: '#EC4899',
-              navy: '#0F172A',
-              navyLight: '#1E293B',
-            },
-          },
-          boxShadow: {
-            soft: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
-            glow: '0 12px 32px -8px rgba(225, 29, 72, 0.35)',
-          },
-        },
-      },
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: { brand: { red: '#E11D48', pink: '#EC4899', navy: '#0F172A' } },
+          boxShadow: { soft: '0 10px 30px -10px rgba(15, 23, 42, 0.08)', glow: '0 12px 32px -8px rgba(225, 29, 72, 0.35)' }
+        }
+      }
     };
   </script>
-  <style>
-    @keyframes scooterRide {
-      0%, 100% { transform: translateX(0px) translateY(0px); }
-      50% { transform: translateX(6px) translateY(-2px); }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-scooter { animation: scooterRide 1.3s ease-in-out infinite; }
-    .animate-fade-up { animation: fadeUp 0.45s ease-out forwards; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
 </head>
-<body class="bg-slate-50 text-brand-navy font-sans antialiased pb-20 md:pb-8">
+<body class="bg-slate-50 text-brand-navy font-sans pb-20 md:pb-10">
 
-  <!-- BRANDED SPLASH SCREEN -->
-  <div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-brand-navy transition-opacity duration-500">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(225,29,72,0.3),transparent_50%),radial-gradient(circle_at_bottom_left,rgba(236,72,153,0.22),transparent_50%)]"></div>
-    <div class="relative flex flex-col items-center text-center px-6 animate-fade-up">
-      <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-brand-red via-brand-crimson to-brand-pink p-3 shadow-glow animate-scooter">
-        <svg viewBox="0 0 64 64" fill="none" class="w-full h-full">
-          <path d="M4 26H16" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
-          <path d="M7 33H14" stroke="#FBCFE8" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
-          <rect x="15" y="19" width="15" height="12" rx="3" fill="#FFFFFF"/>
-          <path d="M19 25H26" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M16 36H34L42 24H48L53 38H44" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M22 36C22 31 28 31 32 36H45" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
-          <path d="M42 20H49" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="21" cy="44" r="6" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5"/>
-          <circle cx="47" cy="44" r="6" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5"/>
-        </svg>
-      </div>
-      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-white">
-        SPEED <span class="text-brand-pink">FOOD</span>
-      </h1>
-      <p class="mt-1.5 text-xs sm:text-sm font-medium text-slate-300 tracking-wide">
-        Fast Delivery • Fresh Food • Better Life
-      </p>
-      <div class="mt-7 w-48 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-        <div id="splashBar" class="h-full bg-gradient-to-r from-brand-red to-brand-pink rounded-full transition-all duration-1000 w-1/4"></div>
-      </div>
+  <div id="splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-brand-navy text-white transition-opacity duration-500">
+    <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-brand-red to-brand-pink p-3 shadow-glow animate-bounce">
+      <svg viewBox="0 0 64 64" fill="none" class="w-full h-full">
+        <path d="M4 26H16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <rect x="15" y="19" width="15" height="12" rx="3" fill="#fff"/>
+        <path d="M16 36H34L42 24H48L53 38H44" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="21" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/>
+        <circle cx="47" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/>
+      </svg>
     </div>
+    <h1 class="mt-4 text-3xl font-extrabold">SPEED <span class="text-brand-pink">FOOD</span></h1>
+    <p class="text-xs text-slate-300 mt-1">Fast Delivery • Fresh Food • Better Life</p>
   </div>
 
-  <!-- TOP ROLE SWITCHER BAR -->
-  <div class="bg-brand-navy text-white text-xs py-2 px-4 border-b border-white/10">
+  <div class="bg-brand-navy text-white text-xs py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <p class="text-pink-200 font-medium">
-        ⚡ Promo Code: <span class="font-extrabold text-white bg-white/10 px-2 py-0.5 rounded">SPEED20</span> (20% UI Demo Discount)
-      </p>
-      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
-        <span class="text-slate-400 hidden sm:inline">Switch Role View:</span>
-        <button onclick="switchRole('customer')" id="roleBtn-customer" class="role-btn px-2.5 py-1 rounded-lg font-bold bg-brand-red text-white">Customer</button>
-        <button onclick="switchRole('seller')" id="roleBtn-seller" class="role-btn px-2.5 py-1 rounded-lg font-semibold text-slate-300 hover:bg-white/10">Seller</button>
-        <button onclick="switchRole('delivery')" id="roleBtn-delivery" class="role-btn px-2.5 py-1 rounded-lg font-semibold text-slate-300 hover:bg-white/10">Delivery</button>
-        <button onclick="switchRole('admin')" id="roleBtn-admin" class="role-btn px-2.5 py-1 rounded-lg font-semibold text-slate-300 hover:bg-white/10">Super Admin</button>
+      <span class="text-pink-200">⚡ Promo: <b class="text-white">SPEED20</b> (20% Off)</span>
+      <div class="flex items-center gap-3 font-semibold">
+        <a href="seller.html" class="hover:text-brand-pink">Seller Portal</a>
+        <a href="delivery.html" class="hover:text-brand-pink">Delivery Partner</a>
+        <a href="admin.html" class="text-brand-pink hover:underline">Super Admin</a>
       </div>
     </div>
   </div>
 
-  <!-- STICKY HEADER -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <!-- Logo -->
-      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchRole('customer')">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-red to-brand-pink p-1.5 shadow-glow">
-          <svg viewBox="0 0 64 64" fill="none" class="w-full h-full">
-            <path d="M4 26H16" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-            <rect x="15" y="19" width="15" height="12" rx="3" fill="#FFFFFF"/>
-            <path d="M16 36H34L42 24H48L53 38H44" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="21" cy="44" r="6" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5"/>
-            <circle cx="47" cy="44" r="6" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5"/>
-          </svg>
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-red to-brand-pink p-1.5 shadow-glow">
+          <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="19" width="15" height="12" rx="3" fill="#fff"/><path d="M16 36H34L42 24H48L53 38H44" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="21" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/><circle cx="47" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/></svg>
         </div>
-        <div class="leading-none">
-          <div class="font-extrabold text-lg sm:text-xl tracking-tight text-brand-navy">
-            SPEED <span class="text-brand-red">FOOD</span>
-          </div>
-          <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">Fast Delivery • Fresh Food</p>
-        </div>
-      </div>
-
-      <!-- Location -->
-      <button onclick="toggleLocation()" class="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-full bg-rose-50 hover:bg-rose-100 text-xs font-bold text-brand-navy transition">
-        <span class="text-brand-red">📍</span>
-        <span id="locationText">Banani Road 11, Dhaka</span>
-        <span class="text-slate-400">▼</span>
-      </button>
-
-      <!-- Search -->
-      <div class="hidden md:flex flex-1 max-w-md relative">
-        <input
-          id="searchInput"
-          type="text"
-          oninput="renderMarketplace()"
-          placeholder="Search restaurants, biryani, burgers, groceries..."
-          class="w-full pl-10 pr-4 py-2.5 rounded-full bg-slate-100 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-red/30 border border-transparent focus:border-brand-red transition"
-        />
-        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
-      </div>
-
-      <!-- Right Buttons -->
+        <span class="font-extrabold text-lg">SPEED <span class="text-brand-red">FOOD</span></span>
+      </a>
+      <input id="searchBox" oninput="renderAll()" placeholder="Search food, shops, groceries..." class="hidden md:block flex-1 max-w-md px-4 py-2 rounded-full bg-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/30"/>
       <div class="flex items-center gap-2">
-        <button onclick="openAuthModal()" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 text-xs sm:text-sm font-bold hover:border-brand-navy transition">
-          👤 Sign In
+        <button id="ordersBtn" onclick="openOrders()" class="hidden px-3 py-2 rounded-full bg-slate-100 text-xs font-bold">📦 Orders</button>
+        <button id="authBtn" onclick="openAuth()" class="px-3.5 py-2 rounded-full border border-slate-200 text-xs font-bold">👤 Sign In</button>
+        <button id="logoutBtn" onclick="doLogout()" class="hidden px-3 py-2 rounded-full border border-rose-200 text-brand-red text-xs font-bold">Logout</button>
+        <button onclick="toggleCart(true)" class="px-4 py-2 rounded-full bg-gradient-to-r from-brand-red to-brand-pink text-white text-xs font-bold shadow-glow">
+          🛒 <span id="cartCount">0</span>
         </button>
-        <button onclick="toggleCart(true)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-brand-red to-brand-pink text-white text-xs sm:text-sm font-bold shadow-glow hover:opacity-95 transition">
-          🛒 <span class="hidden sm:inline">Cart</span>
-          <span id="cartBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-brand-navy text-white font-extrabold">0</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Search -->
-    <div class="md:hidden px-4 pb-3">
-      <div class="relative">
-        <input
-          id="mobileSearchInput"
-          type="text"
-          oninput="syncSearch(this.value)"
-          placeholder="Search food, grocery, shops..."
-          class="w-full pl-9 pr-4 py-2 rounded-full bg-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/30"
-        />
-        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
       </div>
     </div>
   </header>
 
-  <!-- ==================== 1. CUSTOMER PORTAL ==================== -->
-  <main id="view-customer" class="role-view max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-9">
-
-    <!-- Hero Banner -->
-    <section class="relative overflow-hidden rounded-3xl bg-brand-navy text-white p-6 sm:p-10 shadow-soft">
-      <div class="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/95 to-brand-red/85"></div>
-      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="max-w-2xl space-y-4">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-pink-200 text-xs font-semibold">
-            ⚡ Express Delivery in 20–30 Mins
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
-            Craving Hot Meals or <span class="text-brand-pink">Fresh Groceries?</span>
-          </h2>
-          <p class="text-slate-300 text-sm sm:text-base">
-            Order from top-rated restaurants, fast food hubs, meat & fish markets, and supermarkets with live scooter tracking.
-          </p>
-
-          <!-- Food / Grocery Switcher -->
-          <div class="inline-flex p-1.5 rounded-2xl bg-white/10 backdrop-blur-md gap-1">
-            <button onclick="setGroup('all')" id="grp-all" class="grp-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-navy transition">All Stores</button>
-            <button onclick="setGroup('food')" id="grp-food" class="grp-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition">🍽️ Food Delivery</button>
-            <button onclick="setGroup('grocery')" id="grp-grocery" class="grp-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition">🛒 Grocery Mart</button>
-          </div>
-        </div>
-
-        <!-- Quick Live Order Status Card -->
-        <div id="liveTrackerMini" class="hidden bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:w-80 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-pink-200 uppercase">Live Order Tracking</span>
-            <span id="trackerOrderNo" class="text-xs font-bold bg-brand-red px-2 py-0.5 rounded-full">#SF-000</span>
-          </div>
-          <p id="trackerStatusText" class="text-sm font-bold">Order Placed • Waiting for Seller</p>
-          <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
-            <div id="trackerProgress" class="bg-brand-pink h-full w-1/4 transition-all duration-500"></div>
-          </div>
-          <button onclick="advanceDemoOrderStatus()" class="text-[11px] underline text-pink-200 hover:text-white">
-            Simulate Next Order Stage →
-          </button>
-        </div>
+  <main class="max-w-7xl mx-auto px-4 pt-6 space-y-8">
+    <section class="rounded-3xl bg-gradient-to-r from-brand-navy via-brand-navy to-brand-red text-white p-6 sm:p-10 shadow-soft space-y-4">
+      <span id="userWelcome" class="inline-block px-3 py-1 rounded-full bg-white/10 text-pink-200 text-xs font-semibold">⚡ Fast Delivery in 20-30 Mins</span>
+      <h2 class="text-3xl sm:text-5xl font-extrabold">Hot Meals & <span class="text-brand-pink">Fresh Groceries</span></h2>
+      <div class="inline-flex p-1 rounded-2xl bg-white/10 gap-1">
+        <button onclick="setGroup('all')" id="g-all" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-brand-navy">All</button>
+        <button onclick="setGroup('food')" id="g-food" class="px-4 py-2 rounded-xl text-xs font-bold text-white">🍽️ Food</button>
+        <button onclick="setGroup('grocery')" id="g-grocery" class="px-4 py-2 rounded-xl text-xs font-bold text-white">🛒 Grocery</button>
       </div>
     </section>
 
-    <!-- 10 Marketplace Categories -->
-    <section class="space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg sm:text-xl font-extrabold text-brand-navy">Explore Marketplace Categories</h3>
-        <button onclick="setCategory('all')" class="text-xs font-bold text-brand-red hover:underline">Show All</button>
-      </div>
-      <div id="categoryList" class="flex gap-3 overflow-x-auto pb-2 no-scrollbar"></div>
+    <section class="space-y-3">
+      <div class="flex justify-between items-center"><h3 class="font-extrabold text-lg">Categories</h3><button onclick="setCat('all')" class="text-xs font-bold text-brand-red">Show All</button></div>
+      <div id="catRow" class="flex gap-3 overflow-x-auto pb-2"></div>
     </section>
 
-    <!-- Featured Shops -->
-    <section class="space-y-4">
-      <div>
-        <h3 class="text-lg sm:text-xl font-extrabold text-brand-navy">Popular Restaurants & Stores</h3>
-        <p class="text-xs text-slate-500">Multi-vendor shops with verified Seller IDs</p>
-      </div>
-      <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-    </section>
-
-    <!-- Trending Products -->
-    <section class="space-y-4">
-      <h3 class="text-lg sm:text-xl font-extrabold text-brand-navy">Top Food & Grocery Picks</h3>
-      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </section>
+    <section class="space-y-3"><h3 class="font-extrabold text-lg">Shops & Restaurants</h3><div id="shopsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div></section>
+    <section class="space-y-3"><h3 class="font-extrabold text-lg">Menu & Grocery Items</h3><div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div></section>
   </main>
 
-  <!-- ==================== 2. SELLER PORTAL PREVIEW ==================== -->
-  <section id="view-seller" class="role-view hidden max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-6 animate-fade-up">
-    <div class="flex flex-wrap items-center justify-between gap-4 bg-brand-navy text-white p-6 rounded-3xl">
-      <div>
-        <span class="text-xs font-bold text-brand-pink uppercase">Seller ID: SELLER-1001</span>
-        <h2 class="text-2xl font-extrabold mt-1">Sultan’s Royal Kitchen — Seller Dashboard</h2>
-        <p class="text-xs text-slate-300 mt-1">Manage menu items, incoming orders, commissions & payouts</p>
-      </div>
-      <div class="flex items-center gap-3">
-        <span class="px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">● Store Open</span>
-        <button onclick="switchRole('customer')" class="px-4 py-2 rounded-xl bg-white text-brand-navy text-xs font-bold">Back to Storefront</button>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-soft">
-        <p class="text-xs text-slate-500 font-semibold">Today's Sales</p>
-        <p class="text-2xl font-extrabold text-brand-navy mt-1">৳18,450</p>
-      </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-soft">
-        <p class="text-xs text-slate-500 font-semibold">Active Orders</p>
-        <p class="text-2xl font-extrabold text-brand-red mt-1">7 Orders</p>
-      </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-soft">
-        <p class="text-xs text-slate-500 font-semibold">Platform Commission (15%)</p>
-        <p class="text-2xl font-extrabold text-slate-700 mt-1">৳2,767</p>
-      </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-soft">
-        <p class="text-xs text-slate-500 font-semibold">Withdrawable Balance</p>
-        <p class="text-2xl font-extrabold text-emerald-600 mt-1">৳15,683</p>
-      </div>
-    </div>
-
-    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-soft space-y-4">
-      <h3 class="font-extrabold text-lg">Incoming Order Queue (Sample)</h3>
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
-        <div>
-          <span class="text-xs font-bold text-brand-red">#SF-9482 • Cash on Delivery</span>
-          <h4 class="font-bold text-brand-navy">2x Royal Mutton Kacchi Platter</h4>
-          <p class="text-xs text-slate-500">Customer: Arif Hossain • Banani Road 11</p>
-        </div>
-        <div class="flex gap-2">
-          <button onclick="alert('Order marked Preparing! Synced to Customer & Delivery Rider.')" class="px-4 py-2 rounded-xl bg-brand-red text-white text-xs font-bold">Accept & Prepare</button>
-          <button onclick="alert('Order Rejected in Demo Mode')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold">Reject</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 3. DELIVERY PARTNER PREVIEW ==================== -->
-  <section id="view-delivery" class="role-view hidden max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-6 animate-fade-up">
-    <div class="bg-gradient-to-r from-brand-navy to-brand-red text-white p-6 rounded-3xl flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <span class="text-xs font-bold text-pink-200 uppercase">Delivery ID: RIDER-402</span>
-        <h2 class="text-2xl font-extrabold mt-1">Delivery Partner Dashboard</h2>
-        <p class="text-xs text-pink-100 mt-1">Online Status • Nearby Pickup Requests • Daily Earnings</p>
-      </div>
-      <div class="flex items-center gap-3">
-        <button id="riderOnlineBtn" onclick="toggleRiderOnline()" class="px-4 py-2 rounded-full bg-emerald-500 text-white text-xs font-bold">● Online & Ready</button>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-soft">
-        <p class="text-xs text-slate-500">Today's Earnings</p>
-        <p class="text-2xl font-extrabold text-brand-navy mt-1">৳1,240</p>
-      </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-soft">
-        <p class="text-xs text-slate-500">Completed Trips</p>
-        <p class="text-2xl font-extrabold text-brand-red mt-1">14 Deliveries</p>
-      </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-soft">
-        <p class="text-xs text-slate-500">Rider Rating</p>
-        <p class="text-2xl font-extrabold text-amber-500 mt-1">★ 4.95</p>
-      </div>
-    </div>
-
-    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-soft space-y-3">
-      <h3 class="font-extrabold text-lg">Nearby Delivery Request</h3>
-      <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <span class="text-xs font-bold text-brand-red">Pickup: Flame & Crust Burgers (0.8 km away)</span>
-          <p class="text-sm font-bold text-brand-navy">Drop-off: Gulshan 2, Road 45 • Earning: ৳85</p>
-        </div>
-        <div class="flex gap-2">
-          <button onclick="alert('Delivery Accepted! Navigation ready when Google Maps API key is connected.')" class="px-5 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-red transition">Accept Delivery</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 4. SUPER ADMIN PREVIEW ==================== -->
-  <section id="view-admin" class="role-view hidden max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-6 animate-fade-up">
-    <div class="bg-brand-navy text-white p-6 rounded-3xl flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <span class="text-xs font-bold text-brand-pink uppercase">Super Admin Control Center</span>
-        <h2 class="text-2xl font-extrabold mt-1">SPEED FOOD Platform Overview</h2>
-        <p class="text-xs text-slate-300 mt-1">Full control over customers, sellers, riders, commissions, and payments</p>
-      </div>
-      <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold">Sandbox Mode Active</span>
-    </div>
-
-    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-soft">
-        <p class="text-xs text-slate-500">Total Customers</p>
-        <p class="text-xl font-extrabold mt-1">12,480</p>
-      </div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-soft">
-        <p class="text-xs text-slate-500">Verified Shops</p>
-        <p class="text-xl font-extrabold mt-1">342</p>
-      </div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-soft">
-        <p class="text-xs text-slate-500">Delivery Partners</p>
-        <p class="text-xl font-extrabold mt-1">580</p>
-      </div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-soft">
-        <p class="text-xs text-slate-500">Total Orders</p>
-        <p class="text-xl font-extrabold text-brand-red mt-1">48,920</p>
-      </div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-soft">
-        <p class="text-xs text-slate-500">Platform Revenue</p>
-        <p class="text-xl font-extrabold text-emerald-600 mt-1">৳2.4M</p>
-      </div>
-    </div>
-
-    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-soft space-y-4">
-      <h3 class="font-extrabold text-lg">Pending Seller & Rider Approvals</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="p-4 rounded-2xl bg-slate-50 flex items-center justify-between">
-          <div>
-            <p class="font-bold text-sm">GreenMart Organic Shop</p>
-            <p class="text-xs text-slate-500">Seller ID: SELLER-1099 • Grocery</p>
-          </div>
-          <button onclick="this.innerText='Approved ✓'; this.classList.add('bg-emerald-600')" class="px-3 py-1.5 rounded-xl bg-brand-navy text-white text-xs font-bold">Approve</button>
-        </div>
-        <div class="p-4 rounded-2xl bg-slate-50 flex items-center justify-between">
-          <div>
-            <p class="font-bold text-sm">Rakibul Islam (Bike)</p>
-            <p class="text-xs text-slate-500">Delivery ID: RIDER-512 • Dhaka North</p>
-          </div>
-          <button onclick="this.innerText='Verified ✓'; this.classList.add('bg-emerald-600')" class="px-3 py-1.5 rounded-xl bg-brand-navy text-white text-xs font-bold">Verify</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CART DRAWER -->
   <div id="cartDrawer" class="hidden fixed inset-0 z-50 flex justify-end bg-brand-navy/50 backdrop-blur-sm">
-    <div class="w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
-      <div class="px-6 py-4 bg-brand-navy text-white flex items-center justify-between">
-        <h3 class="font-bold text-lg">🛒 Your Cart (<span id="drawerCount">0</span>)</h3>
-        <button onclick="toggleCart(false)" class="p-1.5 rounded-full hover:bg-white/10">✕</button>
-      </div>
-
-      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
-
-      <div id="cartFooter" class="hidden p-5 border-t border-slate-100 bg-slate-50 space-y-3">
-        <!-- Coupon -->
+    <div class="w-full max-w-md bg-white h-full flex flex-col">
+      <div class="px-5 py-4 bg-brand-navy text-white flex justify-between items-center"><h3 class="font-bold">🛒 Cart</h3><button onclick="toggleCart(false)">✕</button></div>
+      <div id="cartList" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div id="cartFoot" class="hidden p-5 border-t bg-slate-50 space-y-3">
+        <input id="addrInput" value="Banani Road 11, Dhaka" placeholder="Delivery Address" class="w-full px-3 py-2 text-xs rounded-xl border"/>
         <div class="flex gap-2">
-          <input id="couponInput" type="text" placeholder="Coupon code (Try: SPEED20)" class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-brand-red" />
-          <button onclick="applyCoupon()" class="px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-red transition">Apply</button>
+          <input id="couponInput" placeholder="Coupon: SPEED20" class="flex-1 px-3 py-2 text-xs rounded-xl border"/>
+          <button onclick="applyCoupon()" class="px-3 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold">Apply</button>
         </div>
-        <p id="couponMsg" class="text-xs hidden"></p>
-
-        <!-- Payment Method -->
-        <div>
-          <p class="text-xs font-bold text-slate-600 mb-1.5">Payment Method</p>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <label class="flex items-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-white cursor-pointer">
-              <input type="radio" name="payMethod" value="cod" checked onchange="onPayMethodChange(this.value)" /> Cash on Delivery
-            </label>
-            <label class="flex items-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-white cursor-pointer">
-              <input type="radio" name="payMethod" value="bkash" onchange="onPayMethodChange(this.value)" /> bKash (Sandbox)
-            </label>
-            <label class="flex items-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-white cursor-pointer">
-              <input type="radio" name="payMethod" value="nagad" onchange="onPayMethodChange(this.value)" /> Nagad (Sandbox)
-            </label>
-            <label class="flex items-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-white cursor-pointer">
-              <input type="radio" name="payMethod" value="sslcommerz" onchange="onPayMethodChange(this.value)" /> SSLCommerz
-            </label>
-          </div>
-          <p id="sandboxWarning" class="hidden mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px]">
-            ⚠️ Sandbox Notice: Online payments (bKash/Nagad/SSLCommerz) require official merchant API keys and server-side callback verification before live transactions.
-          </p>
-        </div>
-
-        <div class="space-y-1 text-sm pt-2 border-t border-slate-200">
-          <div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="cartSubtotal">৳0</span></div>
-          <div class="flex justify-between text-slate-600"><span>Delivery Fee</span><span>৳40</span></div>
-          <div id="discountRow" class="hidden flex justify-between text-emerald-600 font-semibold"><span>Discount</span><span id="cartDiscount">-৳0</span></div>
-          <div class="flex justify-between font-extrabold text-brand-navy text-base pt-1"><span>Total</span><span id="cartTotal">৳0</span></div>
-        </div>
-
-        <button onclick="placeDemoOrder()" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-red to-brand-pink text-white font-bold text-sm shadow-glow hover:opacity-95 transition">
-          Confirm Order
-        </button>
+        <select id="paySelect" class="w-full px-3 py-2 text-xs rounded-xl border bg-white">
+          <option value="cod">Cash on Delivery (Real Order)</option>
+          <option value="bkash">bKash (Sandbox - Needs Merchant API)</option>
+          <option value="nagad">Nagad (Sandbox - Needs Merchant API)</option>
+          <option value="sslcommerz">SSLCommerz (Sandbox)</option>
+        </select>
+        <div class="flex justify-between font-extrabold text-sm"><span>Total (incl. ৳40 delivery)</span><span id="cartTotal">৳0</span></div>
+        <button onclick="checkout()" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-red to-brand-pink text-white font-bold text-sm shadow-glow">Confirm Order</button>
       </div>
     </div>
   </div>
 
-  <!-- AUTH MODAL -->
-  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl animate-fade-up">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg text-brand-navy">Sign In to SPEED FOOD</h3>
-        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-brand-navy">✕</button>
-      </div>
-      <p class="text-xs text-slate-500">Connect Firebase Auth in production for secure multi-role login.</p>
-      <input type="email" placeholder="Email address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-      <input type="password" placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-      <button onclick="closeAuthModal(); alert('UI Demo Login Preview! Connect Firebase Auth for real sessions.');" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-red to-brand-pink text-white font-bold text-sm shadow-glow">
-        Continue
-      </button>
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/60 p-4">
+    <form onsubmit="submitAuth(event)" class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-3">
+      <div class="flex justify-between items-center"><h3 id="authTitle" class="font-extrabold text-lg">Customer Sign In</h3><button type="button" onclick="closeAuth()">✕</button></div>
+      <p id="authErr" class="hidden text-xs text-red-600 bg-red-50 p-2 rounded-xl"></p>
+      <input id="aName" placeholder="Full Name" class="hidden w-full px-3 py-2 rounded-xl border text-sm"/>
+      <input id="aEmail" type="email" required placeholder="Email" class="w-full px-3 py-2 rounded-xl border text-sm"/>
+      <input id="aPass" type="password" required minlength="6" placeholder="Password (6+ chars)" class="w-full px-3 py-2 rounded-xl border text-sm"/>
+      <button type="submit" class="w-full py-3 rounded-xl bg-brand-red text-white font-bold text-sm">Continue</button>
+      <p class="text-xs text-center"><button type="button" onclick="toggleMode()" id="modeBtn" class="text-brand-red font-bold">New user? Create Account</button></p>
+    </form>
+  </div>
+
+  <div id="ordersModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/60 p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[80vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-brand-navy text-white flex justify-between"><h3 class="font-bold">📦 My Live Orders</h3><button onclick="closeOrders()">✕</button></div>
+      <div id="ordersBody" class="p-5 overflow-y-auto space-y-3 text-sm"></div>
     </div>
   </div>
 
-  <!-- MOBILE BOTTOM NAVIGATION -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-6 py-2.5 flex items-center justify-between text-[11px] font-bold text-slate-500">
-    <button onclick="switchRole('customer'); setGroup('all')" class="flex flex-col items-center gap-0.5 text-brand-red">
-      <span class="text-lg">🏠</span><span>Home</span>
-    </button>
-    <button onclick="switchRole('customer'); setGroup('grocery')" class="flex flex-col items-center gap-0.5">
-      <span class="text-lg">🛒</span><span>Grocery</span>
-    </button>
-    <button onclick="toggleCart(true)" class="flex flex-col items-center gap-0.5">
-      <span class="text-lg">🛍️</span><span>Cart (<span id="mobileCartCount">0</span>)</span>
-    </button>
-    <button onclick="switchRole('seller')" class="flex flex-col items-center gap-0.5">
-      <span class="text-lg">🏪</span><span>Seller</span>
-    </button>
-  </nav>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, addDoc, collection, query, where, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  <script>
-    // Splash screen transition
-    window.addEventListener('DOMContentLoaded', () => {
-      setTimeout(() => {
-        document.getElementById('splashBar').style.width = '100%';
-      }, 150);
-      setTimeout(() => {
-        const splash = document.getElementById('splashScreen');
-        splash.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => splash.remove(), 500);
-      }, 1300);
+    const firebaseConfig = {
+      apiKey: "AIzaSyCwBCPQqsSrOxFeJxuhEgU7aEctKxU7DUc",
+      authDomain: "speed-food-d516d.firebaseapp.com",
+      projectId: "speed-food-d516d",
+      storageBucket: "speed-food-d516d.firebasestorage.app",
+      messagingSenderId: "323024738823",
+      appId: "1:323024738823:web:7a94852517bd3ed94d68a2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app), db = getFirestore(app);
+
+    setTimeout(() => { document.getElementById('splash').style.opacity = '0'; setTimeout(() => document.getElementById('splash').remove(), 400); }, 900);
+
+    const CATS = [
+      ['restaurants','Restaurants','🍽️'],['fast-food','Fast Food','🍟'],['pizza-burgers','Pizza & Burgers','🍕'],
+      ['traditional-food','Traditional Food','🍛'],['grocery-stores','Grocery Stores','🛒'],['fruits-vegetables','Fruits & Veg','🥑'],
+      ['meat-fish','Meat & Fish','🥩'],['bakery-sweets','Bakery & Sweets','🥐'],['beverages','Beverages','🧋'],['general-shops','General Shops','🏪']
+    ];
+    const FALLBACK_SHOPS = [
+      { id:'s1', sellerId:'sample-seller', name:"Sultan's Royal Kitchen", group:'food', category:'restaurants', address:'Banani, Dhaka', banner:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80', isOpen:true },
+      { id:'s2', sellerId:'sample-seller', name:'FreshBasket SuperMart', group:'grocery', category:'grocery-stores', address:'Gulshan, Dhaka', banner:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&q=80', isOpen:true }
+    ];
+    const FALLBACK_PRODUCTS = [
+      { id:'p1', sellerId:'sample-seller', shopName:"Sultan's Royal Kitchen", name:'Royal Mutton Kacchi', group:'food', category:'traditional-food', price:430, img:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80' },
+      { id:'p2', sellerId:'sample-seller', shopName:'FreshBasket SuperMart', name:'Organic Avocados (500g)', group:'grocery', category:'fruits-vegetables', price:299, img:'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&q=80' }
+    ];
+
+    let shops = [...FALLBACK_SHOPS], products = [...FALLBACK_PRODUCTS];
+    let group = 'all', cat = 'all', cart = [], discount = 0, isSignup = false, user = null, profile = null;
+
+    async function loadCatalog() {
+      try {
+        const sSnap = await getDocs(collection(db, 'shops'));
+        if (!sSnap.empty) shops = sSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const pSnap = await getDocs(collection(db, 'products'));
+        if (!pSnap.empty) products = pSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch (e) {}
+      renderAll();
+    }
+
+    onAuthStateChanged(auth, async (u) => {
+      user = u;
+      if (u) {
+        const snap = await getDoc(doc(db, 'users', u.uid));
+        profile = snap.exists() ? snap.data() : { fullName: u.email.split('@')[0], role: 'customer' };
+        document.getElementById('authBtn').innerText = '👋 ' + profile.fullName;
+        document.getElementById('logoutBtn').classList.remove('hidden');
+        document.getElementById('ordersBtn').classList.remove('hidden');
+        document.getElementById('userWelcome').innerText = `Welcome, ${profile.fullName}`;
+        onSnapshot(query(collection(db, 'orders'), where('customerId', '==', u.uid)), (snap) => {
+          const list = snap.docs.map(d => d.data()).sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||''));
+          document.getElementById('ordersBody').innerHTML = list.length ? list.map(o => `
+            <div class="p-3 rounded-2xl bg-slate-50 border space-y-1">
+              <div class="flex justify-between font-bold"><span class="text-brand-red">${o.orderNumber}</span><span class="uppercase text-xs bg-brand-navy text-white px-2 py-0.5 rounded-full">${o.status}</span></div>
+              <p class="text-xs text-slate-600">${o.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</p>
+              <p class="text-xs font-bold">Total: ৳${o.totalAmount}</p>
+            </div>`).join('') : '<p class="text-center text-slate-500 py-6">No orders yet.</p>';
+        });
+      } else {
+        document.getElementById('authBtn').innerText = '👤 Sign In';
+        document.getElementById('logoutBtn').classList.add('hidden');
+        document.getElementById('ordersBtn').classList.add('hidden');
+      }
     });
 
-    // Marketplace Categories (All 10 required)
-    const CATEGORIES = [
-      { slug: 'restaurants', name: 'Restaurants', icon: '🍽️', bg: 'bg-rose-50' },
-      { slug: 'fast-food', name: 'Fast Food', icon: '🍟', bg: 'bg-pink-50' },
-      { slug: 'pizza-burgers', name: 'Pizza & Burgers', icon: '🍕', bg: 'bg-orange-50' },
-      { slug: 'traditional-food', name: 'Traditional Food', icon: '🍛', bg: 'bg-amber-50' },
-      { slug: 'grocery-stores', name: 'Grocery Stores', icon: '🛒', bg: 'bg-emerald-50' },
-      { slug: 'fruits-vegetables', name: 'Fruits & Veg', icon: '🥑', bg: 'bg-green-50' },
-      { slug: 'meat-fish', name: 'Meat & Fish', icon: '🥩', bg: 'bg-red-50' },
-      { slug: 'bakery-sweets', name: 'Bakery & Sweets', icon: '🥐', bg: 'bg-fuchsia-50' },
-      { slug: 'beverages', name: 'Beverages', icon: '🧋', bg: 'bg-sky-50' },
-      { slug: 'general-shops', name: 'General Shops', icon: '🏪', bg: 'bg-slate-100' },
-    ];
+    window.renderAll = () => {
+      const q = (document.getElementById('searchBox').value || '').toLowerCase();
+      document.getElementById('catRow').innerHTML = CATS.map(([s,n,ic]) => `
+        <button onclick="setCat('${s}')" class="shrink-0 w-24 p-3 rounded-2xl border bg-white text-center ${cat===s?'border-brand-red bg-rose-50':''}">
+          <div class="text-2xl mb-1">${ic}</div><div class="text-[11px] font-bold">${n}</div>
+        </button>`).join('');
 
-    const SHOPS = [
-      {
-        id: 's1', name: "Sultan's Royal Kitchen", group: 'food',
-        categories: ['restaurants', 'traditional-food'],
-        banner: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80',
-        rating: 4.9, time: '20-30 min', fee: 45, address: 'Banani Road 11, Dhaka'
-      },
-      {
-        id: 's2', name: 'Flame & Crust Burgers', group: 'food',
-        categories: ['fast-food', 'pizza-burgers'],
-        banner: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80',
-        rating: 4.7, time: '15-25 min', fee: 35, address: 'Dhanmondi 27, Dhaka'
-      },
-      {
-        id: 's3', name: 'FreshBasket SuperMart', group: 'grocery',
-        categories: ['grocery-stores', 'fruits-vegetables', 'meat-fish', 'beverages', 'general-shops'],
-        banner: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&q=80',
-        rating: 4.8, time: '25-35 min', fee: 30, address: 'Gulshan Avenue, Dhaka'
-      },
-      {
-        id: 's4', name: 'Velvet Oven & Patisserie', group: 'food',
-        categories: ['bakery-sweets', 'beverages'],
-        banner: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80',
-        rating: 4.8, time: '20-30 min', fee: 40, address: 'Uttara Sector 7, Dhaka'
-      }
-    ];
+      document.getElementById('shopsGrid').innerHTML = shops
+        .filter(s => (group==='all'||s.group===group) && (cat==='all'||s.category===cat) && s.name.toLowerCase().includes(q))
+        .map(s => `<div class="bg-white rounded-3xl overflow-hidden shadow-soft border"><img src="${s.banner||'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500'}" class="h-36 w-full object-cover"/><div class="p-4"><h4 class="font-bold truncate">${s.name}</h4><p class="text-xs text-slate-500">${s.address}</p><span class="text-xs font-bold ${s.isOpen!==false?'text-emerald-600':'text-red-500'}">${s.isOpen!==false?'● Open':'● Closed'}</span></div></div>`).join('');
 
-    const PRODUCTS = [
-      { id: 'p1', shop: "Sultan's Royal Kitchen", name: 'Royal Mutton Kacchi Platter', group: 'food', category: 'traditional-food', price: 490, discountPrice: 430, img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80', desc: 'Aromatic basmati rice with tender mutton & saffron.' },
-      { id: 'p2', shop: 'Flame & Crust Burgers', name: 'Double Smash Cheese Burger', group: 'food', category: 'pizza-burgers', price: 380, discountPrice: 320, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80', desc: 'Double beef patty, cheddar cheese & house sauce.' },
-      { id: 'p3', shop: 'FreshBasket SuperMart', name: 'Organic Hass Avocados (500g)', group: 'grocery', category: 'fruits-vegetables', price: 350, discountPrice: 299, img: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&q=80', desc: 'Handpicked ripe organic avocados.' },
-      { id: 'p4', shop: 'FreshBasket SuperMart', name: 'Fresh Atlantic Salmon (500g)', group: 'grocery', category: 'meat-fish', price: 1250, discountPrice: 1120, img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&q=80', desc: 'Chilled vacuum-packed premium salmon fillet.' },
-      { id: 'p5', shop: 'Velvet Oven & Patisserie', name: 'Belgian Chocolate Croissants', group: 'food', category: 'bakery-sweets', price: 420, discountPrice: null, img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=80', desc: 'Box of 4 flaky dark chocolate croissants.' },
-      { id: 'p6', shop: 'Flame & Crust Burgers', name: 'Wood-Fired Pepperoni Pizza', group: 'food', category: 'pizza-burgers', price: 780, discountPrice: 690, img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=80', desc: '12-inch stone-baked pizza with spicy pepperoni.' }
-    ];
+      document.getElementById('productsGrid').innerHTML = products
+        .filter(p => (group==='all'||p.group===group) && (cat==='all'||p.category===cat) && p.name.toLowerCase().includes(q))
+        .map(p => `<div class="bg-white rounded-3xl p-4 shadow-soft border flex gap-3 items-center"><img src="${p.img||'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300'}" class="w-20 h-20 rounded-2xl object-cover"/><div class="flex-1 min-w-0"><p class="text-[11px] font-bold text-brand-pink truncate">${p.shopName||'SPEED FOOD Shop'}</p><h4 class="font-bold text-sm truncate">${p.name}</h4><div class="flex justify-between items-center mt-2"><span class="font-extrabold text-brand-red">৳${p.price}</span><button onclick="addCart('${p.id}')" class="px-3 py-1 rounded-xl bg-brand-navy text-white text-xs font-bold">+ Add</button></div></div></div>`).join('');
+    };
 
-    let activeGroup = 'all';
-    let activeCategory = 'all';
-    let cart = [];
-    let discountPercent = 0;
-    let demoOrderStage = 0;
-    const ORDER_STAGES = [
-      { text: 'Order Placed • Waiting for Seller', width: '20%' },
-      { text: 'Accepted by Seller • Preparing Food', width: '45%' },
-      { text: 'Rider Assigned • Picking up order', width: '70%' },
-      { text: 'On the Way • Rider near your location', width: '90%' },
-      { text: 'Delivered • Enjoy your meal! 🎉', width: '100%' }
-    ];
+    window.setGroup = (g) => { group = g; cat = 'all'; ['all','food','grocery'].forEach(x => document.getElementById('g-'+x).className = x===g ? 'px-4 py-2 rounded-xl text-xs font-bold bg-white text-brand-navy' : 'px-4 py-2 rounded-xl text-xs font-bold text-white'); renderAll(); };
+    window.setCat = (c) => { cat = cat===c?'all':c; renderAll(); };
+    window.toggleCart = (o) => document.getElementById('cartDrawer').classList.toggle('hidden', !o);
+    window.addCart = (id) => { const p = products.find(x => x.id === id); const ex = cart.find(i => i.p.id === id); if (ex) ex.qty++; else cart.push({ p, qty: 1 }); drawCart(); };
+    window.qty = (id, d) => { cart = cart.map(i => i.p.id===id ? {...i, qty:i.qty+d} : i).filter(i => i.qty>0); drawCart(); };
+    window.applyCoupon = () => { discount = document.getElementById('couponInput').value.trim().toUpperCase()==='SPEED20' ? 20 : 0; drawCart(); };
 
-    function renderCategories() {
-      const el = document.getElementById('categoryList');
-      el.innerHTML = CATEGORIES.map(c => {
-        const selected = activeCategory === c.slug;
-        return `
-          <button onclick="setCategory('${c.slug}')" class="shrink-0 flex flex-col items-center justify-center w-28 p-3.5 rounded-2xl border transition ${selected ? 'border-brand-red bg-rose-50 shadow-sm' : 'border-slate-100 bg-white hover:border-slate-200 shadow-soft'}">
-            <span class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl mb-2 ${c.bg}">${c.icon}</span>
-            <span class="text-xs font-bold text-brand-navy text-center leading-tight">${c.name}</span>
-          </button>
-        `;
-      }).join('');
+    function drawCart() {
+      document.getElementById('cartCount').innerText = cart.reduce((s,i)=>s+i.qty,0);
+      const foot = document.getElementById('cartFoot');
+      if (!cart.length) { foot.classList.add('hidden'); document.getElementById('cartList').innerHTML = '<p class="text-center text-slate-400 py-10">Cart is empty</p>'; return; }
+      foot.classList.remove('hidden');
+      document.getElementById('cartList').innerHTML = cart.map(({p,qty}) => `<div class="flex justify-between items-center p-3 rounded-2xl bg-slate-50 border"><div><p class="font-bold text-sm">${p.name}</p><p class="text-xs text-brand-red font-bold">৳${p.price*qty}</p></div><div class="flex gap-2 items-center"><button onclick="qty('${p.id}',-1)" class="px-2 bg-white border rounded">-</button><span class="text-xs font-bold">${qty}</span><button onclick="qty('${p.id}',1)" class="px-2 bg-white border rounded">+</button></div></div>`).join('');
+      const sub = cart.reduce((s,i)=>s+i.p.price*i.qty,0);
+      document.getElementById('cartTotal').innerText = '৳' + Math.max(0, sub + 40 - Math.round(sub*discount/100));
     }
 
-    function renderMarketplace() {
-      const q = (document.getElementById('searchInput').value || '').toLowerCase();
-
-      const filteredShops = SHOPS.filter(s => {
-        const gOk = activeGroup === 'all' || s.group === activeGroup;
-        const cOk = activeCategory === 'all' || s.categories.includes(activeCategory);
-        const sOk = s.name.toLowerCase().includes(q) || s.address.toLowerCase().includes(q);
-        return gOk && cOk && sOk;
+    window.checkout = async () => {
+      if (!user) { toggleCart(false); return openAuth(); }
+      const pm = document.getElementById('paySelect').value;
+      if (pm !== 'cod') return alert(`${pm.toUpperCase()} is in Sandbox mode. Select Cash on Delivery for real test orders.`);
+      const sub = cart.reduce((s,i)=>s+i.p.price*i.qty,0);
+      const total = Math.max(0, sub + 40 - Math.round(sub*discount/100));
+      await addDoc(collection(db, 'orders'), {
+        orderNumber: 'SF-' + Math.floor(10000+Math.random()*90000),
+        customerId: user.uid, customerName: profile.fullName, sellerId: cart[0].p.sellerId || 'sample-seller',
+        items: cart.map(i => ({ id: i.p.id, name: i.p.name, price: i.p.price, qty: i.qty })),
+        totalAmount: total, paymentMethod: 'cod', paymentStatus: 'unpaid', status: 'placed',
+        deliveryAddress: document.getElementById('addrInput').value, createdAt: new Date().toISOString()
       });
+      cart = []; discount = 0; drawCart(); toggleCart(false); openOrders();
+    };
 
-      const shopGrid = document.getElementById('shopGrid');
-      shopGrid.innerHTML = filteredShops.length === 0
-        ? `<div class="col-span-full bg-white p-8 rounded-3xl text-center border border-slate-100"><p class="font-bold">No shops found matching your filter.</p></div>`
-        : filteredShops.map(s => `
-          <div class="group bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-soft hover:-translate-y-1 transition duration-300">
-            <div class="relative h-40 overflow-hidden">
-              <img src="${s.banner}" alt="${s.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"/>
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-navy/85 text-white text-[10px] font-bold uppercase">${s.group}</span>
-              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white text-brand-navy text-xs font-bold shadow">⏱ ${s.time}</span>
-            </div>
-            <div class="p-4 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="font-bold text-brand-navy truncate">${s.name}</h4>
-                <span class="px-2 py-0.5 rounded-lg bg-rose-50 text-brand-red text-xs font-bold">★ ${s.rating}</span>
-              </div>
-              <p class="text-xs text-slate-500 truncate">${s.address}</p>
-              <div class="pt-2 border-t border-slate-100 flex justify-between text-xs">
-                <span class="text-slate-600">Delivery: ৳${s.fee}</span>
-                <span class="text-emerald-600 font-bold">● Open Now</span>
-              </div>
-            </div>
-          </div>
-        `).join('');
+    window.openAuth = () => document.getElementById('authModal').classList.remove('hidden');
+    window.closeAuth = () => document.getElementById('authModal').classList.add('hidden');
+    window.toggleMode = () => { isSignup = !isSignup; document.getElementById('authTitle').innerText = isSignup ? 'Create Customer Account' : 'Customer Sign In'; document.getElementById('aName').classList.toggle('hidden', !isSignup); document.getElementById('modeBtn').innerText = isSignup ? 'Already have account? Sign In' : 'New user? Create Account'; };
+    window.submitAuth = async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('authErr'); err.classList.add('hidden');
+      try {
+        if (isSignup) {
+          const cred = await createUserWithEmailAndPassword(auth, document.getElementById('aEmail').value, document.getElementById('aPass').value);
+          await setDoc(doc(db, 'users', cred.user.uid), { uid: cred.user.uid, fullName: document.getElementById('aName').value || 'Customer', email: document.getElementById('aEmail').value, role: 'customer', isVerified: true, isActive: true, createdAt: new Date().toISOString() });
+        } else await signInWithEmailAndPassword(auth, document.getElementById('aEmail').value, document.getElementById('aPass').value);
+        closeAuth();
+      } catch (ex) { err.innerText = ex.message; err.classList.remove('hidden'); }
+    };
+    window.doLogout = () => signOut(auth);
+    window.openOrders = () => document.getElementById('ordersModal').classList.remove('hidden');
+    window.closeOrders = () => document.getElementById('ordersModal').classList.add('hidden');
 
-      const filteredProducts = PRODUCTS.filter(p => {
-        const gOk = activeGroup === 'all' || p.group === activeGroup;
-        const cOk = activeCategory === 'all' || p.category === activeCategory;
-        const sOk = p.name.toLowerCase().includes(q) || p.shop.toLowerCase().includes(q);
-        return gOk && cOk && sOk;
-      });
-
-      const productGrid = document.getElementById('productGrid');
-      productGrid.innerHTML = filteredProducts.length === 0
-        ? `<div class="col-span-full bg-white p-8 rounded-3xl text-center border border-slate-100"><p class="font-bold">No products found.</p></div>`
-        : filteredProducts.map(p => {
-          const finalPrice = p.discountPrice ?? p.price;
-          return `
-            <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-soft flex gap-4 items-center hover:border-brand-pink/40 transition">
-              <img src="${p.img}" alt="${p.name}" class="w-24 h-24 rounded-2xl object-cover shrink-0"/>
-              <div class="flex-1 min-w-0">
-                <p class="text-[11px] font-bold text-brand-pink uppercase truncate">${p.shop}</p>
-                <h4 class="font-bold text-brand-navy text-sm truncate">${p.name}</h4>
-                <p class="text-xs text-slate-500 line-clamp-2 mt-0.5">${p.desc}</p>
-                <div class="mt-3 flex items-center justify-between">
-                  <div>
-                    <span class="font-extrabold text-brand-red text-base">৳${finalPrice}</span>
-                    ${p.discountPrice ? `<span class="text-xs text-slate-400 line-through ml-1">৳${p.price}</span>` : ''}
-                  </div>
-                  <button onclick="addToCart('${p.id}')" class="px-3 py-1.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-red transition">+ Add</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-    }
-
-    function setGroup(group) {
-      activeGroup = group;
-      activeCategory = 'all';
-      document.querySelectorAll('.grp-btn').forEach(btn => {
-        btn.className = 'grp-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition';
-      });
-      const activeBtn = document.getElementById('grp-' + group);
-      activeBtn.className = group === 'all'
-        ? 'grp-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-navy transition'
-        : 'grp-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-brand-red to-brand-pink text-white transition';
-      renderCategories();
-      renderMarketplace();
-    }
-
-    function setCategory(slug) {
-      activeCategory = activeCategory === slug ? 'all' : slug;
-      renderCategories();
-      renderMarketplace();
-    }
-
-    function syncSearch(val) {
-      document.getElementById('searchInput').value = val;
-      renderMarketplace();
-    }
-
-    function addToCart(productId) {
-      const prod = PRODUCTS.find(p => p.id === productId);
-      const found = cart.find(item => item.product.id === productId);
-      if (found) found.qty += 1;
-      else cart.push({ product: prod, qty: 1 });
-      updateCartUI();
-    }
-
-    function updateQty(productId, delta) {
-      cart = cart.map(item => item.product.id === productId ? { ...item, qty: item.qty + delta } : item)
-                 .filter(item => item.qty > 0);
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const count = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById('cartBadge').innerText = count;
-      document.getElementById('drawerCount').innerText = count;
-      document.getElementById('mobileCartCount').innerText = count;
-
-      const container = document.getElementById('cartItemsContainer');
-      const footer = document.getElementById('cartFooter');
-
-      if (cart.length === 0) {
-        footer.classList.add('hidden');
-        container.innerHTML = `
-          <div class="text-center py-16">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-50 text-brand-red flex items-center justify-center text-2xl mb-3">🛍️</div>
-            <h4 class="font-bold text-brand-navy">Your cart is empty</h4>
-            <p class="text-xs text-slate-500 mt-1">Add delicious food or fresh groceries to get started.</p>
-          </div>`;
-        return;
-      }
-
-      footer.classList.remove('hidden');
-      container.innerHTML = cart.map(({ product, qty }) => {
-        const price = product.discountPrice ?? product.price;
-        return `
-          <div class="flex gap-3 p-3 rounded-2xl border border-slate-100 bg-slate-50/70">
-            <img src="${product.img}" class="w-16 h-16 rounded-xl object-cover shrink-0"/>
-            <div class="flex-1 min-w-0">
-              <p class="text-[11px] font-bold text-brand-pink truncate">${product.shop}</p>
-              <h5 class="font-bold text-sm truncate">${product.name}</h5>
-              <p class="text-sm font-extrabold text-brand-red mt-0.5">৳${price * qty}</p>
-              <div class="flex items-center gap-2 mt-1.5">
-                <button onclick="updateQty('${product.id}', -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 font-bold">-</button>
-                <span class="text-xs font-bold">${qty}</span>
-                <button onclick="updateQty('${product.id}', 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 font-bold">+</button>
-              </div>
-            </div>
-          </div>`;
-      }).join('');
-
-      const subtotal = cart.reduce((s, i) => s + (i.product.discountPrice ?? i.product.price) * i.qty, 0);
-      const discount = Math.round(subtotal * (discountPercent / 100));
-      const delivery = 40;
-      const total = Math.max(0, subtotal + delivery - discount);
-
-      document.getElementById('cartSubtotal').innerText = '৳' + subtotal;
-      document.getElementById('cartTotal').innerText = '৳' + total;
-      if (discount > 0) {
-        document.getElementById('discountRow').classList.remove('hidden');
-        document.getElementById('cartDiscount').innerText = '-৳' + discount;
-      } else {
-        document.getElementById('discountRow').classList.add('hidden');
-      }
-    }
-
-    function applyCoupon() {
-      const code = document.getElementById('couponInput').value.trim().toUpperCase();
-      const msg = document.getElementById('couponMsg');
-      msg.classList.remove('hidden');
-      if (code === 'SPEED20') {
-        discountPercent = 20;
-        msg.className = 'text-xs text-emerald-600 font-bold';
-        msg.innerText = '✓ SPEED20 applied! 20% discount active.';
-      } else {
-        discountPercent = 0;
-        msg.className = 'text-xs text-red-600 font-semibold';
-        msg.innerText = 'Invalid code. Try "SPEED20".';
-      }
-      updateCartUI();
-    }
-
-    function onPayMethodChange(method) {
-      const warn = document.getElementById('sandboxWarning');
-      if (method === 'cod') warn.classList.add('hidden');
-      else warn.classList.remove('hidden');
-    }
-
-    function placeDemoOrder() {
-      const selectedMethod = document.querySelector('input[name="payMethod"]:checked').value;
-      if (selectedMethod !== 'cod') {
-        alert(`${selectedMethod.toUpperCase()} is in Sandbox mode. Real payment cannot be processed without merchant credentials. Switch to Cash on Delivery to test the UI Order Tracker.`);
-        return;
-      }
-      const orderNum = '#SF-' + Math.floor(1000 + Math.random() * 9000);
-      document.getElementById('trackerOrderNo').innerText = orderNum;
-      demoOrderStage = 0;
-      document.getElementById('trackerStatusText').innerText = ORDER_STAGES[0].text;
-      document.getElementById('trackerProgress').style.width = ORDER_STAGES[0].width;
-      document.getElementById('liveTrackerMini').classList.remove('hidden');
-      cart = [];
-      discountPercent = 0;
-      updateCartUI();
-      toggleCart(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function advanceDemoOrderStatus() {
-      demoOrderStage = (demoOrderStage + 1) % ORDER_STAGES.length;
-      document.getElementById('trackerStatusText').innerText = ORDER_STAGES[demoOrderStage].text;
-      document.getElementById('trackerProgress').style.width = ORDER_STAGES[demoOrderStage].width;
-    }
-
-    function toggleCart(open) {
-      document.getElementById('cartDrawer').classList.toggle('hidden', !open);
-    }
-
-    function toggleLocation() {
-      const el = document.getElementById('locationText');
-      el.innerText = el.innerText.includes('Banani') ? 'Dhanmondi 27, Dhaka' : 'Banani Road 11, Dhaka';
-    }
-
-    function switchRole(role) {
-      document.querySelectorAll('.role-view').forEach(v => v.classList.add('hidden'));
-      document.getElementById('view-' + role).classList.remove('hidden');
-      document.querySelectorAll('.role-btn').forEach(b => {
-        b.className = 'role-btn px-2.5 py-1 rounded-lg font-semibold text-slate-300 hover:bg-white/10';
-      });
-      document.getElementById('roleBtn-' + role).className = 'role-btn px-2.5 py-1 rounded-lg font-bold bg-brand-red text-white';
-    }
-
-    function toggleRiderOnline() {
-      const btn = document.getElementById('riderOnlineBtn');
-      const isOnline = btn.innerText.includes('Online');
-      btn.innerText = isOnline ? '○ Offline' : '● Online & Ready';
-      btn.className = isOnline
-        ? 'px-4 py-2 rounded-full bg-slate-600 text-white text-xs font-bold'
-        : 'px-4 py-2 rounded-full bg-emerald-500 text-white text-xs font-bold';
-    }
-
-    function openAuthModal() { document.getElementById('authModal').classList.remove('hidden'); }
-    function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
-
-    // Initial Render
-    renderCategories();
-    renderMarketplace();
-    updateCartUI();
+    loadCatalog(); drawCart();
   </script>
 </body>
 </html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPEED FOOD — Seller Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-slate-50 text-slate-900 font-['Plus_Jakarta_Sans'] pb-12">
+
+  <header class="bg-[#0F172A] text-white px-4 py-4 flex items-center justify-between">
+    <div><h1 class="font-extrabold text-lg">SPEED <span class="text-pink-400">FOOD</span> • Seller Portal</h1><p id="sellerBadge" class="text-xs text-slate-300">Not signed in</p></div>
+    <div class="flex gap-2"><a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold">Storefront</a><button id="logoutBtn" onclick="doLogout()" class="hidden px-3 py-1.5 rounded-xl bg-rose-600 text-xs font-bold">Logout</button></div>
+  </header>
+
+  <section id="authSection" class="max-w-md mx-auto mt-10 px-4">
+    <form onsubmit="submitAuth(event)" class="bg-white p-6 rounded-3xl shadow-lg border space-y-3">
+      <h2 id="authTitle" class="font-extrabold text-xl">Seller Sign In</h2>
+      <p id="authErr" class="hidden text-xs text-red-600 bg-red-50 p-2 rounded-xl"></p>
+      <input id="sName" placeholder="Owner / Shop Name" class="hidden w-full px-3 py-2.5 rounded-xl border text-sm"/>
+      <input id="sEmail" type="email" required placeholder="Seller Email" class="w-full px-3 py-2.5 rounded-xl border text-sm"/>
+      <input id="sPass" type="password" required minlength="6" placeholder="Password" class="w-full px-3 py-2.5 rounded-xl border text-sm"/>
+      <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-500 text-white font-bold text-sm">Continue</button>
+      <button type="button" onclick="toggleMode()" id="modeBtn" class="w-full text-xs text-rose-600 font-bold">Register as New Seller</button>
+    </form>
+  </section>
+
+  <main id="dashSection" class="hidden max-w-6xl mx-auto px-4 pt-6 space-y-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Total Sales</p><p id="statSales" class="text-2xl font-extrabold">৳0</p></div>
+      <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Orders</p><p id="statOrders" class="text-2xl font-extrabold text-rose-600">0</p></div>
+      <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Commission (15%)</p><p id="statComm" class="text-2xl font-extrabold">৳0</p></div>
+      <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Net Earnings</p><p id="statNet" class="text-2xl font-extrabold text-emerald-600">৳0</p></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <form onsubmit="saveShop(event)" class="bg-white p-5 rounded-3xl border space-y-3">
+        <h3 class="font-extrabold text-base">🏪 Shop Profile</h3>
+        <input id="shopName" required placeholder="Shop Name" class="w-full px-3 py-2 rounded-xl border text-sm"/>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="shopGroup" class="px-3 py-2 rounded-xl border text-sm bg-white"><option value="food">Food</option><option value="grocery">Grocery</option></select>
+          <select id="shopOpen" class="px-3 py-2 rounded-xl border text-sm bg-white"><option value="true">Open</option><option value="false">Closed</option></select>
+        </div>
+        <input id="shopAddr" required placeholder="Shop Address" class="w-full px-3 py-2 rounded-xl border text-sm"/>
+        <input id="shopImg" placeholder="Banner Image URL" class="w-full px-3 py-2 rounded-xl border text-sm"/>
+        <button class="px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs font-bold">Save Shop Info</button>
+      </form>
+
+      <form onsubmit="addProduct(event)" class="bg-white p-5 rounded-3xl border space-y-3">
+        <h3 class="font-extrabold text-base">➕ Add Product / Menu Item</h3>
+        <input id="pName" required placeholder="Product Name" class="w-full px-3 py-2 rounded-xl border text-sm"/>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="pPrice" type="number" required placeholder="Price (৳)" class="px-3 py-2 rounded-xl border text-sm"/>
+          <select id="pCat" class="px-3 py-2 rounded-xl border text-sm bg-white">
+            <option value="restaurants">Restaurants</option><option value="fast-food">Fast Food</option><option value="pizza-burgers">Pizza & Burgers</option>
+            <option value="traditional-food">Traditional Food</option><option value="grocery-stores">Grocery</option><option value="fruits-vegetables">Fruits & Veg</option>
+            <option value="meat-fish">Meat & Fish</option><option value="bakery-sweets">Bakery</option><option value="beverages">Beverages</option>
+          </select>
+        </div>
+        <input id="pImg" placeholder="Product Image URL" class="w-full px-3 py-2 rounded-xl border text-sm"/>
+        <button class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Publish Product</button>
+      </form>
+    </div>
+
+    <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold text-base">📦 Incoming Orders</h3><div id="ordersList" class="space-y-3 text-sm"></div></div>
+    <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold text-base">🍔 My Products</h3><div id="productsList" class="grid sm:grid-cols-2 gap-3 text-sm"></div></div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, addDoc, deleteDoc, updateDoc, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCwBCPQqsSrOxFeJxuhEgU7aEctKxU7DUc",
+      authDomain: "speed-food-d516d.firebaseapp.com",
+      projectId: "speed-food-d516d",
+      storageBucket: "speed-food-d516d.firebasestorage.app",
+      messagingSenderId: "323024738823",
+      appId: "1:323024738823:web:7a94852517bd3ed94d68a2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app), db = getFirestore(app);
+    let user = null, isSignup = false, myShopName = 'My Shop', myShopGroup = 'food';
+
+    onAuthStateChanged(auth, async (u) => {
+      user = u;
+      document.getElementById('authSection').classList.toggle('hidden', !!u);
+      document.getElementById('dashSection').classList.toggle('hidden', !u);
+      document.getElementById('logoutBtn').classList.toggle('hidden', !u);
+      if (!u) return;
+
+      document.getElementById('sellerBadge').innerText = `Seller ID: ${u.uid.slice(0, 8).toUpperCase()}`;
+      const shopSnap = await getDoc(doc(db, 'shops', u.uid));
+      if (shopSnap.exists()) {
+        const s = shopSnap.data();
+        myShopName = s.name; myShopGroup = s.group;
+        document.getElementById('shopName').value = s.name;
+        document.getElementById('shopGroup').value = s.group;
+        document.getElementById('shopOpen').value = String(s.isOpen);
+        document.getElementById('shopAddr').value = s.address;
+        document.getElementById('shopImg').value = s.banner || '';
+      }
+
+      onSnapshot(query(collection(db, 'products'), where('sellerId', '==', u.uid)), (snap) => {
+        document.getElementById('productsList').innerHTML = snap.docs.map(d => {
+          const p = d.data();
+          return `<div class="p-3 rounded-2xl bg-slate-50 border flex justify-between items-center"><div><p class="font-bold">${p.name}</p><p class="text-xs text-rose-600 font-bold">৳${p.price}</p></div><button onclick="delProd('${d.id}')" class="text-xs text-red-600 font-bold">Delete</button></div>`;
+        }).join('') || '<p class="text-xs text-slate-400">No products yet.</p>';
+      });
+
+      onSnapshot(query(collection(db, 'orders'), where('sellerId', '==', u.uid)), (snap) => {
+        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const total = list.reduce((s,o)=> s + (o.totalAmount||0), 0);
+        const comm = Math.round(total * 0.15);
+        document.getElementById('statSales').innerText = '৳' + total;
+        document.getElementById('statOrders').innerText = list.length;
+        document.getElementById('statComm').innerText = '৳' + comm;
+        document.getElementById('statNet').innerText = '৳' + (total - comm);
+
+        document.getElementById('ordersList').innerHTML = list.map(o => `
+          <div class="p-4 rounded-2xl bg-slate-50 border flex flex-wrap justify-between items-center gap-3">
+            <div><span class="text-xs font-bold text-rose-600">${o.orderNumber} • ${o.status.toUpperCase()}</span><p class="font-bold">${o.items.map(i=>`${i.qty}x ${i.name}`).join(', ')}</p><p class="text-xs text-slate-500">Customer: ${o.customerName} • ৳${o.totalAmount}</p></div>
+            <div class="flex gap-2">
+              <button onclick="setOrd('${o.id}','preparing')" class="px-3 py-1.5 rounded-xl bg-[#0F172A] text-white text-xs font-bold">Prepare</button>
+              <button onclick="setOrd('${o.id}','ready_for_pickup')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Ready for Rider</button>
+            </div>
+          </div>`).join('') || '<p class="text-xs text-slate-400">No orders yet.</p>';
+      });
+    });
+
+    window.toggleMode = () => { isSignup = !isSignup; document.getElementById('authTitle').innerText = isSignup ? 'Seller Registration' : 'Seller Sign In'; document.getElementById('sName').classList.toggle('hidden', !isSignup); document.getElementById('modeBtn').innerText = isSignup ? 'Already registered? Sign In' : 'Register as New Seller'; };
+    window.submitAuth = async (e) => {
+      e.preventDefault();
+      try {
+        if (isSignup) {
+          const cred = await createUserWithEmailAndPassword(auth, document.getElementById('sEmail').value, document.getElementById('sPass').value);
+          await setDoc(doc(db, 'users', cred.user.uid), { uid: cred.user.uid, fullName: document.getElementById('sName').value || 'Seller', email: document.getElementById('sEmail').value, role: 'seller', isVerified: false, isActive: true, createdAt: new Date().toISOString() });
+        } else await signInWithEmailAndPassword(auth, document.getElementById('sEmail').value, document.getElementById('sPass').value);
+      } catch (ex) { document.getElementById('authErr').innerText = ex.message; document.getElementById('authErr').classList.remove('hidden'); }
+    };
+    window.doLogout = () => signOut(auth);
+    window.saveShop = async (e) => {
+      e.preventDefault();
+      myShopName = document.getElementById('shopName').value; myShopGroup = document.getElementById('shopGroup').value;
+      await setDoc(doc(db, 'shops', user.uid), { sellerId: user.uid, name: myShopName, group: myShopGroup, category: myShopGroup==='food'?'restaurants':'grocery-stores', isOpen: document.getElementById('shopOpen').value==='true', address: document.getElementById('shopAddr').value, banner: document.getElementById('shopImg').value });
+      alert('Shop saved!');
+    };
+    window.addProduct = async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, 'products'), { sellerId: user.uid, shopName: myShopName, group: myShopGroup, name: document.getElementById('pName').value, price: Number(document.getElementById('pPrice').value), category: document.getElementById('pCat').value, img: document.getElementById('pImg').value, createdAt: new Date().toISOString() });
+      document.getElementById('pName').value = ''; document.getElementById('pPrice').value = '';
+    };
+    window.delProd = (id) => deleteDoc(doc(db, 'products', id));
+    window.setOrd = (id, status) => updateDoc(doc(db, 'orders', id), { status });
+  </script>
+</body>
+</html>
