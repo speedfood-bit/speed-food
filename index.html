@@ -5,131 +5,461 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SPEED FOOD — Fast Delivery • Fresh Food</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
-          colors: { brand: { red: '#E11D48', pink: '#EC4899', navy: '#0F172A' } },
-          boxShadow: { soft: '0 10px 30px -10px rgba(15, 23, 42, 0.08)', glow: '0 12px 32px -8px rgba(225, 29, 72, 0.35)' }
-        }
-      }
+          colors: {
+            brand: {
+              red: '#E11D48',
+              crimson: '#D90429',
+              pink: '#EC4899',
+              navy: '#0F172A',
+              slate: '#1E293B',
+            },
+          },
+          boxShadow: {
+            card: '0 4px 24px -4px rgba(15, 23, 42, 0.06)',
+            float: '0 16px 40px -12px rgba(15, 23, 42, 0.16)',
+            glow: '0 10px 28px -6px rgba(225, 29, 72, 0.38)',
+          },
+        },
+      },
     };
   </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-slide-up { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
 </head>
-<body class="bg-slate-50 text-brand-navy font-sans pb-20 md:pb-10">
+<body class="bg-[#F8FAFC] text-brand-navy font-sans antialiased selection:bg-brand-red selection:text-white pb-20 md:pb-0">
 
-  <div id="splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-brand-navy text-white transition-opacity duration-500">
-    <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-brand-red to-brand-pink p-3 shadow-glow animate-bounce">
+  <!-- BRANDED SPLASH SCREEN -->
+  <div id="splash" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-brand-navy text-white transition-opacity duration-500">
+    <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-brand-red to-brand-pink p-3.5 shadow-glow">
       <svg viewBox="0 0 64 64" fill="none" class="w-full h-full">
-        <path d="M4 26H16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-        <rect x="15" y="19" width="15" height="12" rx="3" fill="#fff"/>
-        <path d="M16 36H34L42 24H48L53 38H44" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="21" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/>
-        <circle cx="47" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/>
+        <path d="M5 26H16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M8 33H14" stroke="#FBCFE8" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="16" y="18" width="15" height="13" rx="3" fill="#fff"/>
+        <path d="M17 36H35L43 24H49L54 38H45" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="22" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/>
+        <circle cx="48" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/>
       </svg>
     </div>
-    <h1 class="mt-4 text-3xl font-extrabold">SPEED <span class="text-brand-pink">FOOD</span></h1>
-    <p class="text-xs text-slate-300 mt-1">Fast Delivery • Fresh Food • Better Life</p>
+    <h1 class="mt-4 text-2xl font-extrabold tracking-tight">SPEED <span class="text-brand-pink">FOOD</span></h1>
+    <p class="mt-1 text-xs font-medium tracking-widest uppercase text-slate-400">Fast Delivery • Fresh Food</p>
   </div>
 
-  <div class="bg-brand-navy text-white text-xs py-2 px-4">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span class="text-pink-200">⚡ Promo: <b class="text-white">SPEED20</b> (20% Off)</span>
-      <div class="flex items-center gap-3 font-semibold">
-        <a href="seller.html" class="hover:text-brand-pink">Seller Portal</a>
-        <a href="delivery.html" class="hover:text-brand-pink">Delivery Partner</a>
-        <a href="admin.html" class="text-brand-pink hover:underline">Super Admin</a>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[90] px-4 py-3 rounded-2xl bg-brand-navy text-white text-xs font-semibold shadow-float flex items-center gap-2.5 animate-slide-up">
+    <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMsg">Notification</span>
+  </div>
+
+  <!-- MAIN NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+
+      <!-- Left: Brand + Location -->
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-red to-brand-pink p-1.5 shadow-glow">
+            <svg viewBox="0 0 64 64" fill="none" class="w-full h-full">
+              <rect x="15" y="19" width="15" height="12" rx="3" fill="#fff"/>
+              <path d="M16 36H34L42 24H48L53 38H44" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="21" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/>
+              <circle cx="47" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="font-extrabold text-lg tracking-tight text-brand-navy">SPEED <span class="text-brand-red">FOOD</span></span>
+          </div>
+        </a>
+
+        <!-- Location Pill -->
+        <button onclick="openAddressModal()" class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 text-xs font-semibold text-slate-700 transition">
+          <svg class="w-4 h-4 text-brand-red shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span id="navLocationLabel" class="truncate max-w-[170px]">Banani Road 11, Dhaka</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+
+      <!-- Center: Search -->
+      <div class="hidden md:flex flex-1 max-w-md relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="searchBox" oninput="renderAll()" type="text" placeholder="Search dishes, restaurants, groceries..." class="w-full pl-10 pr-4 py-2 rounded-full bg-slate-100 text-sm placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-red/25 border border-transparent focus:border-brand-red/40 transition" />
+      </div>
+
+      <!-- Right: Account & Cart -->
+      <div class="flex items-center gap-2.5">
+        <!-- Logged Out: Sign In / Sign Up -->
+        <div id="guestActions" class="flex items-center gap-2">
+          <button onclick="openAuth('login')" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition">Log in</button>
+          <button onclick="openAuth('signup')" class="hidden sm:inline-flex px-4 py-2 rounded-full bg-brand-navy text-white text-xs sm:text-sm font-bold hover:bg-brand-slate transition">Sign up</button>
+        </div>
+
+        <!-- Logged In: Account Avatar Pill -->
+        <button id="userMenuBtn" onclick="toggleAccountDrawer(true)" class="hidden items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-slate-200 hover:border-slate-300 bg-white transition">
+          <span id="navAvatar" class="w-7 h-7 rounded-full bg-gradient-to-br from-brand-red to-brand-pink text-white text-xs font-extrabold flex items-center justify-center">U</span>
+          <span id="navUserName" class="text-xs font-bold text-brand-navy max-w-[90px] truncate hidden sm:inline">Account</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <!-- Cart Button -->
+        <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-gradient-to-r from-brand-red to-brand-pink text-white text-xs sm:text-sm font-bold shadow-glow hover:opacity-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="hidden sm:inline">Basket</span>
+          <span id="cartCount" class="min-w-[20px] h-5 px-1.5 rounded-full bg-brand-navy text-white text-[11px] font-extrabold flex items-center justify-center">0</span>
+        </button>
       </div>
     </div>
-  </div>
 
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-100 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-red to-brand-pink p-1.5 shadow-glow">
-          <svg viewBox="0 0 64 64" fill="none"><rect x="15" y="19" width="15" height="12" rx="3" fill="#fff"/><path d="M16 36H34L42 24H48L53 38H44" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="21" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/><circle cx="47" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/></svg>
-        </div>
-        <span class="font-extrabold text-lg">SPEED <span class="text-brand-red">FOOD</span></span>
-      </a>
-      <input id="searchBox" oninput="renderAll()" placeholder="Search food, shops, groceries..." class="hidden md:block flex-1 max-w-md px-4 py-2 rounded-full bg-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/30"/>
-      <div class="flex items-center gap-2">
-        <button id="ordersBtn" onclick="openOrders()" class="hidden px-3 py-2 rounded-full bg-slate-100 text-xs font-bold">📦 Orders</button>
-        <button id="authBtn" onclick="openAuth()" class="px-3.5 py-2 rounded-full border border-slate-200 text-xs font-bold">👤 Sign In</button>
-        <button id="logoutBtn" onclick="doLogout()" class="hidden px-3 py-2 rounded-full border border-rose-200 text-brand-red text-xs font-bold">Logout</button>
-        <button onclick="toggleCart(true)" class="px-4 py-2 rounded-full bg-gradient-to-r from-brand-red to-brand-pink text-white text-xs font-bold shadow-glow">
-          🛒 <span id="cartCount">0</span>
-        </button>
+    <!-- Mobile Search + Location Strip -->
+    <div class="md:hidden px-4 pb-3 space-y-2">
+      <button onclick="openAddressModal()" class="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+        <svg class="w-3.5 h-3.5 text-brand-red" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+        <span id="mobileLocationLabel" class="truncate">Banani Road 11, Dhaka</span>
+        <span class="text-brand-red font-bold">Change</span>
+      </button>
+      <div class="relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="mobileSearchBox" oninput="syncSearch(this.value)" type="text" placeholder="Search food, shops, groceries..." class="w-full pl-9 pr-4 py-2 rounded-full bg-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red/25" />
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 pt-6 space-y-8">
-    <section class="rounded-3xl bg-gradient-to-r from-brand-navy via-brand-navy to-brand-red text-white p-6 sm:p-10 shadow-soft space-y-4">
-      <span id="userWelcome" class="inline-block px-3 py-1 rounded-full bg-white/10 text-pink-200 text-xs font-semibold">⚡ Fast Delivery in 20-30 Mins</span>
-      <h2 class="text-3xl sm:text-5xl font-extrabold">Hot Meals & <span class="text-brand-pink">Fresh Groceries</span></h2>
-      <div class="inline-flex p-1 rounded-2xl bg-white/10 gap-1">
-        <button onclick="setGroup('all')" id="g-all" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-brand-navy">All</button>
-        <button onclick="setGroup('food')" id="g-food" class="px-4 py-2 rounded-xl text-xs font-bold text-white">🍽️ Food</button>
-        <button onclick="setGroup('grocery')" id="g-grocery" class="px-4 py-2 rounded-xl text-xs font-bold text-white">🛒 Grocery</button>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-10">
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden rounded-3xl bg-brand-navy text-white p-6 sm:p-10 shadow-float">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(225,29,72,0.55),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(236,72,153,0.28),transparent_50%)]"></div>
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-pink-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Express Delivery • Code <strong class="text-white">SPEED20</strong> for 20% off
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
+            Fresh Meals & Groceries, <span class="text-brand-pink">Delivered Fast.</span>
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Discover top local kitchens, artisan bakeries, fresh produce, and neighborhood supermarkets right at your fingertips.
+          </p>
+
+          <!-- Mode Tabs -->
+          <div class="inline-flex p-1 rounded-2xl bg-white/10 backdrop-blur-md gap-1">
+            <button onclick="setGroup('all')" id="g-all" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-navy transition">All Stores</button>
+            <button onclick="setGroup('food')" id="g-food" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition">Food Delivery</button>
+            <button onclick="setGroup('grocery')" id="g-grocery" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition">Grocery Mart</button>
+          </div>
+        </div>
+
+        <!-- Active Order Quick Banner (Shows only when customer has an active order) -->
+        <div id="heroActiveOrder" class="hidden bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:w-80 space-y-2.5 cursor-pointer hover:bg-white/15 transition" onclick="openOrdersTab()">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-200">Active Order</span>
+            <span id="heroOrdNo" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-brand-red">#SF-000</span>
+          </div>
+          <p id="heroOrdStatus" class="text-sm font-bold text-white">Order Placed</p>
+          <p class="text-xs text-slate-300">Tap to view live order tracking →</p>
+        </div>
       </div>
     </section>
 
-    <section class="space-y-3">
-      <div class="flex justify-between items-center"><h3 class="font-extrabold text-lg">Categories</h3><button onclick="setCat('all')" class="text-xs font-bold text-brand-red">Show All</button></div>
-      <div id="catRow" class="flex gap-3 overflow-x-auto pb-2"></div>
+    <!-- CATEGORIES -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg sm:text-xl font-extrabold tracking-tight">Browse by Category</h3>
+        <button onclick="setCat('all')" class="text-xs font-bold text-brand-red hover:underline">View All</button>
+      </div>
+      <div id="catRow" class="flex gap-2.5 overflow-x-auto pb-2 no-scrollbar"></div>
     </section>
 
-    <section class="space-y-3"><h3 class="font-extrabold text-lg">Shops & Restaurants</h3><div id="shopsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div></section>
-    <section class="space-y-3"><h3 class="font-extrabold text-lg">Menu & Grocery Items</h3><div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div></section>
+    <!-- SHOPS -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold tracking-tight">Popular Kitchens & Stores</h3>
+          <p class="text-xs text-slate-500">Tap a store to view its menu & details</p>
+        </div>
+      </div>
+      <div id="shopsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="menuSectionTitle" class="text-lg sm:text-xl font-extrabold tracking-tight">Trending Dishes & Essentials</h3>
+        <button id="clearShopFilterBtn" onclick="selectShopFilter(null)" class="hidden text-xs font-bold text-brand-red hover:underline">Show All Items</button>
+      </div>
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
   </main>
 
+  <!-- PROFESSIONAL FOOTER -->
+  <footer class="mt-16 bg-brand-navy text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+      <div class="space-y-3">
+        <div class="font-extrabold text-xl text-white">SPEED <span class="text-brand-pink">FOOD</span></div>
+        <p class="text-xs text-slate-400 leading-relaxed">Fast Delivery • Fresh Food • Better Life. Connecting local restaurants, supermarkets, and riders across your city.</p>
+      </div>
+      <div class="space-y-2">
+        <h4 class="font-bold text-white text-xs uppercase tracking-wider">Marketplace</h4>
+        <ul class="space-y-1.5 text-xs text-slate-400">
+          <li><button onclick="setGroup('food'); window.scrollTo({top:0,behavior:'smooth'})" class="hover:text-white">Restaurants & Fast Food</button></li>
+          <li><button onclick="setGroup('grocery'); window.scrollTo({top:0,behavior:'smooth'})" class="hover:text-white">Grocery & Fresh Produce</button></li>
+          <li><button onclick="openOrdersTab()" class="hover:text-white">Track Your Order</button></li>
+        </ul>
+      </div>
+      <div class="space-y-2">
+        <h4 class="font-bold text-white text-xs uppercase tracking-wider">Partner With Us</h4>
+        <ul class="space-y-1.5 text-xs text-slate-400">
+          <li><a href="seller.html" class="hover:text-brand-pink transition">Merchant & Seller Portal</a></li>
+          <li><a href="delivery.html" class="hover:text-brand-pink transition">Become a Delivery Partner</a></li>
+        </ul>
+      </div>
+      <div class="space-y-2">
+        <h4 class="font-bold text-white text-xs uppercase tracking-wider">Operations</h4>
+        <ul class="space-y-1.5 text-xs text-slate-400">
+          <li><a href="admin.html" class="hover:text-white transition">Admin Console</a></li>
+          <li><span class="text-slate-500">Support: help@speedfood.app</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
+      © <span id="yr"></span> SPEED FOOD. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-6 py-2 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+    <button onclick="setGroup('all'); window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center gap-1 text-brand-red">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>Home</span>
+    </button>
+    <button onclick="setGroup('grocery'); window.scrollTo({top:280,behavior:'smooth'})" class="flex flex-col items-center gap-1 hover:text-brand-navy">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+      <span>Grocery</span>
+    </button>
+    <button onclick="openOrdersTab()" class="flex flex-col items-center gap-1 hover:text-brand-navy">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      <span>Orders</span>
+    </button>
+    <button onclick="handleMobileAccountTap()" class="flex flex-col items-center gap-1 hover:text-brand-navy">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      <span id="mobileAccLabel">Account</span>
+    </button>
+  </nav>
+
+  <!-- CART DRAWER -->
   <div id="cartDrawer" class="hidden fixed inset-0 z-50 flex justify-end bg-brand-navy/50 backdrop-blur-sm">
-    <div class="w-full max-w-md bg-white h-full flex flex-col">
-      <div class="px-5 py-4 bg-brand-navy text-white flex justify-between items-center"><h3 class="font-bold">🛒 Cart</h3><button onclick="toggleCart(false)">✕</button></div>
-      <div id="cartList" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
-      <div id="cartFoot" class="hidden p-5 border-t bg-slate-50 space-y-3">
-        <input id="addrInput" value="Banani Road 11, Dhaka" placeholder="Delivery Address" class="w-full px-3 py-2 text-xs rounded-xl border"/>
-        <div class="flex gap-2">
-          <input id="couponInput" placeholder="Coupon: SPEED20" class="flex-1 px-3 py-2 text-xs rounded-xl border"/>
-          <button onclick="applyCoupon()" class="px-3 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold">Apply</button>
+    <div class="w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
+      <div class="px-6 py-4 bg-brand-navy text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-brand-pink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <h3 class="font-bold text-base">Your Basket</h3>
         </div>
-        <select id="paySelect" class="w-full px-3 py-2 text-xs rounded-xl border bg-white">
-          <option value="cod">Cash on Delivery (Real Order)</option>
-          <option value="bkash">bKash (Sandbox - Needs Merchant API)</option>
-          <option value="nagad">Nagad (Sandbox - Needs Merchant API)</option>
-          <option value="sslcommerz">SSLCommerz (Sandbox)</option>
-        </select>
-        <div class="flex justify-between font-extrabold text-sm"><span>Total (incl. ৳40 delivery)</span><span id="cartTotal">৳0</span></div>
-        <button onclick="checkout()" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-red to-brand-pink text-white font-bold text-sm shadow-glow">Confirm Order</button>
+        <button onclick="toggleCart(false)" class="p-1.5 rounded-full hover:bg-white/10">✕</button>
+      </div>
+
+      <div id="cartList" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div id="cartFoot" class="hidden p-5 border-t border-slate-100 bg-slate-50 space-y-3">
+        <div>
+          <label class="text-[11px] font-bold uppercase text-slate-500">Deliver To</label>
+          <input id="addrInput" value="Banani Road 11, Dhaka" class="mt-1 w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-brand-red" />
+        </div>
+        <div class="flex gap-2">
+          <input id="couponInput" placeholder="Promo code (e.g. SPEED20)" class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-brand-red" />
+          <button onclick="applyCoupon()" class="px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-red transition">Apply</button>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold uppercase text-slate-500">Payment Method</label>
+          <select id="paySelect" onchange="checkPayMethod(this.value)" class="mt-1 w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none">
+            <option value="cod">Cash on Delivery</option>
+            <option value="bkash">bKash (Merchant Activation Pending)</option>
+            <option value="nagad">Nagad (Merchant Activation Pending)</option>
+            <option value="sslcommerz">Cards / SSLCommerz (Pending)</option>
+          </select>
+          <p id="payNotice" class="hidden mt-1.5 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-2">
+            Online payment gateways require official merchant verification. Please use Cash on Delivery to place your order right now.
+          </p>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 space-y-1 text-xs">
+          <div class="flex justify-between text-slate-500"><span>Subtotal</span><span id="cartSub">৳0</span></div>
+          <div class="flex justify-between text-slate-500"><span>Delivery Fee</span><span>৳40</span></div>
+          <div id="cartDiscRow" class="hidden flex justify-between text-emerald-600 font-semibold"><span>Promo Discount</span><span id="cartDisc">-৳0</span></div>
+          <div class="flex justify-between text-sm font-extrabold text-brand-navy pt-1"><span>Total</span><span id="cartTotal">৳0</span></div>
+        </div>
+
+        <button id="placeOrderBtn" onclick="checkout()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-red to-brand-pink text-white font-bold text-sm shadow-glow hover:opacity-95 transition">
+          Place Order
+        </button>
       </div>
     </div>
   </div>
 
-  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/60 p-4">
-    <form onsubmit="submitAuth(event)" class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-3">
-      <div class="flex justify-between items-center"><h3 id="authTitle" class="font-extrabold text-lg">Customer Sign In</h3><button type="button" onclick="closeAuth()">✕</button></div>
-      <p id="authErr" class="hidden text-xs text-red-600 bg-red-50 p-2 rounded-xl"></p>
-      <input id="aName" placeholder="Full Name" class="hidden w-full px-3 py-2 rounded-xl border text-sm"/>
-      <input id="aEmail" type="email" required placeholder="Email" class="w-full px-3 py-2 rounded-xl border text-sm"/>
-      <input id="aPass" type="password" required minlength="6" placeholder="Password (6+ chars)" class="w-full px-3 py-2 rounded-xl border text-sm"/>
-      <button type="submit" class="w-full py-3 rounded-xl bg-brand-red text-white font-bold text-sm">Continue</button>
-      <p class="text-xs text-center"><button type="button" onclick="toggleMode()" id="modeBtn" class="text-brand-red font-bold">New user? Create Account</button></p>
-    </form>
+  <!-- PROFESSIONAL AUTH MODAL -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl animate-slide-up">
+      <!-- Branded Top -->
+      <div class="bg-brand-navy px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-lg">SPEED <span class="text-brand-pink">FOOD</span></h3>
+          <p class="text-xs text-slate-300">Fast Delivery • Fresh Food</p>
+        </div>
+        <button type="button" onclick="closeAuth()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <!-- Login / Sign Up Tabs -->
+      <div class="px-6 pt-5">
+        <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 text-xs font-bold">
+          <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-xl bg-white text-brand-navy shadow-sm transition">Log in</button>
+          <button type="button" id="tabSignup" onclick="switchAuthTab('signup')" class="py-2 rounded-xl text-slate-500 hover:text-brand-navy transition">Create Account</button>
+        </div>
+      </div>
+
+      <form onsubmit="submitAuth(event)" class="p-6 space-y-3.5">
+        <p id="authErr" class="hidden text-xs text-red-600 bg-red-50 border border-red-100 p-3 rounded-xl font-medium"></p>
+
+        <div id="signupOnlyFields" class="hidden space-y-3">
+          <div>
+            <label class="text-xs font-bold text-slate-600">Full Name</label>
+            <input id="aName" type="text" placeholder="e.g. Arif Hossain" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-red" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Mobile Number</label>
+            <input id="aPhone" type="tel" placeholder="017XXXXXXXX" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-red" />
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-slate-600">Email Address</label>
+          <input id="aEmail" type="email" required placeholder="name@example.com" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-red" />
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center">
+            <label class="text-xs font-bold text-slate-600">Password</label>
+            <button type="button" onclick="handleResetPassword()" class="text-[11px] font-bold text-brand-red hover:underline">Forgot password?</button>
+          </div>
+          <div class="relative mt-1">
+            <input id="aPass" type="password" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-3.5 py-2.5 pr-11 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-red" />
+            <button type="button" onclick="togglePassVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button id="authSubmitBtn" type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-brand-red to-brand-pink text-white font-bold text-sm shadow-glow hover:opacity-95 transition">
+          Log in to Account
+        </button>
+      </form>
+    </div>
   </div>
 
-  <div id="ordersModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/60 p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[80vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 bg-brand-navy text-white flex justify-between"><h3 class="font-bold">📦 My Live Orders</h3><button onclick="closeOrders()">✕</button></div>
-      <div id="ordersBody" class="p-5 overflow-y-auto space-y-3 text-sm"></div>
+  <!-- PROFESSIONAL ACCOUNT & PROFILE DRAWER -->
+  <div id="accountDrawer" class="hidden fixed inset-0 z-50 flex justify-end bg-brand-navy/50 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
+      <!-- Top Profile Card -->
+      <div class="bg-brand-navy text-white p-6 space-y-4">
+        <div class="flex justify-between items-start">
+          <div class="flex items-center gap-3.5">
+            <div id="drawerAvatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-red to-brand-pink text-white text-xl font-extrabold flex items-center justify-center shadow-glow">U</div>
+            <div>
+              <h3 id="drawerName" class="font-extrabold text-lg leading-tight">Customer</h3>
+              <p id="drawerEmail" class="text-xs text-slate-300">email@example.com</p>
+              <span id="drawerCustomerId" class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold tracking-wider text-pink-200">ID: SF-000000</span>
+            </div>
+          </div>
+          <button onclick="toggleAccountDrawer(false)" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs">✕</button>
+        </div>
+
+        <!-- Drawer Section Tabs -->
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-white/10 text-xs font-bold">
+          <button onclick="switchAccountTab('profile')" id="accTab-profile" class="py-1.5 rounded-lg bg-white text-brand-navy">Profile</button>
+          <button onclick="switchAccountTab('addresses')" id="accTab-addresses" class="py-1.5 rounded-lg text-slate-200">Addresses</button>
+          <button onclick="switchAccountTab('orders')" id="accTab-orders" class="py-1.5 rounded-lg text-slate-200">My Orders</button>
+        </div>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-6">
+        <!-- Profile Tab -->
+        <form id="accPane-profile" onsubmit="saveProfile(event)" class="space-y-4">
+          <h4 class="font-extrabold text-sm text-brand-navy">Personal Information</h4>
+          <div>
+            <label class="text-xs font-bold text-slate-500">Full Name</label>
+            <input id="profName" required class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-red" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-500">Phone Number</label>
+            <input id="profPhone" placeholder="017XXXXXXXX" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-red" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-500">Customer ID</label>
+            <input id="profCid" disabled class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-100 bg-slate-50 text-slate-500 text-xs font-mono" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-red transition">Save Changes</button>
+        </form>
+
+        <!-- Addresses Tab -->
+        <div id="accPane-addresses" class="hidden space-y-4">
+          <h4 class="font-extrabold text-sm text-brand-navy">Saved Delivery Addresses</h4>
+          <div id="savedAddressList" class="space-y-2.5"></div>
+          <form onsubmit="addNewAddress(event)" class="pt-3 border-t border-slate-100 space-y-2.5">
+            <p class="text-xs font-bold text-slate-600">Add New Address</p>
+            <select id="newAddrLabel" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+              <option value="Home">Home</option>
+              <option value="Work">Work</option>
+              <option value="Other">Other</option>
+            </select>
+            <input id="newAddrText" required placeholder="House, Road, Area (e.g. House 14, Gulshan 2)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-red text-white text-xs font-bold">Save Address</button>
+          </form>
+        </div>
+
+        <!-- Orders Tab (With Live Status Stepper) -->
+        <div id="accPane-orders" class="hidden space-y-3">
+          <h4 class="font-extrabold text-sm text-brand-navy">Order History & Live Tracking</h4>
+          <div id="ordersBody" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Footer Logout -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50">
+        <button onclick="doLogout()" class="w-full py-2.5 rounded-xl border border-rose-200 text-brand-red text-xs font-bold hover:bg-rose-50 transition">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELIVERY LOCATION MODAL -->
+  <div id="addressModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl animate-slide-up">
+      <div class="flex justify-between items-center">
+        <h3 class="font-extrabold text-base">Select Delivery Area</h3>
+        <button onclick="closeAddressModal()" class="text-slate-400 hover:text-brand-navy">✕</button>
+      </div>
+      <div class="space-y-2 text-sm">
+        <button onclick="pickLocation('Banani Road 11, Dhaka')" class="w-full text-left px-4 py-2.5 rounded-xl border hover:border-brand-red hover:bg-rose-50 font-semibold">Banani Road 11, Dhaka</button>
+        <button onclick="pickLocation('Gulshan 2, Dhaka')" class="w-full text-left px-4 py-2.5 rounded-xl border hover:border-brand-red hover:bg-rose-50 font-semibold">Gulshan 2, Dhaka</button>
+        <button onclick="pickLocation('Dhanmondi 27, Dhaka')" class="w-full text-left px-4 py-2.5 rounded-xl border hover:border-brand-red hover:bg-rose-50 font-semibold">Dhanmondi 27, Dhaka</button>
+        <button onclick="pickLocation('Uttara Sector 7, Dhaka')" class="w-full text-left px-4 py-2.5 rounded-xl border hover:border-brand-red hover:bg-rose-50 font-semibold">Uttara Sector 7, Dhaka</button>
+      </div>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, addDoc, collection, query, where, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, addDoc, collection, query, where, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCwBCPQqsSrOxFeJxuhEgU7aEctKxU7DUc",
@@ -142,25 +472,54 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app), db = getFirestore(app);
+    document.getElementById('yr').innerText = new Date().getFullYear();
 
-    setTimeout(() => { document.getElementById('splash').style.opacity = '0'; setTimeout(() => document.getElementById('splash').remove(), 400); }, 900);
+    setTimeout(() => {
+      const sp = document.getElementById('splash');
+      sp.style.opacity = '0';
+      setTimeout(() => sp.remove(), 450);
+    }, 850);
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').innerText = msg;
+      document.getElementById('toastDot').className = `w-2 h-2 rounded-full shrink-0 ${isError ? 'bg-red-400' : 'bg-emerald-400'}`;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
 
     const CATS = [
-      ['restaurants','Restaurants','🍽️'],['fast-food','Fast Food','🍟'],['pizza-burgers','Pizza & Burgers','🍕'],
-      ['traditional-food','Traditional Food','🍛'],['grocery-stores','Grocery Stores','🛒'],['fruits-vegetables','Fruits & Veg','🥑'],
-      ['meat-fish','Meat & Fish','🥩'],['bakery-sweets','Bakery & Sweets','🥐'],['beverages','Beverages','🧋'],['general-shops','General Shops','🏪']
+      ['restaurants', 'Restaurants'],
+      ['fast-food', 'Fast Food'],
+      ['pizza-burgers', 'Pizza & Burgers'],
+      ['traditional-food', 'Traditional'],
+      ['grocery-stores', 'Grocery'],
+      ['fruits-vegetables', 'Fruits & Veg'],
+      ['meat-fish', 'Meat & Fish'],
+      ['bakery-sweets', 'Bakery'],
+      ['beverages', 'Beverages'],
+      ['general-shops', 'General']
     ];
+
     const FALLBACK_SHOPS = [
-      { id:'s1', sellerId:'sample-seller', name:"Sultan's Royal Kitchen", group:'food', category:'restaurants', address:'Banani, Dhaka', banner:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80', isOpen:true },
-      { id:'s2', sellerId:'sample-seller', name:'FreshBasket SuperMart', group:'grocery', category:'grocery-stores', address:'Gulshan, Dhaka', banner:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&q=80', isOpen:true }
+      { id: 's1', sellerId: 'sample-seller', name: "Sultan's Royal Kitchen", group: 'food', category: 'restaurants', address: 'Banani, Dhaka', rating: '4.9', time: '20-30 min', banner: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80', isOpen: true },
+      { id: 's2', sellerId: 'sample-seller', name: 'Flame & Crust Burgers', group: 'food', category: 'pizza-burgers', address: 'Dhanmondi 27, Dhaka', rating: '4.7', time: '15-25 min', banner: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80', isOpen: true },
+      { id: 's3', sellerId: 'sample-seller', name: 'FreshBasket SuperMart', group: 'grocery', category: 'grocery-stores', address: 'Gulshan Ave, Dhaka', rating: '4.8', time: '25-35 min', banner: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&q=80', isOpen: true },
+      { id: 's4', sellerId: 'sample-seller', name: 'Velvet Oven Patisserie', group: 'food', category: 'bakery-sweets', address: 'Uttara, Dhaka', rating: '4.8', time: '20-30 min', banner: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80', isOpen: true }
     ];
+
     const FALLBACK_PRODUCTS = [
-      { id:'p1', sellerId:'sample-seller', shopName:"Sultan's Royal Kitchen", name:'Royal Mutton Kacchi', group:'food', category:'traditional-food', price:430, img:'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80' },
-      { id:'p2', sellerId:'sample-seller', shopName:'FreshBasket SuperMart', name:'Organic Avocados (500g)', group:'grocery', category:'fruits-vegetables', price:299, img:'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&q=80' }
+      { id: 'p1', sellerId: 'sample-seller', shopName: "Sultan's Royal Kitchen", name: 'Royal Mutton Kacchi Platter', group: 'food', category: 'traditional-food', price: 430, img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80' },
+      { id: 'p2', sellerId: 'sample-seller', shopName: 'Flame & Crust Burgers', name: 'Double Smash Cheese Burger', group: 'food', category: 'pizza-burgers', price: 320, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80' },
+      { id: 'p3', sellerId: 'sample-seller', shopName: 'FreshBasket SuperMart', name: 'Organic Avocados (500g)', group: 'grocery', category: 'fruits-vegetables', price: 299, img: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&q=80' },
+      { id: 'p4', sellerId: 'sample-seller', shopName: 'FreshBasket SuperMart', name: 'Atlantic Salmon Fillet (500g)', group: 'grocery', category: 'meat-fish', price: 1120, img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&q=80' },
+      { id: 'p5', sellerId: 'sample-seller', shopName: 'Velvet Oven Patisserie', name: 'Belgian Chocolate Croissant Box', group: 'food', category: 'bakery-sweets', price: 420, img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=80' },
+      { id: 'p6', sellerId: 'sample-seller', shopName: 'Flame & Crust Burgers', name: 'Wood-Fired Pepperoni Pizza', group: 'food', category: 'pizza-burgers', price: 690, img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=80' }
     ];
 
     let shops = [...FALLBACK_SHOPS], products = [...FALLBACK_PRODUCTS];
-    let group = 'all', cat = 'all', cart = [], discount = 0, isSignup = false, user = null, profile = null;
+    let group = 'all', cat = 'all', selectedShopName = null, cart = [], discount = 0;
+    let authMode = 'login', user = null, profile = null;
 
     async function loadCatalog() {
       try {
@@ -168,101 +527,316 @@
         if (!sSnap.empty) shops = sSnap.docs.map(d => ({ id: d.id, ...d.data() }));
         const pSnap = await getDocs(collection(db, 'products'));
         if (!pSnap.empty) products = pSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      } catch (e) {}
+      } catch {}
       renderAll();
+    }
+
+    function getOrderProgress(status) {
+      const map = { placed: 20, preparing: 45, ready_for_pickup: 65, assigned_to_rider: 75, picked_up: 88, delivered: 100, cancelled: 100 };
+      return map[status] || 20;
     }
 
     onAuthStateChanged(auth, async (u) => {
       user = u;
+      const guestEl = document.getElementById('guestActions');
+      const userBtn = document.getElementById('userMenuBtn');
+      const mobLbl = document.getElementById('mobileAccLabel');
+
       if (u) {
-        const snap = await getDoc(doc(db, 'users', u.uid));
-        profile = snap.exists() ? snap.data() : { fullName: u.email.split('@')[0], role: 'customer' };
-        document.getElementById('authBtn').innerText = '👋 ' + profile.fullName;
-        document.getElementById('logoutBtn').classList.remove('hidden');
-        document.getElementById('ordersBtn').classList.remove('hidden');
-        document.getElementById('userWelcome').innerText = `Welcome, ${profile.fullName}`;
-        onSnapshot(query(collection(db, 'orders'), where('customerId', '==', u.uid)), (snap) => {
-          const list = snap.docs.map(d => d.data()).sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||''));
+        const ref = doc(db, 'users', u.uid);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          profile = snap.data();
+        } else {
+          profile = {
+            uid: u.uid,
+            customerCode: 'SF-' + u.uid.slice(0, 6).toUpperCase(),
+            fullName: u.email.split('@')[0],
+            phone: '',
+            email: u.email,
+            role: 'customer',
+            addresses: [{ label: 'Home', text: 'Banani Road 11, Dhaka' }]
+          };
+        }
+        const cid = profile.customerCode || ('SF-' + u.uid.slice(0, 6).toUpperCase());
+        const initial = (profile.fullName || 'U').charAt(0).toUpperCase();
+
+        guestEl.classList.add('hidden');
+        userBtn.classList.remove('hidden'); userBtn.classList.add('flex');
+        document.getElementById('navAvatar').innerText = initial;
+        document.getElementById('navUserName').innerText = profile.fullName.split(' ')[0];
+        mobLbl.innerText = profile.fullName.split(' ')[0];
+
+        document.getElementById('drawerAvatar').innerText = initial;
+        document.getElementById('drawerName').innerText = profile.fullName;
+        document.getElementById('drawerEmail').innerText = profile.email || u.email;
+        document.getElementById('drawerCustomerId').innerText = `ID: ${cid}`;
+        document.getElementById('profName').value = profile.fullName || '';
+        document.getElementById('profPhone').value = profile.phone || '';
+        document.getElementById('profCid').value = cid;
+        renderSavedAddresses();
+
+        onSnapshot(query(collection(db, 'orders'), where('customerId', '==', u.uid)), (osnap) => {
+          const list = osnap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+          const active = list.find(o => o.status !== 'delivered' && o.status !== 'cancelled');
+          const heroOrd = document.getElementById('heroActiveOrder');
+          if (active) {
+            heroOrd.classList.remove('hidden');
+            document.getElementById('heroOrdNo').innerText = active.orderNumber;
+            document.getElementById('heroOrdStatus').innerText = active.status.replace(/_/g, ' ').toUpperCase();
+          } else {
+            heroOrd.classList.add('hidden');
+          }
+
           document.getElementById('ordersBody').innerHTML = list.length ? list.map(o => `
-            <div class="p-3 rounded-2xl bg-slate-50 border space-y-1">
-              <div class="flex justify-between font-bold"><span class="text-brand-red">${o.orderNumber}</span><span class="uppercase text-xs bg-brand-navy text-white px-2 py-0.5 rounded-full">${o.status}</span></div>
+            <div class="p-4 rounded-2xl border border-slate-100 bg-slate-50 space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-extrabold text-xs text-brand-red">${o.orderNumber}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${o.status==='delivered'?'bg-emerald-100 text-emerald-700':o.status==='cancelled'?'bg-red-100 text-red-700':'bg-brand-navy text-white'}">${o.status.replace(/_/g, ' ')}</span>
+              </div>
               <p class="text-xs text-slate-600">${o.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</p>
-              <p class="text-xs font-bold">Total: ৳${o.totalAmount}</p>
-            </div>`).join('') : '<p class="text-center text-slate-500 py-6">No orders yet.</p>';
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-brand-red to-brand-pink transition-all" style="width:${getOrderProgress(o.status)}%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] font-bold text-slate-500">
+                <span>Total: ৳${o.totalAmount}</span>
+                <span>${new Date(o.createdAt).toLocaleDateString()}</span>
+              </div>
+            </div>
+          `).join('') : '<p class="text-xs text-slate-400 text-center py-8">No orders placed yet.</p>';
         });
       } else {
-        document.getElementById('authBtn').innerText = '👤 Sign In';
-        document.getElementById('logoutBtn').classList.add('hidden');
-        document.getElementById('ordersBtn').classList.add('hidden');
+        profile = null;
+        guestEl.classList.remove('hidden');
+        userBtn.classList.add('hidden'); userBtn.classList.remove('flex');
+        mobLbl.innerText = 'Account';
+        document.getElementById('heroActiveOrder').classList.add('hidden');
       }
     });
 
+    function renderSavedAddresses() {
+      const addrs = profile?.addresses || [];
+      document.getElementById('savedAddressList').innerHTML = addrs.length ? addrs.map((a, idx) => `
+        <div class="p-3 rounded-xl border border-slate-200 flex justify-between items-center gap-2">
+          <div><span class="text-[10px] font-extrabold uppercase text-brand-red">${a.label}</span><p class="text-xs font-semibold text-brand-navy">${a.text}</p></div>
+          <button onclick="useSavedAddr(${idx})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-navy hover:text-white text-[11px] font-bold transition">Use</button>
+        </div>
+      `).join('') : '<p class="text-xs text-slate-400">No saved addresses yet.</p>';
+    }
+
     window.renderAll = () => {
       const q = (document.getElementById('searchBox').value || '').toLowerCase();
-      document.getElementById('catRow').innerHTML = CATS.map(([s,n,ic]) => `
-        <button onclick="setCat('${s}')" class="shrink-0 w-24 p-3 rounded-2xl border bg-white text-center ${cat===s?'border-brand-red bg-rose-50':''}">
-          <div class="text-2xl mb-1">${ic}</div><div class="text-[11px] font-bold">${n}</div>
-        </button>`).join('');
+      document.getElementById('catRow').innerHTML = CATS.map(([slug, name]) => `
+        <button onclick="setCat('${slug}')" class="shrink-0 px-4 py-2.5 rounded-full text-xs font-bold border transition ${cat === slug ? 'bg-brand-navy text-white border-brand-navy shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-brand-red/50'}">
+          ${name}
+        </button>
+      `).join('');
 
       document.getElementById('shopsGrid').innerHTML = shops
-        .filter(s => (group==='all'||s.group===group) && (cat==='all'||s.category===cat) && s.name.toLowerCase().includes(q))
-        .map(s => `<div class="bg-white rounded-3xl overflow-hidden shadow-soft border"><img src="${s.banner||'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500'}" class="h-36 w-full object-cover"/><div class="p-4"><h4 class="font-bold truncate">${s.name}</h4><p class="text-xs text-slate-500">${s.address}</p><span class="text-xs font-bold ${s.isOpen!==false?'text-emerald-600':'text-red-500'}">${s.isOpen!==false?'● Open':'● Closed'}</span></div></div>`).join('');
+        .filter(s => (group === 'all' || s.group === group) && (cat === 'all' || s.category === cat) && s.name.toLowerCase().includes(q))
+        .map(s => `
+          <div onclick="selectShopFilter('${s.name.replace(/'/g, "\\'")}')" class="cursor-pointer group bg-white rounded-3xl overflow-hidden border ${selectedShopName === s.name ? 'border-brand-red ring-2 ring-brand-red/20' : 'border-slate-100'} shadow-card hover:-translate-y-1 transition duration-300">
+            <div class="relative h-36 overflow-hidden">
+              <img src="${s.banner || 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600'}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-navy/80 text-white text-[10px] font-bold uppercase backdrop-blur-sm">${s.group}</span>
+              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white text-brand-navy text-[11px] font-bold shadow-sm">${s.time || '25 min'}</span>
+            </div>
+            <div class="p-4 space-y-1.5">
+              <div class="flex justify-between items-center gap-2">
+                <h4 class="font-bold text-sm text-brand-navy truncate">${s.name}</h4>
+                <span class="px-2 py-0.5 rounded-lg bg-rose-50 text-brand-red text-xs font-bold">★ ${s.rating || '4.8'}</span>
+              </div>
+              <p class="text-xs text-slate-500 truncate">${s.address}</p>
+            </div>
+          </div>
+        `).join('') || `<div class="col-span-full bg-white p-8 rounded-3xl text-center border text-sm font-semibold text-slate-500">No stores match your filter.</div>`;
+
+      document.getElementById('clearShopFilterBtn').classList.toggle('hidden', !selectedShopName);
+      document.getElementById('menuSectionTitle').innerText = selectedShopName ? `Menu: ${selectedShopName}` : 'Trending Dishes & Essentials';
 
       document.getElementById('productsGrid').innerHTML = products
-        .filter(p => (group==='all'||p.group===group) && (cat==='all'||p.category===cat) && p.name.toLowerCase().includes(q))
-        .map(p => `<div class="bg-white rounded-3xl p-4 shadow-soft border flex gap-3 items-center"><img src="${p.img||'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300'}" class="w-20 h-20 rounded-2xl object-cover"/><div class="flex-1 min-w-0"><p class="text-[11px] font-bold text-brand-pink truncate">${p.shopName||'SPEED FOOD Shop'}</p><h4 class="font-bold text-sm truncate">${p.name}</h4><div class="flex justify-between items-center mt-2"><span class="font-extrabold text-brand-red">৳${p.price}</span><button onclick="addCart('${p.id}')" class="px-3 py-1 rounded-xl bg-brand-navy text-white text-xs font-bold">+ Add</button></div></div></div>`).join('');
+        .filter(p => (group === 'all' || p.group === group) && (cat === 'all' || p.category === cat) && (!selectedShopName || p.shopName === selectedShopName) && (p.name.toLowerCase().includes(q) || (p.shopName || '').toLowerCase().includes(q)))
+        .map(p => `
+          <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-card flex gap-3.5 items-center hover:border-brand-pink/40 transition">
+            <img src="${p.img || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300'}" class="w-22 h-22 w-20 h-20 rounded-2xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <p class="text-[10px] font-bold text-brand-pink uppercase tracking-wider truncate">${p.shopName || 'SPEED FOOD'}</p>
+              <h4 class="font-bold text-sm text-brand-navy truncate">${p.name}</h4>
+              <div class="mt-3 flex items-center justify-between">
+                <span class="font-extrabold text-brand-red text-base">৳${p.price}</span>
+                <button onclick="addCart('${p.id}')" class="px-3.5 py-1.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-red transition">+ Add</button>
+              </div>
+            </div>
+          </div>
+        `).join('') || `<div class="col-span-full bg-white p-8 rounded-3xl text-center border text-sm font-semibold text-slate-500">No items found.</div>`;
     };
 
-    window.setGroup = (g) => { group = g; cat = 'all'; ['all','food','grocery'].forEach(x => document.getElementById('g-'+x).className = x===g ? 'px-4 py-2 rounded-xl text-xs font-bold bg-white text-brand-navy' : 'px-4 py-2 rounded-xl text-xs font-bold text-white'); renderAll(); };
-    window.setCat = (c) => { cat = cat===c?'all':c; renderAll(); };
+    window.selectShopFilter = (name) => { selectedShopName = selectedShopName === name ? null : name; renderAll(); };
+    window.setGroup = (g) => {
+      group = g; cat = 'all'; selectedShopName = null;
+      ['all', 'food', 'grocery'].forEach(x => {
+        document.getElementById('g-' + x).className = x === g
+          ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-navy transition'
+          : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition';
+      });
+      renderAll();
+    };
+    window.setCat = (c) => { cat = cat === c ? 'all' : c; renderAll(); };
+    window.syncSearch = (v) => { document.getElementById('searchBox').value = v; renderAll(); };
     window.toggleCart = (o) => document.getElementById('cartDrawer').classList.toggle('hidden', !o);
-    window.addCart = (id) => { const p = products.find(x => x.id === id); const ex = cart.find(i => i.p.id === id); if (ex) ex.qty++; else cart.push({ p, qty: 1 }); drawCart(); };
-    window.qty = (id, d) => { cart = cart.map(i => i.p.id===id ? {...i, qty:i.qty+d} : i).filter(i => i.qty>0); drawCart(); };
-    window.applyCoupon = () => { discount = document.getElementById('couponInput').value.trim().toUpperCase()==='SPEED20' ? 20 : 0; drawCart(); };
+    window.addCart = (id) => {
+      const p = products.find(x => x.id === id);
+      const ex = cart.find(i => i.p.id === id);
+      if (ex) ex.qty++; else cart.push({ p, qty: 1 });
+      drawCart(); showToast(`${p.name} added to basket`);
+    };
+    window.qty = (id, d) => { cart = cart.map(i => i.p.id === id ? { ...i, qty: i.qty + d } : i).filter(i => i.qty > 0); drawCart(); };
+    window.applyCoupon = () => {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      if (code === 'SPEED20') { discount = 20; showToast('SPEED20 applied (20% off)'); }
+      else { discount = 0; showToast('Invalid promo code. Try SPEED20', true); }
+      drawCart();
+    };
+    window.checkPayMethod = (m) => document.getElementById('payNotice').classList.toggle('hidden', m === 'cod');
 
     function drawCart() {
-      document.getElementById('cartCount').innerText = cart.reduce((s,i)=>s+i.qty,0);
+      document.getElementById('cartCount').innerText = cart.reduce((s, i) => s + i.qty, 0);
       const foot = document.getElementById('cartFoot');
-      if (!cart.length) { foot.classList.add('hidden'); document.getElementById('cartList').innerHTML = '<p class="text-center text-slate-400 py-10">Cart is empty</p>'; return; }
+      if (!cart.length) {
+        foot.classList.add('hidden');
+        document.getElementById('cartList').innerHTML = '<div class="text-center py-16 space-y-2"><p class="font-bold text-slate-700">Your basket is empty</p><p class="text-xs text-slate-400">Add meals or groceries to begin checkout</p></div>';
+        return;
+      }
       foot.classList.remove('hidden');
-      document.getElementById('cartList').innerHTML = cart.map(({p,qty}) => `<div class="flex justify-between items-center p-3 rounded-2xl bg-slate-50 border"><div><p class="font-bold text-sm">${p.name}</p><p class="text-xs text-brand-red font-bold">৳${p.price*qty}</p></div><div class="flex gap-2 items-center"><button onclick="qty('${p.id}',-1)" class="px-2 bg-white border rounded">-</button><span class="text-xs font-bold">${qty}</span><button onclick="qty('${p.id}',1)" class="px-2 bg-white border rounded">+</button></div></div>`).join('');
-      const sub = cart.reduce((s,i)=>s+i.p.price*i.qty,0);
-      document.getElementById('cartTotal').innerText = '৳' + Math.max(0, sub + 40 - Math.round(sub*discount/100));
+      document.getElementById('cartList').innerHTML = cart.map(({ p, qty }) => `
+        <div class="flex justify-between items-center p-3 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="min-w-0 pr-2"><p class="font-bold text-sm truncate">${p.name}</p><p class="text-xs text-brand-red font-bold">৳${p.price * qty}</p></div>
+          <div class="flex gap-2 items-center shrink-0">
+            <button onclick="qty('${p.id}',-1)" class="w-7 h-7 bg-white border border-slate-200 rounded-lg font-bold">-</button>
+            <span class="text-xs font-bold w-4 text-center">${qty}</span>
+            <button onclick="qty('${p.id}',1)" class="w-7 h-7 bg-white border border-slate-200 rounded-lg font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+      const sub = cart.reduce((s, i) => s + i.p.price * i.qty, 0);
+      const discAmt = Math.round(sub * discount / 100);
+      document.getElementById('cartSub').innerText = '৳' + sub;
+      document.getElementById('cartDiscRow').classList.toggle('hidden', discAmt === 0);
+      document.getElementById('cartDisc').innerText = '-৳' + discAmt;
+      document.getElementById('cartTotal').innerText = '৳' + Math.max(0, sub + 40 - discAmt);
     }
 
     window.checkout = async () => {
-      if (!user) { toggleCart(false); return openAuth(); }
+      if (!user) { toggleCart(false); openAuth('login'); showToast('Please log in to complete your order'); return; }
       const pm = document.getElementById('paySelect').value;
-      if (pm !== 'cod') return alert(`${pm.toUpperCase()} is in Sandbox mode. Select Cash on Delivery for real test orders.`);
-      const sub = cart.reduce((s,i)=>s+i.p.price*i.qty,0);
-      const total = Math.max(0, sub + 40 - Math.round(sub*discount/100));
-      await addDoc(collection(db, 'orders'), {
-        orderNumber: 'SF-' + Math.floor(10000+Math.random()*90000),
-        customerId: user.uid, customerName: profile.fullName, sellerId: cart[0].p.sellerId || 'sample-seller',
-        items: cart.map(i => ({ id: i.p.id, name: i.p.name, price: i.p.price, qty: i.qty })),
-        totalAmount: total, paymentMethod: 'cod', paymentStatus: 'unpaid', status: 'placed',
-        deliveryAddress: document.getElementById('addrInput').value, createdAt: new Date().toISOString()
-      });
-      cart = []; discount = 0; drawCart(); toggleCart(false); openOrders();
+      if (pm !== 'cod') { showToast('Please select Cash on Delivery while online gateway is pending', true); return; }
+      const btn = document.getElementById('placeOrderBtn');
+      btn.disabled = true; btn.innerText = 'Placing Order...';
+      try {
+        const sub = cart.reduce((s, i) => s + i.p.price * i.qty, 0);
+        const total = Math.max(0, sub + 40 - Math.round(sub * discount / 100));
+        const ordNo = 'SF-' + Math.floor(10000 + Math.random() * 90000);
+        await addDoc(collection(db, 'orders'), {
+          orderNumber: ordNo, customerId: user.uid, customerName: profile.fullName,
+          sellerId: cart[0].p.sellerId || 'sample-seller',
+          items: cart.map(i => ({ id: i.p.id, name: i.p.name, price: i.p.price, qty: i.qty })),
+          totalAmount: total, paymentMethod: 'cod', paymentStatus: 'unpaid', status: 'placed',
+          deliveryAddress: document.getElementById('addrInput').value, createdAt: new Date().toISOString()
+        });
+        cart = []; discount = 0; drawCart(); toggleCart(false);
+        showToast(`Order ${ordNo} placed successfully!`);
+        openOrdersTab();
+      } catch (e) { showToast(e.message, true); }
+      finally { btn.disabled = false; btn.innerText = 'Place Order'; }
     };
 
-    window.openAuth = () => document.getElementById('authModal').classList.remove('hidden');
+    window.openAuth = (mode = 'login') => { switchAuthTab(mode); document.getElementById('authModal').classList.remove('hidden'); };
     window.closeAuth = () => document.getElementById('authModal').classList.add('hidden');
-    window.toggleMode = () => { isSignup = !isSignup; document.getElementById('authTitle').innerText = isSignup ? 'Create Customer Account' : 'Customer Sign In'; document.getElementById('aName').classList.toggle('hidden', !isSignup); document.getElementById('modeBtn').innerText = isSignup ? 'Already have account? Sign In' : 'New user? Create Account'; };
+    window.switchAuthTab = (mode) => {
+      authMode = mode;
+      const isS = mode === 'signup';
+      document.getElementById('tabLogin').className = !isS ? 'py-2 rounded-xl bg-white text-brand-navy shadow-sm transition' : 'py-2 rounded-xl text-slate-500 transition';
+      document.getElementById('tabSignup').className = isS ? 'py-2 rounded-xl bg-white text-brand-navy shadow-sm transition' : 'py-2 rounded-xl text-slate-500 transition';
+      document.getElementById('signupOnlyFields').classList.toggle('hidden', !isS);
+      document.getElementById('authSubmitBtn').innerText = isS ? 'Create Account' : 'Log in to Account';
+      document.getElementById('authErr').classList.add('hidden');
+    };
+    window.togglePassVisibility = () => {
+      const p = document.getElementById('aPass');
+      p.type = p.type === 'password' ? 'text' : 'password';
+    };
+    window.handleResetPassword = async () => {
+      const email = document.getElementById('aEmail').value.trim();
+      if (!email) return showToast('Enter your email above first', true);
+      try { await sendPasswordResetEmail(auth, email); showToast('Password reset link sent to your email'); }
+      catch (e) { showToast(e.message, true); }
+    };
     window.submitAuth = async (e) => {
       e.preventDefault();
       const err = document.getElementById('authErr'); err.classList.add('hidden');
+      const email = document.getElementById('aEmail').value.trim(), pass = document.getElementById('aPass').value;
       try {
-        if (isSignup) {
-          const cred = await createUserWithEmailAndPassword(auth, document.getElementById('aEmail').value, document.getElementById('aPass').value);
-          await setDoc(doc(db, 'users', cred.user.uid), { uid: cred.user.uid, fullName: document.getElementById('aName').value || 'Customer', email: document.getElementById('aEmail').value, role: 'customer', isVerified: true, isActive: true, createdAt: new Date().toISOString() });
-        } else await signInWithEmailAndPassword(auth, document.getElementById('aEmail').value, document.getElementById('aPass').value);
+        if (authMode === 'signup') {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await setDoc(doc(db, 'users', cred.user.uid), {
+            uid: cred.user.uid,
+            customerCode: 'SF-' + cred.user.uid.slice(0, 6).toUpperCase(),
+            fullName: document.getElementById('aName').value.trim() || email.split('@')[0],
+            phone: document.getElementById('aPhone').value.trim() || '',
+            email, role: 'customer',
+            addresses: [{ label: 'Home', text: document.getElementById('navLocationLabel').innerText }],
+            isVerified: true, isActive: true, createdAt: new Date().toISOString()
+          });
+          showToast('Welcome to SPEED FOOD!');
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+          showToast('Signed in successfully');
+        }
         closeAuth();
       } catch (ex) { err.innerText = ex.message; err.classList.remove('hidden'); }
     };
-    window.doLogout = () => signOut(auth);
-    window.openOrders = () => document.getElementById('ordersModal').classList.remove('hidden');
-    window.closeOrders = () => document.getElementById('ordersModal').classList.add('hidden');
+
+    window.toggleAccountDrawer = (o) => document.getElementById('accountDrawer').classList.toggle('hidden', !o);
+    window.handleMobileAccountTap = () => user ? toggleAccountDrawer(true) : openAuth('login');
+    window.openOrdersTab = () => { if (!user) return openAuth('login'); toggleAccountDrawer(true); switchAccountTab('orders'); };
+    window.switchAccountTab = (tab) => {
+      ['profile', 'addresses', 'orders'].forEach(t => {
+        document.getElementById('accPane-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('accTab-' + t).className = t === tab ? 'py-1.5 rounded-lg bg-white text-brand-navy' : 'py-1.5 rounded-lg text-slate-200';
+      });
+    };
+    window.saveProfile = async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('profName').value.trim();
+      const phone = document.getElementById('profPhone').value.trim();
+      await updateDoc(doc(db, 'users', user.uid), { fullName, phone });
+      profile.fullName = fullName; profile.phone = phone;
+      document.getElementById('drawerName').innerText = fullName;
+      document.getElementById('navUserName').innerText = fullName.split(' ')[0];
+      showToast('Profile updated');
+    };
+    window.addNewAddress = async (e) => {
+      e.preventDefault();
+      const newList = [...(profile.addresses || []), { label: document.getElementById('newAddrLabel').value, text: document.getElementById('newAddrText').value.trim() }];
+      await updateDoc(doc(db, 'users', user.uid), { addresses: newList });
+      profile.addresses = newList;
+      document.getElementById('newAddrText').value = '';
+      renderSavedAddresses(); showToast('Address saved');
+    };
+    window.useSavedAddr = (idx) => {
+      const txt = profile.addresses[idx].text;
+      pickLocation(txt); toggleAccountDrawer(false);
+    };
+    window.doLogout = async () => { await signOut(auth); toggleAccountDrawer(false); showToast('Signed out'); };
+
+    window.openAddressModal = () => document.getElementById('addressModal').classList.remove('hidden');
+    window.closeAddressModal = () => document.getElementById('addressModal').classList.add('hidden');
+    window.pickLocation = (txt) => {
+      document.getElementById('navLocationLabel').innerText = txt;
+      document.getElementById('mobileLocationLabel').innerText = txt;
+      document.getElementById('addrInput').value = txt;
+      closeAddressModal(); showToast('Delivery area updated');
+    };
 
     loadCatalog(); drawCart();
   </script>
