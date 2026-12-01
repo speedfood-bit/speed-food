@@ -9,9 +9,15 @@
 </head>
 <body class="bg-slate-50 text-slate-900 font-['Plus_Jakarta_Sans'] pb-12">
 
-  <header class="bg-gradient-to-r from-[#0F172A] to-rose-600 text-white px-4 py-4 flex justify-between items-center">
-    <div><h1 class="font-extrabold text-lg">SPEED <span class="text-pink-200">FOOD</span> • Rider</h1><p id="riderBadge" class="text-xs text-pink-100">Not signed in</p></div>
-    <div class="flex gap-2"><a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">Home</a><button id="logoutBtn" onclick="doLogout()" class="hidden px-3 py-1.5 rounded-xl bg-[#0F172A] text-xs font-bold">Logout</button></div>
+  <header class="bg-gradient-to-r from-[#0F172A] to-rose-600 text-white px-4 py-4 flex justify-between items-center sticky top-0 z-40">
+    <div>
+      <h1 class="font-extrabold text-lg">SPEED <span class="text-pink-200">FOOD</span> • Rider</h1>
+      <p id="riderBadge" class="text-xs text-pink-100">Not signed in</p>
+    </div>
+    <div class="flex gap-2">
+      <a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">App</a>
+      <button id="logoutBtn" onclick="doLogout()" class="hidden px-3 py-1.5 rounded-xl bg-[#0F172A] text-xs font-bold">Logout</button>
+    </div>
   </header>
 
   <section id="authSec" class="max-w-md mx-auto mt-10 px-4">
@@ -26,13 +32,23 @@
     </form>
   </section>
 
-  <main id="dashSec" class="hidden max-w-4xl mx-auto px-4 pt-6 space-y-6">
+  <main id="dashSec" class="hidden max-w-4xl mx-auto px-4 pt-6 space-y-5">
+    <!-- Live GPS Broadcast Control -->
+    <div class="bg-white p-4 rounded-2xl border shadow-sm flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <h3 class="font-extrabold text-sm">📡 Live GPS Location Sharing</h3>
+        <p id="gpsStatus" class="text-xs text-slate-500">Off — Turn on while delivering so customers see your scooter live</p>
+      </div>
+      <button id="gpsBtn" onclick="toggleGpsShare()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Start Live GPS</button>
+    </div>
+
     <div class="grid grid-cols-2 gap-4">
       <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Completed Trips</p><p id="tripCount" class="text-2xl font-extrabold">0</p></div>
-      <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Estimated Earnings</p><p id="earnTotal" class="text-2xl font-extrabold text-emerald-600">৳0</p></div>
+      <div class="bg-white p-4 rounded-2xl border"><p class="text-xs text-slate-500">Rider Earnings</p><p id="earnTotal" class="text-2xl font-extrabold text-emerald-600">৳0</p></div>
     </div>
+
     <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold">📍 Available Pickup Requests</h3><div id="availList" class="space-y-3 text-sm"></div></div>
-    <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold">🛵 My Deliveries</h3><div id="myDeliveries" class="space-y-3 text-sm"></div></div>
+    <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold">🛵 My Active & Past Deliveries</h3><div id="myDeliveries" class="space-y-3 text-sm"></div></div>
   </main>
 
   <script type="module">
@@ -51,7 +67,17 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app), db = getFirestore(app);
-    let user = null, isSignup = false;
+    let user = null, isSignup = false, watchId = null, activeOrderIds = [];
+
+    function renderPayInstruction(o) {
+      if (o.paymentMethod === 'cod') {
+        return `<div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-extrabold">💵 CASH ON DELIVERY — Collect ৳${o.totalAmount} from customer</div>`;
+      }
+      if (o.paymentStatus === 'verified') {
+        return `<div class="mt-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold">✓ ${o.paymentMethod.toUpperCase()} PAID & VERIFIED (TrxID: ${o.trxId}) — Do NOT collect cash</div>`;
+      }
+      return `<div class="mt-2 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-extrabold">⏳ ${o.paymentMethod.toUpperCase()} TrxID: ${o.trxId || 'N/A'} (Pending Admin Check)</div>`;
+    }
 
     onAuthStateChanged(auth, (u) => {
       user = u;
@@ -64,25 +90,57 @@
       onSnapshot(query(collection(db, 'orders'), where('status', '==', 'ready_for_pickup')), (snap) => {
         document.getElementById('availList').innerHTML = snap.docs.map(d => {
           const o = d.data();
-          return `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-100 flex justify-between items-center"><div><p class="font-bold">${o.orderNumber} • ${o.deliveryAddress}</p><p class="text-xs text-slate-600">Total: ৳${o.totalAmount}</p></div><button onclick="claim('${d.id}')" class="px-4 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold">Accept</button></div>`;
+          return `<div class="p-4 rounded-2xl bg-slate-50 border space-y-2">
+            <div class="flex justify-between items-center">
+              <div><p class="font-extrabold text-rose-600">${o.orderNumber}</p><p class="text-xs font-bold">${o.deliveryAddress}</p></div>
+              <button onclick="claim('${d.id}')" class="px-4 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold">Accept</button>
+            </div>
+            ${renderPayInstruction(o)}
+          </div>`;
         }).join('') || '<p class="text-xs text-slate-400">No ready pickups right now.</p>';
       });
 
       onSnapshot(query(collection(db, 'orders'), where('deliveryPartnerId', '==', u.uid)), (snap) => {
         const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        activeOrderIds = list.filter(o => o.status !== 'delivered' && o.status !== 'cancelled').map(o => o.id);
         const done = list.filter(o => o.status === 'delivered').length;
         document.getElementById('tripCount').innerText = done;
         document.getElementById('earnTotal').innerText = '৳' + (done * 60);
+
         document.getElementById('myDeliveries').innerHTML = list.map(o => `
-          <div class="p-4 rounded-2xl bg-slate-50 border flex flex-wrap justify-between items-center gap-2">
-            <div><span class="text-xs font-bold text-rose-600">${o.orderNumber} • ${o.status.toUpperCase()}</span><p class="font-bold text-xs">${o.deliveryAddress}</p></div>
-            <div class="flex gap-2">
-              <button onclick="upd('${o.id}','picked_up')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">Picked Up</button>
-              <button onclick="upd('${o.id}','delivered')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Delivered</button>
+          <div class="p-4 rounded-2xl bg-white border shadow-sm space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-extrabold text-rose-600">${o.orderNumber} • ${o.status.replace(/_/g,' ').toUpperCase()}</span>
+              <span class="text-xs font-bold">${o.customerName}</span>
+            </div>
+            <p class="text-xs text-slate-600">📍 ${o.deliveryAddress}</p>
+            ${renderPayInstruction(o)}
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button onclick="upd('${o.id}','picked_up')" class="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold">Picked Up</button>
+              <button onclick="upd('${o.id}','delivered')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Delivered</button>
             </div>
           </div>`).join('') || '<p class="text-xs text-slate-400">No assigned deliveries.</p>';
       });
     });
+
+    window.toggleGpsShare = () => {
+      const btn = document.getElementById('gpsBtn'), st = document.getElementById('gpsStatus');
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId); watchId = null;
+        btn.innerText = 'Start Live GPS'; btn.className = 'px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold';
+        st.innerText = 'Off';
+        return;
+      }
+      if (!navigator.geolocation) return alert('GPS not supported');
+      btn.innerText = 'Stop GPS'; btn.className = 'px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold';
+      watchId = navigator.geolocation.watchPosition(async (pos) => {
+        const { latitude, longitude } = pos.coords;
+        st.innerText = `Live: ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+        for (const oid of activeOrderIds) {
+          await updateDoc(doc(db, 'orders', oid), { riderLat: latitude, riderLng: longitude });
+        }
+      }, (err) => { st.innerText = 'GPS Error: ' + err.message; }, { enableHighAccuracy: true });
+    };
 
     window.toggleMode = () => { isSignup = !isSignup; document.getElementById('aTitle').innerText = isSignup ? 'Rider Registration' : 'Delivery Partner Sign In'; document.getElementById('rName').classList.toggle('hidden', !isSignup); document.getElementById('mBtn').innerText = isSignup ? 'Already registered? Sign In' : 'Register as Delivery Partner'; };
     window.submitAuth = async (e) => {
