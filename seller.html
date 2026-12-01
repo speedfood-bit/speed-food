@@ -9,9 +9,13 @@
 </head>
 <body class="bg-slate-50 text-slate-900 font-['Plus_Jakarta_Sans'] pb-12">
 
-  <header class="bg-[#0F172A] text-white px-4 py-4 flex items-center justify-between">
-    <div><h1 class="font-extrabold text-lg">SPEED <span class="text-pink-400">FOOD</span> • Seller Portal</h1><p id="sellerBadge" class="text-xs text-slate-300">Not signed in</p></div>
-    <div class="flex gap-2"><a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold">Storefront</a><button id="logoutBtn" onclick="doLogout()" class="hidden px-3 py-1.5 rounded-xl bg-rose-600 text-xs font-bold">Logout</button></div>
+  <header class="bg-[#0F172A] text-white px-4 py-4 flex items-center justify-between sticky top-0 z-40">
+    <div><h1 class="font-extrabold text-lg">SPEED <span class="text-pink-400">FOOD</span> • Seller</h1><p id="sellerBadge" class="text-xs text-slate-300">Not signed in</p></div>
+    <div class="flex gap-2">
+      <button onclick="toggleSound()" id="soundBtn" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-xs font-bold">🔔 Sound On</button>
+      <a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold">App</a>
+      <button id="logoutBtn" onclick="doLogout()" class="hidden px-3 py-1.5 rounded-xl bg-rose-600 text-xs font-bold">Logout</button>
+    </div>
   </header>
 
   <section id="authSection" class="max-w-md mx-auto mt-10 px-4">
@@ -21,7 +25,7 @@
       <input id="sName" placeholder="Owner / Shop Name" class="hidden w-full px-3 py-2.5 rounded-xl border text-sm"/>
       <input id="sEmail" type="email" required placeholder="Seller Email" class="w-full px-3 py-2.5 rounded-xl border text-sm"/>
       <input id="sPass" type="password" required minlength="6" placeholder="Password" class="w-full px-3 py-2.5 rounded-xl border text-sm"/>
-      <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-500 text-white font-bold text-sm">Continue</button>
+      <button class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-500 text-white font-bold text-sm">Continue</button>
       <button type="button" onclick="toggleMode()" id="modeBtn" class="w-full text-xs text-rose-600 font-bold">Register as New Seller</button>
     </form>
   </section>
@@ -42,29 +46,29 @@
           <select id="shopGroup" class="px-3 py-2 rounded-xl border text-sm bg-white"><option value="food">Food</option><option value="grocery">Grocery</option></select>
           <select id="shopOpen" class="px-3 py-2 rounded-xl border text-sm bg-white"><option value="true">Open</option><option value="false">Closed</option></select>
         </div>
-        <input id="shopAddr" required placeholder="Shop Address" class="w-full px-3 py-2 rounded-xl border text-sm"/>
+        <input id="shopAddr" required placeholder="Address" class="w-full px-3 py-2 rounded-xl border text-sm"/>
         <input id="shopImg" placeholder="Banner Image URL" class="w-full px-3 py-2 rounded-xl border text-sm"/>
-        <button class="px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs font-bold">Save Shop Info</button>
+        <button class="px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs font-bold">Save Shop</button>
       </form>
 
       <form onsubmit="addProduct(event)" class="bg-white p-5 rounded-3xl border space-y-3">
-        <h3 class="font-extrabold text-base">➕ Add Product / Menu Item</h3>
+        <h3 class="font-extrabold text-base">➕ Add Menu / Product</h3>
         <input id="pName" required placeholder="Product Name" class="w-full px-3 py-2 rounded-xl border text-sm"/>
         <div class="grid grid-cols-2 gap-2">
           <input id="pPrice" type="number" required placeholder="Price (৳)" class="px-3 py-2 rounded-xl border text-sm"/>
           <select id="pCat" class="px-3 py-2 rounded-xl border text-sm bg-white">
-            <option value="restaurants">Restaurants</option><option value="fast-food">Fast Food</option><option value="pizza-burgers">Pizza & Burgers</option>
-            <option value="traditional-food">Traditional Food</option><option value="grocery-stores">Grocery</option><option value="fruits-vegetables">Fruits & Veg</option>
-            <option value="meat-fish">Meat & Fish</option><option value="bakery-sweets">Bakery</option><option value="beverages">Beverages</option>
+            <option value="pizza">Pizza</option><option value="burger">Burger</option><option value="fast-food">Fast Food</option>
+            <option value="bakery">Bakery</option><option value="fruits">Fruits</option><option value="vegetables">Vegetables</option>
+            <option value="dairy">Dairy</option><option value="beverages">Beverages</option>
           </select>
         </div>
-        <input id="pImg" placeholder="Product Image URL" class="w-full px-3 py-2 rounded-xl border text-sm"/>
+        <input id="pImg" required placeholder="Image URL" class="w-full px-3 py-2 rounded-xl border text-sm"/>
         <button class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Publish Product</button>
       </form>
     </div>
 
-    <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold text-base">📦 Incoming Orders</h3><div id="ordersList" class="space-y-3 text-sm"></div></div>
-    <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold text-base">🍔 My Products</h3><div id="productsList" class="grid sm:grid-cols-2 gap-3 text-sm"></div></div>
+    <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold">📦 Incoming Orders</h3><div id="ordersList" class="space-y-3 text-sm"></div></div>
+    <div class="bg-white p-5 rounded-3xl border space-y-3"><h3 class="font-extrabold">🍔 My Products</h3><div id="productsList" class="grid sm:grid-cols-2 gap-3 text-sm"></div></div>
   </main>
 
   <script type="module">
@@ -83,7 +87,25 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app), db = getFirestore(app);
-    let user = null, isSignup = false, myShopName = 'My Shop', myShopGroup = 'food';
+    let user = null, isSignup = false, myShopName = 'My Shop', myShopGroup = 'food', soundOn = true, lastCount = null;
+
+    function playChime() {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.3);
+      } catch {}
+    }
+
+    window.toggleSound = () => {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').innerText = soundOn ? '🔔 Sound On' : '🔕 Muted';
+      document.getElementById('soundBtn').className = soundOn ? 'px-3 py-1.5 rounded-xl bg-emerald-600 text-xs font-bold' : 'px-3 py-1.5 rounded-xl bg-slate-600 text-xs font-bold';
+    };
 
     onAuthStateChanged(auth, async (u) => {
       user = u;
@@ -92,15 +114,13 @@
       document.getElementById('logoutBtn').classList.toggle('hidden', !u);
       if (!u) return;
 
-      document.getElementById('sellerBadge').innerText = `Seller ID: ${u.uid.slice(0, 8).toUpperCase()}`;
+      document.getElementById('sellerBadge').innerText = `Seller ID: ${u.uid.slice(0,8).toUpperCase()}`;
       const shopSnap = await getDoc(doc(db, 'shops', u.uid));
       if (shopSnap.exists()) {
         const s = shopSnap.data();
         myShopName = s.name; myShopGroup = s.group;
-        document.getElementById('shopName').value = s.name;
-        document.getElementById('shopGroup').value = s.group;
-        document.getElementById('shopOpen').value = String(s.isOpen);
-        document.getElementById('shopAddr').value = s.address;
+        document.getElementById('shopName').value = s.name; document.getElementById('shopGroup').value = s.group;
+        document.getElementById('shopOpen').value = String(s.isOpen); document.getElementById('shopAddr').value = s.address;
         document.getElementById('shopImg').value = s.banner || '';
       }
 
@@ -112,17 +132,20 @@
       });
 
       onSnapshot(query(collection(db, 'orders'), where('sellerId', '==', u.uid)), (snap) => {
-        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        const total = list.reduce((s,o)=> s + (o.totalAmount||0), 0);
-        const comm = Math.round(total * 0.15);
-        document.getElementById('statSales').innerText = '৳' + total;
-        document.getElementById('statOrders').innerText = list.length;
-        document.getElementById('statComm').innerText = '৳' + comm;
-        document.getElementById('statNet').innerText = '৳' + (total - comm);
+        if (lastCount !== null && snap.size > lastCount) playChime();
+        lastCount = snap.size;
+        const list = snap.docs.map(d=>({id:d.id,...d.data()}));
+        const total = list.reduce((s,o)=>s+(o.totalAmount||0),0), comm = Math.round(total*0.15);
+        document.getElementById('statSales').innerText='৳'+total; document.getElementById('statOrders').innerText=list.length;
+        document.getElementById('statComm').innerText='৳'+comm; document.getElementById('statNet').innerText='৳'+(total-comm);
 
         document.getElementById('ordersList').innerHTML = list.map(o => `
           <div class="p-4 rounded-2xl bg-slate-50 border flex flex-wrap justify-between items-center gap-3">
-            <div><span class="text-xs font-bold text-rose-600">${o.orderNumber} • ${o.status.toUpperCase()}</span><p class="font-bold">${o.items.map(i=>`${i.qty}x ${i.name}`).join(', ')}</p><p class="text-xs text-slate-500">Customer: ${o.customerName} • ৳${o.totalAmount}</p></div>
+            <div>
+              <span class="text-xs font-bold text-rose-600">${o.orderNumber} • ${o.status.toUpperCase()}</span>
+              <p class="font-bold">${o.items.map(i=>`${i.qty}x ${i.name}`).join(', ')}</p>
+              <p class="text-xs text-slate-500">Customer: ${o.customerName} • ৳${o.totalAmount} (${o.paymentMethod.toUpperCase()} - ${o.paymentStatus})</p>
+            </div>
             <div class="flex gap-2">
               <button onclick="setOrd('${o.id}','preparing')" class="px-3 py-1.5 rounded-xl bg-[#0F172A] text-white text-xs font-bold">Prepare</button>
               <button onclick="setOrd('${o.id}','ready_for_pickup')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Ready for Rider</button>
@@ -131,30 +154,30 @@
       });
     });
 
-    window.toggleMode = () => { isSignup = !isSignup; document.getElementById('authTitle').innerText = isSignup ? 'Seller Registration' : 'Seller Sign In'; document.getElementById('sName').classList.toggle('hidden', !isSignup); document.getElementById('modeBtn').innerText = isSignup ? 'Already registered? Sign In' : 'Register as New Seller'; };
+    window.toggleMode = () => { isSignup=!isSignup; document.getElementById('authTitle').innerText=isSignup?'Seller Registration':'Seller Sign In'; document.getElementById('sName').classList.toggle('hidden',!isSignup); document.getElementById('modeBtn').innerText=isSignup?'Already registered? Sign In':'Register as New Seller'; };
     window.submitAuth = async (e) => {
       e.preventDefault();
       try {
         if (isSignup) {
           const cred = await createUserWithEmailAndPassword(auth, document.getElementById('sEmail').value, document.getElementById('sPass').value);
-          await setDoc(doc(db, 'users', cred.user.uid), { uid: cred.user.uid, fullName: document.getElementById('sName').value || 'Seller', email: document.getElementById('sEmail').value, role: 'seller', isVerified: false, isActive: true, createdAt: new Date().toISOString() });
+          await setDoc(doc(db, 'users', cred.user.uid), { uid:cred.user.uid, fullName:document.getElementById('sName').value||'Seller', email:document.getElementById('sEmail').value, role:'seller', isVerified:false, isActive:true, createdAt:new Date().toISOString() });
         } else await signInWithEmailAndPassword(auth, document.getElementById('sEmail').value, document.getElementById('sPass').value);
-      } catch (ex) { document.getElementById('authErr').innerText = ex.message; document.getElementById('authErr').classList.remove('hidden'); }
+      } catch (ex) { document.getElementById('authErr').innerText=ex.message; document.getElementById('authErr').classList.remove('hidden'); }
     };
     window.doLogout = () => signOut(auth);
     window.saveShop = async (e) => {
       e.preventDefault();
       myShopName = document.getElementById('shopName').value; myShopGroup = document.getElementById('shopGroup').value;
-      await setDoc(doc(db, 'shops', user.uid), { sellerId: user.uid, name: myShopName, group: myShopGroup, category: myShopGroup==='food'?'restaurants':'grocery-stores', isOpen: document.getElementById('shopOpen').value==='true', address: document.getElementById('shopAddr').value, banner: document.getElementById('shopImg').value });
+      await setDoc(doc(db,'shops',user.uid), { sellerId:user.uid, name:myShopName, group:myShopGroup, category:myShopGroup==='food'?'pizza':'grocery', isOpen:document.getElementById('shopOpen').value==='true', address:document.getElementById('shopAddr').value, banner:document.getElementById('shopImg').value });
       alert('Shop saved!');
     };
     window.addProduct = async (e) => {
       e.preventDefault();
-      await addDoc(collection(db, 'products'), { sellerId: user.uid, shopName: myShopName, group: myShopGroup, name: document.getElementById('pName').value, price: Number(document.getElementById('pPrice').value), category: document.getElementById('pCat').value, img: document.getElementById('pImg').value, createdAt: new Date().toISOString() });
-      document.getElementById('pName').value = ''; document.getElementById('pPrice').value = '';
+      await addDoc(collection(db,'products'), { sellerId:user.uid, shopName:myShopName, group:myShopGroup, name:document.getElementById('pName').value, price:Number(document.getElementById('pPrice').value), category:document.getElementById('pCat').value, img:document.getElementById('pImg').value, rating:'4.8', createdAt:new Date().toISOString() });
+      document.getElementById('pName').value=''; document.getElementById('pPrice').value='';
     };
-    window.delProd = (id) => deleteDoc(doc(db, 'products', id));
-    window.setOrd = (id, status) => updateDoc(doc(db, 'orders', id), { status });
+    window.delProd = (id) => deleteDoc(doc(db,'products',id));
+    window.setOrd = (id, status) => updateDoc(doc(db,'orders',id), { status });
   </script>
 </body>
 </html>

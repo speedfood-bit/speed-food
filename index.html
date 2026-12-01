@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#E11D48" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>Speed Food — Fast Delivery • Fresh Food • Better Life</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Free Interactive GPS Map (Leaflet + OpenStreetMap) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
@@ -14,7 +15,7 @@
       theme: {
         extend: {
           fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
-          colors: { brand: { red: '#E11D48', crimson: '#D90429', pink: '#FF2E63', yellow: '#FACC15', navy: '#0F172A' } },
+          colors: { brand: { red: '#E11D48', pink: '#FF2E63', yellow: '#FACC15', navy: '#0F172A' } },
           boxShadow: { card: '0 4px 20px -2px rgba(15, 23, 42, 0.07)', glow: '0 10px 25px -5px rgba(225, 29, 72, 0.45)' }
         }
       }
@@ -28,7 +29,7 @@
 </head>
 <body class="bg-[#F6F7FB] text-brand-navy font-sans antialiased pb-24">
 
-  <!-- SPLASH SCREEN -->
+  <!-- SPLASH -->
   <div id="splash" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-br from-brand-red to-brand-pink text-white transition-opacity duration-500">
     <div class="w-24 h-24 rounded-3xl bg-white/15 backdrop-blur-md p-4 shadow-2xl border border-white/25 animate-bounce">
       <svg viewBox="0 0 64 64" fill="none" class="w-full h-full">
@@ -46,15 +47,12 @@
     <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="toastMsg">Done</span>
   </div>
 
-  <!-- SIDE MENU DRAWER -->
+  <!-- SIDE MENU -->
   <div id="sideDrawer" class="hidden fixed inset-0 z-[80] flex bg-brand-navy/50 backdrop-blur-sm">
     <div class="w-72 bg-white h-full flex flex-col justify-between p-5 shadow-2xl">
       <div class="space-y-5">
         <div class="flex items-center justify-between border-b pb-4">
-          <div class="flex items-center gap-2">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-red to-brand-pink p-1.5"><svg viewBox="0 0 64 64" fill="none"><rect x="16" y="18" width="15" height="13" rx="3" fill="#fff"/><path d="M17 36H35L43 24H49L54 38H45" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/><circle cx="48" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/></svg></div>
-            <span class="font-extrabold text-lg text-brand-red">Speed Food</span>
-          </div>
+          <span class="font-extrabold text-lg text-brand-red">Speed Food</span>
           <button onclick="toggleSideMenu(false)" class="p-1.5 rounded-full bg-slate-100 text-xs font-bold">✕</button>
         </div>
         <div class="space-y-1 text-sm font-bold text-slate-700">
@@ -66,7 +64,7 @@
           <button onclick="goView('profile'); toggleSideMenu(false)" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-rose-50 hover:text-brand-red">My Profile</button>
         </div>
         <div class="pt-4 border-t space-y-1 text-xs font-bold text-slate-500">
-          <p class="px-3 text-[10px] uppercase tracking-wider text-slate-400">Partner & Admin</p>
+          <p class="px-3 text-[10px] uppercase tracking-wider text-slate-400">Operations</p>
           <a href="seller.html" class="block px-3 py-2 rounded-xl hover:bg-slate-100">Seller Portal</a>
           <a href="delivery.html" class="block px-3 py-2 rounded-xl hover:bg-slate-100">Delivery Partner App</a>
           <a href="admin.html" class="block px-3 py-2 rounded-xl text-brand-red hover:bg-rose-50">Super Admin Panel</a>
@@ -77,111 +75,58 @@
     <div class="flex-1" onclick="toggleSideMenu(false)"></div>
   </div>
 
-  <!-- ==================== VIEW 1: HOME SCREEN ==================== -->
+  <!-- VIEW 1: HOME -->
   <div id="view-home" class="app-view">
-    <!-- Top Curved Pink/Red Header -->
     <div class="bg-gradient-to-r from-[#FF2E63] via-[#E11D48] to-[#FF2E63] pt-4 pb-8 px-4 rounded-b-[28px] shadow-md">
       <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-        <button onclick="toggleSideMenu(true)" class="w-10 h-10 rounded-full bg-white/20 text-white flex items-center justify-center backdrop-blur-sm">
+        <button onclick="toggleSideMenu(true)" class="w-10 h-10 rounded-full bg-white/20 text-white flex items-center justify-center">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
-
-        <!-- White Location Pill with GPS -->
         <button onclick="openLocModal()" class="flex items-center gap-1.5 bg-white px-4 py-2 rounded-full shadow-md text-xs font-bold text-brand-navy max-w-[210px]">
           <svg class="w-4 h-4 text-brand-red shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
           <span id="topLocationText" class="truncate">Dhaka, Bangladesh</span>
-          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
         </button>
-
-        <!-- Notification Bell -->
         <button onclick="goView('track')" class="relative w-10 h-10 rounded-full bg-white text-brand-navy flex items-center justify-center shadow-md">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-          <span id="notifDot" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-brand-red text-white text-[10px] font-extrabold flex items-center justify-center">1</span>
         </button>
       </div>
     </div>
 
     <div class="max-w-5xl mx-auto px-4 -mt-4 space-y-6">
-      <!-- Brand Logo Block -->
       <div class="bg-white rounded-3xl p-4 shadow-card border border-pink-100/80 flex flex-col items-center text-center">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-red to-brand-pink p-2 shadow-glow">
-            <svg viewBox="0 0 64 64" fill="none" class="w-full h-full">
-              <path d="M4 26H16" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><rect x="16" y="18" width="15" height="13" rx="3" fill="#fff"/>
-              <path d="M17 36H35L43 24H49L54 38H45" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="22" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/><circle cx="48" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/>
-            </svg>
+            <svg viewBox="0 0 64 64" fill="none" class="w-full h-full"><path d="M4 26H16" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><rect x="16" y="18" width="15" height="13" rx="3" fill="#fff"/><path d="M17 36H35L43 24H49L54 38H45" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/><circle cx="22" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/><circle cx="48" cy="44" r="6" fill="#0F172A" stroke="#fff" stroke-width="2.5"/></svg>
           </div>
           <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-red italic">Speed <span class="text-brand-navy not-italic">Food</span></span>
         </div>
         <p class="text-[11px] font-bold text-slate-500 mt-1">Fast Delivery • Fresh Food • Better Life</p>
       </div>
 
-      <!-- ADMIN-CONTROLLED HERO RED BANNER -->
       <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#D90429] via-[#E11D48] to-[#FF2E63] text-white p-5 sm:p-8 shadow-glow flex items-center justify-between gap-4">
         <div class="space-y-3 z-10 max-w-[58%]">
           <h2 id="heroHeading" class="text-xl sm:text-3xl font-extrabold leading-tight">Delicious Food<br/>Delivered Fast!</h2>
-          <button onclick="goView('food')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-yellow text-brand-navy text-xs sm:text-sm font-extrabold shadow hover:scale-105 transition">
-            <span id="heroCta">Order Now</span> <span>→</span>
-          </button>
+          <button onclick="goView('food')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-yellow text-brand-navy text-xs sm:text-sm font-extrabold shadow">Order Now →</button>
         </div>
-        <img id="heroBurgerImg" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Food" class="w-32 h-28 sm:w-52 sm:h-40 object-cover rounded-2xl shadow-xl border-2 border-white/25 rotate-2 shrink-0" />
+        <img id="heroBurgerImg" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" class="w-32 h-28 sm:w-52 sm:h-40 object-cover rounded-2xl shadow-xl border-2 border-white/25 rotate-2 shrink-0" />
       </div>
 
-      <!-- 4x2 ICON CATEGORY GRID (Exact Match to Mockup) -->
       <div class="grid grid-cols-4 gap-3 text-center">
-        <button onclick="goView('food')" class="bg-white rounded-2xl p-3 shadow-card border border-slate-100 flex flex-col items-center gap-1.5 hover:border-brand-red/40 transition">
-          <span class="w-11 h-11 rounded-2xl bg-rose-50 text-brand-red flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
-          </span>
-          <span class="text-[11px] font-bold">Food</span>
-        </button>
-        <button onclick="goView('grocery')" class="bg-white rounded-2xl p-3 shadow-card border border-slate-100 flex flex-col items-center gap-1.5 hover:border-emerald-400 transition">
-          <span class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-          </span>
-          <span class="text-[11px] font-bold">Grocery</span>
-        </button>
-        <button onclick="goView('shops')" class="bg-white rounded-2xl p-3 shadow-card border border-slate-100 flex flex-col items-center gap-1.5 hover:border-brand-red/40 transition">
-          <span class="w-11 h-11 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l2-5h14l2 5M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9M9 20v-6h6v6"/></svg>
-          </span>
-          <span class="text-[11px] font-bold">Shops</span>
-        </button>
-        <button onclick="openCategoryFiltered('shops','pharmacy')" class="bg-white rounded-2xl p-3 shadow-card border border-slate-100 flex flex-col items-center gap-1.5 hover:border-sky-400 transition">
-          <span class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
-          </span>
-          <span class="text-[11px] font-bold">Pharmacy</span>
-        </button>
-        <button onclick="openCategoryFiltered('grocery','fruits')" class="bg-white rounded-2xl p-3 shadow-card border border-slate-100 flex flex-col items-center gap-1.5">
-          <span class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-extrabold text-sm">FRU</span>
-          <span class="text-[11px] font-bold">Fruits</span>
-        </button>
-        <button onclick="openCategoryFiltered('food','bakery')" class="bg-white rounded-2xl p-3 shadow-card border border-slate-100 flex flex-col items-center gap-1.5">
-          <span class="w-11 h-11 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center font-extrabold text-sm">BAK</span>
-          <span class="text-[11px] font-bold">Bakery</span>
-        </button>
-        <button onclick="openCategoryFiltered('grocery','beverages')" class="bg-white rounded-2xl p-3 shadow-card border border-slate-100 flex flex-col items-center gap-1.5">
-          <span class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-sm">BEV</span>
-          <span class="text-[11px] font-bold">Beverages</span>
-        </button>
-        <button onclick="goView('shops')" class="bg-white rounded-2xl p-3 shadow-card border border-slate-100 flex flex-col items-center gap-1.5">
-          <span class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center font-extrabold">•••</span>
-          <span class="text-[11px] font-bold">More</span>
-        </button>
+        <button onclick="goView('food')" class="bg-white rounded-2xl p-3 shadow-card border flex flex-col items-center gap-1.5"><span class="w-11 h-11 rounded-2xl bg-rose-50 text-brand-red flex items-center justify-center font-extrabold text-xs">FOOD</span><span class="text-[11px] font-bold">Food</span></button>
+        <button onclick="goView('grocery')" class="bg-white rounded-2xl p-3 shadow-card border flex flex-col items-center gap-1.5"><span class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-extrabold text-xs">MART</span><span class="text-[11px] font-bold">Grocery</span></button>
+        <button onclick="goView('shops')" class="bg-white rounded-2xl p-3 shadow-card border flex flex-col items-center gap-1.5"><span class="w-11 h-11 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center font-extrabold text-xs">SHOP</span><span class="text-[11px] font-bold">Shops</span></button>
+        <button onclick="openCategoryFiltered('shops','pharmacy')" class="bg-white rounded-2xl p-3 shadow-card border flex flex-col items-center gap-1.5"><span class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center font-extrabold text-xs">MED</span><span class="text-[11px] font-bold">Pharmacy</span></button>
+        <button onclick="openCategoryFiltered('grocery','fruits')" class="bg-white rounded-2xl p-3 shadow-card border flex flex-col items-center gap-1.5"><span class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-extrabold text-xs">FRU</span><span class="text-[11px] font-bold">Fruits</span></button>
+        <button onclick="openCategoryFiltered('food','bakery')" class="bg-white rounded-2xl p-3 shadow-card border flex flex-col items-center gap-1.5"><span class="w-11 h-11 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center font-extrabold text-xs">BAK</span><span class="text-[11px] font-bold">Bakery</span></button>
+        <button onclick="openCategoryFiltered('grocery','beverages')" class="bg-white rounded-2xl p-3 shadow-card border flex flex-col items-center gap-1.5"><span class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-xs">BEV</span><span class="text-[11px] font-bold">Beverages</span></button>
+        <button onclick="goView('shops')" class="bg-white rounded-2xl p-3 shadow-card border flex flex-col items-center gap-1.5"><span class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center font-extrabold">•••</span><span class="text-[11px] font-bold">More</span></button>
       </div>
 
-      <!-- POPULAR RESTAURANTS -->
       <section class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base sm:text-lg font-extrabold">Popular Restaurants</h3>
-          <button onclick="goView('shops')" class="text-xs font-bold text-brand-red">See All →</button>
-        </div>
+        <div class="flex items-center justify-between"><h3 class="text-base sm:text-lg font-extrabold">Popular Restaurants</h3><button onclick="goView('shops')" class="text-xs font-bold text-brand-red">See All →</button></div>
         <div id="homeShopsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
       </section>
 
-      <!-- ADMIN-CONTROLLED PROMO BANNER (Get 50% OFF) -->
       <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-pink-100 via-rose-100 to-pink-200 p-5 flex items-center justify-between gap-3 border border-pink-200">
         <div class="space-y-2 z-10">
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-red text-white text-[10px] font-extrabold uppercase">Special Offer</span>
@@ -191,113 +136,114 @@
         <img id="promoImg" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80" class="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl object-cover shadow-md shrink-0" />
       </div>
 
-      <!-- TRUST FOOTER STRIP -->
       <div class="bg-gradient-to-r from-brand-red to-brand-pink text-white rounded-2xl px-4 py-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-bold text-center">
-        <span>⚡ Fast Delivery</span>
-        <span>🛡️ Secure Payment</span>
-        <span>🎧 24/7 Support</span>
-        <span>🌐 Worldwide Service</span>
+        <span>⚡ Fast Delivery</span><span>🛡️ Secure Payment</span><span>🎧 24/7 Support</span><span>🌐 Worldwide Service</span>
       </div>
     </div>
   </div>
 
-  <!-- ==================== VIEW 2: FOOD SCREEN ==================== -->
+  <!-- VIEW 2: FOOD -->
   <div id="view-food" class="app-view hidden max-w-5xl mx-auto">
     <div class="sticky top-0 z-30 bg-white px-4 py-3.5 border-b flex items-center justify-between">
-      <button onclick="goView('home')" class="flex items-center gap-2 font-extrabold text-base"><span>←</span> Food</button>
+      <button onclick="goView('home')" class="font-extrabold text-base">← Food</button>
       <button onclick="goView('cart')" class="px-3 py-1.5 rounded-full bg-rose-50 text-brand-red text-xs font-bold">Cart (<span class="cart-badge-sync">0</span>)</button>
     </div>
     <div class="p-4 space-y-4">
-      <input id="foodSearch" oninput="renderFoodScreen()" placeholder="Search for food..." class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-brand-red"/>
+      <input id="foodSearch" oninput="renderFoodScreen()" placeholder="Search for food..." class="w-full px-4 py-2.5 rounded-2xl bg-white border text-sm focus:outline-none focus:border-brand-red"/>
       <div id="foodFilterRow" class="flex gap-2 overflow-x-auto no-scrollbar"></div>
       <div id="foodGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
     </div>
   </div>
 
-  <!-- ==================== VIEW 3: GROCERY SCREEN ==================== -->
+  <!-- VIEW 3: GROCERY -->
   <div id="view-grocery" class="app-view hidden max-w-5xl mx-auto">
     <div class="sticky top-0 z-30 bg-white px-4 py-3.5 border-b flex items-center justify-between">
-      <button onclick="goView('home')" class="flex items-center gap-2 font-extrabold text-base"><span>←</span> Grocery</button>
+      <button onclick="goView('home')" class="font-extrabold text-base">← Grocery</button>
       <button onclick="goView('cart')" class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">Cart (<span class="cart-badge-sync">0</span>)</button>
     </div>
     <div class="p-4 space-y-5">
-      <input id="grocerySearch" oninput="renderGroceryScreen()" placeholder="Search for groceries..." class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-emerald-500"/>
-      <!-- Green Grocery Banner -->
-      <div class="rounded-3xl bg-gradient-to-r from-emerald-600 to-green-500 text-white p-5 flex items-center justify-between gap-3 shadow-md">
-        <div class="space-y-2">
-          <h3 id="grocBannerTitle" class="text-lg sm:text-2xl font-extrabold leading-tight">Fresh Groceries<br/>at Your Doorstep!</h3>
-          <button onclick="setGrocCat('all')" class="px-4 py-1.5 rounded-full bg-brand-yellow text-brand-navy text-xs font-extrabold">Shop Now →</button>
-        </div>
+      <input id="grocerySearch" oninput="renderGroceryScreen()" placeholder="Search for groceries..." class="w-full px-4 py-2.5 rounded-2xl bg-white border text-sm"/>
+      <div class="rounded-3xl bg-gradient-to-r from-emerald-600 to-green-500 text-white p-5 flex items-center justify-between gap-3">
+        <div class="space-y-2"><h3 class="text-lg sm:text-2xl font-extrabold leading-tight">Fresh Groceries<br/>at Your Doorstep!</h3><button onclick="setGrocCat('all')" class="px-4 py-1.5 rounded-full bg-brand-yellow text-brand-navy text-xs font-extrabold">Shop Now →</button></div>
         <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80" class="w-24 h-24 rounded-2xl object-cover border-2 border-white/30"/>
       </div>
-      <!-- 4x2 Grocery Cats -->
-      <div class="grid grid-cols-4 gap-2.5 text-center text-[11px] font-bold">
-        <button onclick="setGrocCat('fruits')" class="bg-white p-2.5 rounded-2xl border shadow-sm">Fruits</button>
-        <button onclick="setGrocCat('vegetables')" class="bg-white p-2.5 rounded-2xl border shadow-sm">Vegetables</button>
-        <button onclick="setGrocCat('rice-flour')" class="bg-white p-2.5 rounded-2xl border shadow-sm">Rice & Flour</button>
-        <button onclick="setGrocCat('snacks')" class="bg-white p-2.5 rounded-2xl border shadow-sm">Snacks</button>
-        <button onclick="setGrocCat('beverages')" class="bg-white p-2.5 rounded-2xl border shadow-sm">Beverages</button>
-        <button onclick="setGrocCat('dairy')" class="bg-white p-2.5 rounded-2xl border shadow-sm">Dairy</button>
-        <button onclick="setGrocCat('meat-fish')" class="bg-white p-2.5 rounded-2xl border shadow-sm">Meat & Fish</button>
-        <button onclick="setGrocCat('all')" class="bg-white p-2.5 rounded-2xl border shadow-sm text-emerald-600">All</button>
+      <div class="grid grid-cols-4 gap-2 text-center text-[11px] font-bold">
+        <button onclick="setGrocCat('fruits')" class="bg-white p-2.5 rounded-2xl border">Fruits</button>
+        <button onclick="setGrocCat('vegetables')" class="bg-white p-2.5 rounded-2xl border">Vegetables</button>
+        <button onclick="setGrocCat('rice-flour')" class="bg-white p-2.5 rounded-2xl border">Rice & Flour</button>
+        <button onclick="setGrocCat('snacks')" class="bg-white p-2.5 rounded-2xl border">Snacks</button>
+        <button onclick="setGrocCat('beverages')" class="bg-white p-2.5 rounded-2xl border">Beverages</button>
+        <button onclick="setGrocCat('dairy')" class="bg-white p-2.5 rounded-2xl border">Dairy</button>
+        <button onclick="setGrocCat('meat-fish')" class="bg-white p-2.5 rounded-2xl border">Meat & Fish</button>
+        <button onclick="setGrocCat('all')" class="bg-white p-2.5 rounded-2xl border text-emerald-600">All</button>
       </div>
-      <h4 class="font-extrabold text-base">Best Selling</h4>
       <div id="groceryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
     </div>
   </div>
 
-  <!-- ==================== VIEW 4: SHOPS SCREEN ==================== -->
+  <!-- VIEW 4: SHOPS -->
   <div id="view-shops" class="app-view hidden max-w-5xl mx-auto">
     <div class="sticky top-0 z-30 bg-white px-4 py-3.5 border-b flex items-center justify-between">
-      <button onclick="goView('home')" class="flex items-center gap-2 font-extrabold text-base"><span>←</span> Shops</button>
+      <button onclick="goView('home')" class="font-extrabold text-base">← Shops</button>
       <button onclick="goView('cart')" class="px-3 py-1.5 rounded-full bg-rose-50 text-brand-red text-xs font-bold">Cart (<span class="cart-badge-sync">0</span>)</button>
     </div>
     <div class="p-4 space-y-5">
-      <input id="shopsSearch" oninput="renderShopsScreen()" placeholder="Search for shops..." class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-brand-red"/>
-      <div class="rounded-3xl bg-gradient-to-r from-rose-100 to-pink-100 p-5 flex items-center justify-between border border-pink-200">
-        <div class="space-y-2">
-          <h3 class="text-lg font-extrabold text-brand-navy">Explore Top Shops<br/>Near You</h3>
-          <button onclick="setShopFilter('all')" class="px-4 py-1.5 rounded-full bg-brand-red text-white text-xs font-bold">Shop Now →</button>
-        </div>
-        <div class="w-16 h-16 rounded-2xl bg-white text-brand-red flex items-center justify-center shadow font-extrabold">SHOP</div>
-      </div>
+      <input id="shopsSearch" oninput="renderShopsScreen()" placeholder="Search for shops..." class="w-full px-4 py-2.5 rounded-2xl bg-white border text-sm"/>
       <div class="grid grid-cols-4 gap-2 text-center text-[11px] font-bold">
         <button onclick="setShopFilter('food')" class="bg-white p-3 rounded-2xl border">Restaurants</button>
         <button onclick="setShopFilter('grocery')" class="bg-white p-3 rounded-2xl border">Stores</button>
         <button onclick="setShopFilter('pharmacy')" class="bg-white p-3 rounded-2xl border">Pharmacy</button>
         <button onclick="setShopFilter('bakery')" class="bg-white p-3 rounded-2xl border">Bakery</button>
       </div>
-      <h4 class="font-extrabold text-base">Popular Shops</h4>
       <div id="allShopsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
     </div>
   </div>
 
-  <!-- ==================== VIEW 5: MY CART SCREEN ==================== -->
+  <!-- VIEW 5: MY CART (WITH MANUAL bKash / Nagad TrxID + COD) -->
   <div id="view-cart" class="app-view hidden max-w-2xl mx-auto">
     <div class="sticky top-0 z-30 bg-white px-4 py-3.5 border-b flex items-center justify-between">
-      <button onclick="goView('home')" class="flex items-center gap-2 font-extrabold text-base"><span>←</span> My Cart</button>
+      <button onclick="goView('home')" class="font-extrabold text-base">← My Cart</button>
       <button onclick="clearCart()" class="text-xs font-bold text-slate-400 hover:text-brand-red">Clear</button>
     </div>
     <div class="p-4 space-y-4">
       <div id="cartItemsBox" class="space-y-3"></div>
-      <div id="cartSummaryBox" class="hidden bg-white rounded-3xl p-5 border border-slate-100 shadow-card space-y-3">
+      <div id="cartSummaryBox" class="hidden bg-white rounded-3xl p-5 border shadow-card space-y-3">
         <div>
           <label class="text-[11px] font-bold uppercase text-slate-400">Delivery Address</label>
-          <input id="cartAddrInput" value="Dhaka, Bangladesh" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold"/>
+          <input id="cartAddrInput" value="Dhaka, Bangladesh" class="mt-1 w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold"/>
         </div>
         <div class="flex gap-2">
-          <input id="cartCouponInput" placeholder="Promo Code (e.g. SPEED20)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs"/>
+          <input id="cartCouponInput" placeholder="Promo Code (e.g. SPEED20)" class="flex-1 px-3.5 py-2 rounded-xl border text-xs"/>
           <button onclick="applyCartCoupon()" class="px-4 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold">Apply</button>
         </div>
-        <select id="cartPaySelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white">
-          <option value="cod">Cash on Delivery</option>
-          <option value="bkash">bKash (Merchant Verification Pending)</option>
-          <option value="nagad">Nagad (Merchant Verification Pending)</option>
-          <option value="sslcommerz">Cards / SSLCommerz (Pending)</option>
-        </select>
+
+        <!-- Payment Selector -->
+        <div class="space-y-2">
+          <label class="text-[11px] font-bold uppercase text-slate-400">Select Payment Method</label>
+          <select id="cartPaySelect" onchange="onPayChange(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border text-xs font-bold bg-white">
+            <option value="cod">Cash on Delivery (Pay Rider at Doorstep)</option>
+            <option value="bkash">bKash (Send Money / Cash Out + TrxID)</option>
+            <option value="nagad">Nagad (Send Money / Cash Out + TrxID)</option>
+          </select>
+
+          <!-- Manual bKash/Nagad Payment Box -->
+          <div id="trxBox" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between">
+              <div>
+                <p id="payTargetTitle" class="font-extrabold text-brand-red">Send Money to bKash</p>
+                <p id="payTargetNum" class="text-base font-extrabold text-brand-navy">Not Set Yet</p>
+                <p id="payTargetType" class="text-[11px] text-slate-500">Personal (Send Money)</p>
+              </div>
+              <button type="button" onclick="copyPayNum()" class="px-3 py-1.5 rounded-xl bg-white border font-bold text-brand-red">Copy</button>
+            </div>
+            <input id="senderPhoneInput" type="tel" placeholder="Your bKash/Nagad Number (017XXXXXXXX)" class="w-full px-3 py-2 rounded-xl border bg-white"/>
+            <input id="trxIdInput" type="text" placeholder="Transaction ID (e.g. BGD82K91X)" class="w-full px-3 py-2 rounded-xl border bg-white uppercase font-mono"/>
+          </div>
+        </div>
+
         <div class="pt-3 border-t space-y-1.5 text-sm">
           <div class="flex justify-between text-slate-500"><span>Subtotal</span><span id="cSub" class="font-bold text-brand-navy">৳0</span></div>
-          <div class="flex justify-between text-slate-500"><span>Delivery Fee</span><span class="font-bold text-brand-navy">৳40</span></div>
+          <div class="flex justify-between text-slate-500"><span>Delivery Fee</span><span id="cDelFee" class="font-bold text-brand-navy">৳40</span></div>
           <div id="cDiscRow" class="hidden flex justify-between text-emerald-600 font-bold"><span>Discount</span><span id="cDisc">-৳0</span></div>
           <div class="flex justify-between text-base font-extrabold pt-2 border-t"><span>Total</span><span id="cTotal" class="text-brand-red">৳0</span></div>
         </div>
@@ -306,149 +252,101 @@
     </div>
   </div>
 
-  <!-- ==================== VIEW 6: TRACK ORDER + LIVE GPS MAP ==================== -->
+  <!-- VIEW 6: TRACK ORDER (GPS MAP) -->
   <div id="view-track" class="app-view hidden max-w-3xl mx-auto">
     <div class="sticky top-0 z-30 bg-white px-4 py-3.5 border-b flex items-center justify-between">
-      <button onclick="goView('home')" class="flex items-center gap-2 font-extrabold text-base"><span>←</span> Track Order</button>
+      <button onclick="goView('home')" class="font-extrabold text-base">← Track Order</button>
       <button onclick="detectMyGps(true)" class="px-3 py-1.5 rounded-full bg-rose-50 text-brand-red text-xs font-bold">📍 My Live GPS</button>
     </div>
     <div class="p-4 space-y-4">
-      <!-- Real Interactive GPS Map -->
-      <div class="relative rounded-3xl overflow-hidden border border-slate-200 shadow-card">
+      <div class="relative rounded-3xl overflow-hidden border shadow-card">
         <div id="trackMap" class="w-full h-64 sm:h-80 bg-slate-200"></div>
-        <div class="absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur px-3.5 py-2 rounded-2xl shadow-md text-center">
-          <p class="text-[10px] font-bold text-slate-400 uppercase">Estimated</p>
-          <p id="etaText" class="text-sm font-extrabold text-brand-navy">12–20 min</p>
+        <div class="absolute top-3 right-3 z-[400] bg-white/95 px-3.5 py-2 rounded-2xl shadow-md text-center">
+          <p class="text-[10px] font-bold text-slate-400 uppercase">Estimated</p><p class="text-sm font-extrabold">12–20 min</p>
         </div>
       </div>
-
-      <!-- Active Order & Timeline -->
-      <div id="trackOrderCard" class="bg-white rounded-3xl p-5 border border-slate-100 shadow-card space-y-4">
+      <div class="bg-white rounded-3xl p-5 border shadow-card space-y-4">
         <div class="flex justify-between items-center border-b pb-3">
-          <div><p id="trkOrderNo" class="font-extrabold text-base text-brand-navy">No Active Order</p><p id="trkOrderSub" class="text-xs text-slate-400">Place an order to track live GPS</p></div>
+          <div><p id="trkOrderNo" class="font-extrabold text-base">No Active Order</p><p id="trkOrderSub" class="text-xs text-slate-400">Place an order to track</p></div>
           <span id="trkBadge" class="px-3 py-1 rounded-full bg-rose-50 text-brand-red text-xs font-bold">Ready</span>
         </div>
-        <div id="trkTimeline" class="space-y-4 text-xs"></div>
+        <div id="trkTimeline" class="space-y-3 text-xs"></div>
       </div>
-
-      <!-- Past Orders List -->
-      <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-card space-y-3">
+      <div class="bg-white rounded-3xl p-5 border shadow-card space-y-3">
         <h4 class="font-extrabold text-sm">Order History</h4>
         <div id="historyOrdersList" class="space-y-2.5 text-xs"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== VIEW 7: WALLET & PAYMENTS ==================== -->
+  <!-- VIEW 7: WALLET -->
   <div id="view-wallet" class="app-view hidden max-w-2xl mx-auto">
-    <div class="sticky top-0 z-30 bg-white px-4 py-3.5 border-b flex items-center justify-between">
-      <button onclick="goView('home')" class="flex items-center gap-2 font-extrabold text-base"><span>←</span> Wallet & Payments</button>
-    </div>
+    <div class="sticky top-0 z-30 bg-white px-4 py-3.5 border-b"><button onclick="goView('home')" class="font-extrabold text-base">← Wallet & Payments</button></div>
     <div class="p-4 space-y-4">
       <div class="rounded-3xl bg-gradient-to-br from-brand-navy to-brand-red text-white p-6 shadow-glow space-y-2">
-        <p class="text-xs text-pink-200 font-bold uppercase">Speed Food Wallet</p>
-        <h3 class="text-3xl font-extrabold">৳0.00</h3>
-        <p class="text-[11px] text-slate-300">Digital wallet top-ups require verified payment gateway activation.</p>
-      </div>
-      <div class="bg-white rounded-3xl p-5 border space-y-3 text-sm font-bold">
-        <div class="flex justify-between items-center py-2 border-b"><span>Cash on Delivery</span><span class="text-xs text-emerald-600">● Active</span></div>
-        <div class="flex justify-between items-center py-2 border-b"><span>bKash</span><span class="text-xs text-amber-600">Pending Merchant API</span></div>
-        <div class="flex justify-between items-center py-2"><span>Nagad / SSLCommerz</span><span class="text-xs text-amber-600">Pending Merchant API</span></div>
+        <p class="text-xs text-pink-200 font-bold uppercase">Speed Food Payments</p>
+        <h3 class="text-2xl font-extrabold">COD • bKash • Nagad</h3>
+        <p class="text-[11px] text-slate-300">Pay via Cash on Delivery or submit bKash/Nagad TrxID at checkout.</p>
       </div>
     </div>
   </div>
 
-  <!-- ==================== VIEW 8: MY PROFILE SCREEN (Exact Mockup Match) ==================== -->
+  <!-- VIEW 8: PROFILE -->
   <div id="view-profile" class="app-view hidden max-w-2xl mx-auto">
     <div class="sticky top-0 z-30 bg-white px-4 py-3.5 border-b flex items-center justify-between">
-      <button onclick="goView('home')" class="flex items-center gap-2 font-extrabold text-base"><span>←</span> My Profile</button>
-      <button onclick="openEditProfileModal()" class="p-1.5 rounded-full hover:bg-slate-100">⚙️</button>
+      <button onclick="goView('home')" class="font-extrabold text-base">← My Profile</button>
+      <button onclick="openEditProfileModal()">⚙️</button>
     </div>
-
     <div class="p-4 space-y-4">
-      <!-- Guest View -->
       <div id="profGuestCard" class="bg-white rounded-3xl p-6 border shadow-card text-center space-y-3">
         <h3 class="font-extrabold text-lg">Sign in to Speed Food</h3>
-        <p class="text-xs text-slate-500">Manage your profile, saved GPS addresses & live orders.</p>
         <div class="flex gap-2 justify-center">
           <button onclick="openAuth('login')" class="px-6 py-2.5 rounded-full bg-brand-red text-white text-xs font-bold shadow-glow">Log In</button>
-          <button onclick="openAuth('signup')" class="px-6 py-2.5 rounded-full border border-slate-200 text-xs font-bold">Sign Up</button>
+          <button onclick="openAuth('signup')" class="px-6 py-2.5 rounded-full border text-xs font-bold">Sign Up</button>
         </div>
       </div>
-
-      <!-- Logged In Profile Card -->
       <div id="profUserCard" class="hidden bg-white rounded-3xl p-5 border shadow-card flex items-center gap-4">
-        <div id="profAvatar" class="w-16 h-16 rounded-full bg-gradient-to-br from-brand-red to-brand-pink text-white text-2xl font-extrabold flex items-center justify-center shrink-0">U</div>
+        <div id="profAvatar" class="w-16 h-16 rounded-full bg-gradient-to-br from-brand-red to-brand-pink text-white text-2xl font-extrabold flex items-center justify-center">U</div>
         <div class="flex-1 min-w-0">
-          <h3 id="profDisplayName" class="font-extrabold text-lg truncate">User Name</h3>
-          <p id="profDisplayPhone" class="text-xs text-slate-500">+880 ••••</p>
-          <p id="profDisplayId" class="text-[10px] font-mono font-bold text-brand-red mt-0.5">ID: SF-000000</p>
-          <button onclick="openEditProfileModal()" class="mt-2 px-4 py-1 rounded-full border border-brand-red text-brand-red text-xs font-bold hover:bg-rose-50 transition">Edit Profile</button>
+          <h3 id="profDisplayName" class="font-extrabold text-lg truncate">User</h3>
+          <p id="profDisplayPhone" class="text-xs text-slate-500">+880</p>
+          <p id="profDisplayId" class="text-[10px] font-mono font-bold text-brand-red">ID: SF-000000</p>
+          <button onclick="openEditProfileModal()" class="mt-2 px-4 py-1 rounded-full border border-brand-red text-brand-red text-xs font-bold">Edit Profile</button>
         </div>
       </div>
-
-      <!-- Menu List -->
-      <div class="bg-white rounded-3xl border shadow-card divide-y divide-slate-100 text-sm font-bold">
-        <button onclick="goView('track')" class="w-full px-5 py-3.5 flex justify-between items-center hover:bg-slate-50"><span>My Orders</span><span class="text-slate-400">›</span></button>
-        <button onclick="openLocModal()" class="w-full px-5 py-3.5 flex justify-between items-center hover:bg-slate-50"><span>My Addresses (GPS)</span><span class="text-slate-400">›</span></button>
-        <button onclick="goView('wallet')" class="w-full px-5 py-3.5 flex justify-between items-center hover:bg-slate-50"><span>Wallet & Payments</span><span class="text-slate-400">›</span></button>
-        <button onclick="showToast('Reviews feature coming soon')" class="w-full px-5 py-3.5 flex justify-between items-center hover:bg-slate-50"><span>My Reviews</span><span class="text-slate-400">›</span></button>
-        <button onclick="showToast('Support: help@speedfood.app')" class="w-full px-5 py-3.5 flex justify-between items-center hover:bg-slate-50"><span>Support</span><span class="text-slate-400">›</span></button>
-        <button onclick="showToast('Speed Food v2.0 • Fast Delivery')" class="w-full px-5 py-3.5 flex justify-between items-center hover:bg-slate-50"><span>About Speed Food</span><span class="text-slate-400">›</span></button>
-        <button id="profLogoutBtn" onclick="doLogout()" class="hidden w-full px-5 py-3.5 flex justify-between items-center text-brand-red hover:bg-rose-50"><span>Log Out</span><span>›</span></button>
-      </div>
-
-      <!-- Need Help Red Banner -->
-      <div onclick="showToast('24/7 Support: help@speedfood.app')" class="cursor-pointer rounded-2xl bg-gradient-to-r from-brand-red to-brand-pink text-white p-4 flex justify-between items-center shadow-glow">
-        <div><p class="font-extrabold text-sm">Need Help?</p><p class="text-xs text-pink-100">Contact Us</p></div>
-        <span class="font-extrabold text-lg">→</span>
+      <div class="bg-white rounded-3xl border shadow-card divide-y text-sm font-bold">
+        <button onclick="goView('track')" class="w-full px-5 py-3.5 flex justify-between"><span>My Orders</span><span>›</span></button>
+        <button onclick="openLocModal()" class="w-full px-5 py-3.5 flex justify-between"><span>My Addresses (GPS)</span><span>›</span></button>
+        <button onclick="goView('wallet')" class="w-full px-5 py-3.5 flex justify-between"><span>Wallet & Payments</span><span>›</span></button>
+        <button id="profLogoutBtn" onclick="doLogout()" class="hidden w-full px-5 py-3.5 flex justify-between text-brand-red"><span>Log Out</span><span>›</span></button>
       </div>
     </div>
   </div>
 
-  <!-- BOTTOM APP BAR WITH CENTER FLOATING CART FAB -->
+  <!-- BOTTOM BAR -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-4 h-16 flex items-center justify-around text-[11px] font-bold text-slate-500">
-    <button onclick="goView('home')" id="nav-home" class="nav-tab flex flex-col items-center gap-0.5 text-brand-red">
-      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
-      <span>Home</span>
-    </button>
-    <button onclick="goView('track')" id="nav-track" class="nav-tab flex flex-col items-center gap-0.5">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>
-      <span>Orders</span>
-    </button>
-
-    <!-- Center Floating Red Cart Button -->
+    <button onclick="goView('home')" id="nav-home" class="nav-tab flex flex-col items-center gap-0.5 text-brand-red"><span>Home</span></button>
+    <button onclick="goView('track')" id="nav-track" class="nav-tab flex flex-col items-center gap-0.5"><span>Orders</span></button>
     <button onclick="goView('cart')" class="-mt-7 w-14 h-14 rounded-full bg-gradient-to-br from-brand-red to-brand-pink text-white shadow-glow border-4 border-white flex items-center justify-center relative">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
       <span id="fabCartBadge" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-brand-navy text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
     </button>
-
-    <button onclick="goView('wallet')" id="nav-wallet" class="nav-tab flex flex-col items-center gap-0.5">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-      <span>Wallet</span>
-    </button>
-    <button onclick="goView('profile')" id="nav-profile" class="nav-tab flex flex-col items-center gap-0.5">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-      <span>Profile</span>
-    </button>
+    <button onclick="goView('wallet')" id="nav-wallet" class="nav-tab flex flex-col items-center gap-0.5"><span>Wallet</span></button>
+    <button onclick="goView('profile')" id="nav-profile" class="nav-tab flex flex-col items-center gap-0.5"><span>Profile</span></button>
   </nav>
 
-  <!-- LOCATION & GPS MODAL -->
+  <!-- MODALS -->
   <div id="locModal" class="hidden fixed inset-0 z-[85] flex items-center justify-center bg-brand-navy/60 p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-3 shadow-2xl">
-      <div class="flex justify-between items-center"><h3 class="font-extrabold">Delivery Location (GPS)</h3><button onclick="closeLocModal()">✕</button></div>
-      <button onclick="detectMyGps()" class="w-full py-2.5 rounded-xl bg-rose-50 text-brand-red border border-rose-200 text-xs font-extrabold">📍 Detect My Current GPS Location</button>
-      <div class="space-y-1.5 text-xs font-bold">
-        <button onclick="setLoc('Banani Road 11, Dhaka', 23.7937, 90.4066)" class="w-full text-left p-2.5 rounded-xl border hover:border-brand-red">Banani Road 11, Dhaka</button>
-        <button onclick="setLoc('Gulshan 2, Dhaka', 23.7925, 90.4078)" class="w-full text-left p-2.5 rounded-xl border hover:border-brand-red">Gulshan 2, Dhaka</button>
-        <button onclick="setLoc('Dhanmondi 27, Dhaka', 23.7516, 90.3712)" class="w-full text-left p-2.5 rounded-xl border hover:border-brand-red">Dhanmondi 27, Dhaka</button>
-      </div>
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-3">
+      <div class="flex justify-between items-center"><h3 class="font-extrabold">Delivery Location</h3><button onclick="closeLocModal()">✕</button></div>
+      <button onclick="detectMyGps()" class="w-full py-2.5 rounded-xl bg-rose-50 text-brand-red border border-rose-200 text-xs font-extrabold">📍 Detect My Current GPS</button>
+      <button onclick="setLoc('Banani Road 11, Dhaka',23.7937,90.4066)" class="w-full text-left p-2.5 rounded-xl border text-xs font-bold">Banani Road 11, Dhaka</button>
+      <button onclick="setLoc('Gulshan 2, Dhaka',23.7925,90.4078)" class="w-full text-left p-2.5 rounded-xl border text-xs font-bold">Gulshan 2, Dhaka</button>
     </div>
   </div>
 
-  <!-- AUTH MODAL -->
   <div id="authModal" class="hidden fixed inset-0 z-[85] flex items-center justify-center bg-brand-navy/60 p-4">
-    <form onsubmit="submitAuth(event)" class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-3 shadow-2xl">
+    <form onsubmit="submitAuth(event)" class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-3">
       <div class="flex justify-between items-center"><h3 id="authTitle" class="font-extrabold text-lg">Log In</h3><button type="button" onclick="closeAuth()">✕</button></div>
       <p id="authErr" class="hidden text-xs text-red-600 bg-red-50 p-2 rounded-xl"></p>
       <div id="sUpFields" class="hidden space-y-2.5">
@@ -457,14 +355,13 @@
       </div>
       <input id="aEmail" type="email" required placeholder="Email" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"/>
       <input id="aPass" type="password" required minlength="6" placeholder="Password (6+ chars)" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"/>
-      <button type="submit" class="w-full py-3 rounded-full bg-brand-red text-white font-bold text-sm shadow-glow">Continue</button>
+      <button type="submit" class="w-full py-3 rounded-full bg-brand-red text-white font-bold text-sm">Continue</button>
       <button type="button" onclick="switchAuthMode()" id="authSwitchBtn" class="w-full text-xs text-brand-red font-bold">New user? Create Account</button>
     </form>
   </div>
 
-  <!-- EDIT PROFILE MODAL -->
   <div id="editProfModal" class="hidden fixed inset-0 z-[85] flex items-center justify-center bg-brand-navy/60 p-4">
-    <form onsubmit="saveProfile(event)" class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-3 shadow-2xl">
+    <form onsubmit="saveProfile(event)" class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-3">
       <div class="flex justify-between items-center"><h3 class="font-extrabold">Edit Profile</h3><button type="button" onclick="closeEditProfileModal()">✕</button></div>
       <input id="edName" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"/>
       <input id="edPhone" placeholder="Phone Number" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"/>
@@ -497,47 +394,39 @@
       t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'), 2800);
     };
 
-    // Sample Fallback Data (Automatically merges/replaces with Firestore Admin additions)
     const SAMPLE_SHOPS = [
       { id:'s1', sellerId:'sample-seller', name:'Pizza House', group:'food', category:'pizza', rating:'4.7', reviews:'12k+', time:'30-40 min', banner:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=500&q=80' },
       { id:'s2', sellerId:'sample-seller', name:'Burger World', group:'food', category:'burger', rating:'4.6', reviews:'8k+', time:'25-35 min', banner:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80' },
-      { id:'s3', sellerId:'sample-seller', name:'Daily Mart', group:'grocery', category:'grocery', rating:'4.5', reviews:'4k+', time:'20-30 min', banner:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&q=80' },
-      { id:'s4', sellerId:'sample-seller', name:'Fresh Store', group:'grocery', category:'fruits', rating:'4.6', reviews:'2k+', time:'25-35 min', banner:'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=500&q=80' }
+      { id:'s3', sellerId:'sample-seller', name:'Daily Mart', group:'grocery', category:'grocery', rating:'4.5', reviews:'4k+', time:'20-30 min', banner:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&q=80' }
     ];
     const SAMPLE_PRODUCTS = [
       { id:'p1', sellerId:'sample-seller', shopName:'Pizza House', name:'Margherita Pizza', group:'food', category:'pizza', price:299, rating:'4.7', img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80' },
-      { id:'p2', sellerId:'sample-seller', shopName:'Pizza House', name:'Chicken Pizza', group:'food', category:'pizza', price:399, rating:'4.6', img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80' },
-      { id:'p3', sellerId:'sample-seller', shopName:'Burger World', name:'Beef Burger', group:'food', category:'burger', price:249, rating:'4.5', img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80' },
-      { id:'p4', sellerId:'sample-seller', shopName:'Burger World', name:'Zinger Burger', group:'food', category:'fast-food', price:279, rating:'4.6', img:'https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80' },
-      { id:'p5', sellerId:'sample-seller', shopName:'Fresh Store', name:'Fresh Apple (1kg)', group:'grocery', category:'fruits', price:120, rating:'4.8', img:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80' },
-      { id:'p6', sellerId:'sample-seller', shopName:'Daily Mart', name:'Organic Banana (1kg)', group:'grocery', category:'fruits', price:60, rating:'4.7', img:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&q=80' }
+      { id:'p2', sellerId:'sample-seller', shopName:'Burger World', name:'Beef Burger', group:'food', category:'burger', price:249, rating:'4.5', img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80' },
+      { id:'p3', sellerId:'sample-seller', shopName:'Daily Mart', name:'Fresh Apple (1kg)', group:'grocery', category:'fruits', price:120, rating:'4.8', img:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80' }
     ];
 
     let shops = [...SAMPLE_SHOPS], products = [...SAMPLE_PRODUCTS];
     let foodCat = 'all', grocCat = 'all', shopFilter = 'all', cart = [], discount = 0, promoCode = 'SPEED20', promoPct = 20;
-    let user = null, profile = null, authMode = 'login', customerLat = 23.7937, customerLng = 90.4066;
-    let map = null, riderMarker = null, custMarker = null, routeLine = null;
+    let payCfg = { bkashNumber: 'Contact Admin to Set', bkashType: 'Personal', nagadNumber: 'Contact Admin to Set', nagadType: 'Personal', deliveryFee: 40 };
+    let user = null, profile = null, authMode = 'login', customerLat = 23.7937, customerLng = 90.4066, map = null, riderMarker = null, custMarker = null, routeLine = null;
 
-    // Live Admin Settings Listeners
     onSnapshot(doc(db, 'settings', 'heroBanner'), (snap) => {
       if (!snap.exists()) return;
       const b = snap.data();
       if (b.titlePrefix) document.getElementById('heroHeading').innerHTML = `${b.titlePrefix}<br/>${b.titleHighlight||''}`;
       if (b.bannerImageUrl) document.getElementById('heroBurgerImg').src = b.bannerImageUrl;
-      if (b.promoTitle) document.getElementById('promoHeading').innerHTML = `${b.promoTitle}<br/><span class="text-xs font-semibold text-slate-600">${b.promoSub||'Limited Time Offer'}</span>`;
+      if (b.promoTitle) document.getElementById('promoHeading').innerHTML = `${b.promoTitle}<br/><span class="text-xs font-semibold text-slate-600">${b.promoSub||''}</span>`;
       if (b.promoImageUrl) document.getElementById('promoImg').src = b.promoImageUrl;
       if (b.promoCode) promoCode = b.promoCode.toUpperCase();
       if (b.discountPercent !== undefined) promoPct = Number(b.discountPercent);
     });
 
-    onSnapshot(collection(db, 'shops'), (snap) => {
-      if (!snap.empty) shops = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderHomeShops(); renderShopsScreen();
+    onSnapshot(doc(db, 'settings', 'paymentConfig'), (snap) => {
+      if (snap.exists()) { payCfg = { ...payCfg, ...snap.data() }; syncCartUI(); onPayChange(document.getElementById('cartPaySelect').value); }
     });
-    onSnapshot(collection(db, 'products'), (snap) => {
-      if (!snap.empty) products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderFoodScreen(); renderGroceryScreen();
-    });
+
+    onSnapshot(collection(db, 'shops'), (snap) => { if (!snap.empty) shops = snap.docs.map(d=>({id:d.id,...d.data()})); renderHomeShops(); renderShopsScreen(); });
+    onSnapshot(collection(db, 'products'), (snap) => { if (!snap.empty) products = snap.docs.map(d=>({id:d.id,...d.data()})); renderFoodScreen(); renderGroceryScreen(); });
 
     onAuthStateChanged(auth, async (u) => {
       user = u;
@@ -547,43 +436,30 @@
       if (!u) return;
       const snap = await getDoc(doc(db, 'users', u.uid));
       profile = snap.exists() ? snap.data() : { fullName: u.email.split('@')[0], phone: '', email: u.email };
-      const cid = profile.customerCode || ('SF-' + u.uid.slice(0,6).toUpperCase());
       document.getElementById('profAvatar').innerText = (profile.fullName||'U').charAt(0).toUpperCase();
       document.getElementById('profDisplayName').innerText = profile.fullName;
       document.getElementById('profDisplayPhone').innerText = profile.phone || profile.email;
-      document.getElementById('profDisplayId').innerText = `ID: ${cid}`;
-      document.getElementById('edName').value = profile.fullName || '';
-      document.getElementById('edPhone').value = profile.phone || '';
+      document.getElementById('profDisplayId').innerText = `ID: ${profile.customerCode || 'SF-'+u.uid.slice(0,6).toUpperCase()}`;
 
       onSnapshot(query(collection(db, 'orders'), where('customerId', '==', u.uid)), (osnap) => {
-        const list = osnap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+        const list = osnap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
         document.getElementById('historyOrdersList').innerHTML = list.length ? list.map(o => `
           <div class="p-3 rounded-2xl bg-slate-50 border flex justify-between items-center">
-            <div><span class="font-extrabold text-brand-red">${o.orderNumber}</span> • ৳${o.totalAmount}</div>
+            <div><span class="font-extrabold text-brand-red">${o.orderNumber}</span> • ৳${o.totalAmount} (${o.paymentMethod.toUpperCase()})</div>
             <span class="uppercase font-bold text-[10px] px-2 py-0.5 rounded-full bg-brand-navy text-white">${o.status.replace(/_/g,' ')}</span>
           </div>`).join('') : '<p class="text-slate-400">No orders yet.</p>';
 
         const active = list[0];
         if (active) {
           document.getElementById('trkOrderNo').innerText = `Order ${active.orderNumber}`;
-          document.getElementById('trkOrderSub').innerText = active.items.map(i=>`${i.qty}x ${i.name}`).join(', ');
+          document.getElementById('trkOrderSub').innerText = `${active.paymentMethod.toUpperCase()} (${active.paymentStatus})`;
           document.getElementById('trkBadge').innerText = active.status.replace(/_/g,' ').toUpperCase();
-          const steps = [
-            { k:'placed', label:'Order Confirmed' },
-            { k:'preparing', label:'Preparing Your Food' },
-            { k:'assigned_to_rider', label:'Out for Delivery' },
-            { k:'delivered', label:'Delivered' }
-          ];
-          const idxMap = { placed:0, preparing:1, ready_for_pickup:1, assigned_to_rider:2, picked_up:2, delivered:3 };
-          const curIdx = idxMap[active.status] ?? 0;
-          document.getElementById('trkTimeline').innerHTML = steps.map((st, i) => `
-            <div class="flex items-center gap-3">
-              <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${i<=curIdx?'bg-brand-red text-white':'bg-slate-200 text-slate-400'}">${i<=curIdx?'✓':'•'}</span>
-              <span class="font-bold ${i<=curIdx?'text-brand-navy':'text-slate-400'}">${st.label}</span>
-            </div>`).join('');
-
+          const steps = [{k:'placed',l:'Order Confirmed'},{k:'preparing',l:'Preparing Food'},{k:'assigned_to_rider',l:'Out for Delivery'},{k:'delivered',l:'Delivered'}];
+          const curIdx = {placed:0,preparing:1,ready_for_pickup:1,assigned_to_rider:2,picked_up:2,delivered:3}[active.status] ?? 0;
+          document.getElementById('trkTimeline').innerHTML = steps.map((st,i)=>`<div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${i<=curIdx?'bg-brand-red text-white':'bg-slate-200 text-slate-400'}">${i<=curIdx?'✓':'•'}</span><span class="font-bold ${i<=curIdx?'text-brand-navy':'text-slate-400'}">${st.l}</span></div>`).join('');
           if (active.riderLat && active.riderLng && map) {
-            updateMapPositions(active.riderLat, active.riderLng, active.customerLat || customerLat, active.customerLng || customerLng);
+            riderMarker.setLatLng([active.riderLat, active.riderLng]);
+            routeLine.setLatLngs([[active.riderLat, active.riderLng], [active.customerLat||customerLat, active.customerLng||customerLng]]);
           }
         }
       });
@@ -592,158 +468,109 @@
     function initMap() {
       if (map) { setTimeout(() => map.invalidateSize(), 150); return; }
       map = L.map('trackMap').setView([customerLat, customerLng], 14);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(map);
-      const riderIcon = L.divIcon({ html: `<div style="background:#E11D48;color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3)">🛵</div>`, className: '' });
-      const homeIcon = L.divIcon({ html: `<div style="background:#0F172A;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;border:2px solid #fff">🏠</div>`, className: '' });
-      riderMarker = L.marker([customerLat + 0.008, customerLng - 0.008], { icon: riderIcon }).addTo(map).bindPopup('Delivery Partner');
-      custMarker = L.marker([customerLat, customerLng], { icon: homeIcon }).addTo(map).bindPopup('Your Location');
-      routeLine = L.polyline([[customerLat + 0.008, customerLng - 0.008], [customerLat, customerLng]], { color: '#E11D48', weight: 4, dashArray: '6,8' }).addTo(map);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+      const rIcon = L.divIcon({ html:`<div style="background:#E11D48;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff">🛵</div>`, className:'' });
+      const hIcon = L.divIcon({ html:`<div style="background:#0F172A;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff">🏠</div>`, className:'' });
+      riderMarker = L.marker([customerLat+0.006, customerLng-0.006], {icon:rIcon}).addTo(map);
+      custMarker = L.marker([customerLat, customerLng], {icon:hIcon}).addTo(map);
+      routeLine = L.polyline([[customerLat+0.006, customerLng-0.006],[customerLat, customerLng]], {color:'#E11D48', weight:4, dashArray:'6,8'}).addTo(map);
     }
 
-    function updateMapPositions(rLat, rLng, cLat, cLng) {
-      if (!map) return;
-      riderMarker.setLatLng([rLat, rLng]);
-      custMarker.setLatLng([cLat, cLng]);
-      routeLine.setLatLngs([[rLat, rLng], [cLat, cLng]]);
-      map.fitBounds(routeLine.getBounds(), { padding: [30, 30] });
-    }
-
-    window.detectMyGps = (openTrack = false) => {
-      if (!navigator.geolocation) return showToast('GPS not supported on this browser', true);
-      showToast('Detecting GPS location...');
+    window.detectMyGps = (openTrack=false) => {
+      if (!navigator.geolocation) return showToast('GPS not supported', true);
       navigator.geolocation.getCurrentPosition((pos) => {
-        customerLat = pos.coords.latitude;
-        customerLng = pos.coords.longitude;
-        const label = `GPS: ${customerLat.toFixed(4)}, ${customerLng.toFixed(4)}`;
-        document.getElementById('topLocationText').innerText = label;
-        document.getElementById('cartAddrInput').value = label;
-        closeLocModal();
-        showToast('GPS Location Updated!');
-        if (openTrack || map) { initMap(); updateMapPositions(customerLat + 0.006, customerLng - 0.006, customerLat, customerLng); }
-      }, () => showToast('Please allow GPS permission in browser', true));
+        customerLat = pos.coords.latitude; customerLng = pos.coords.longitude;
+        const lbl = `GPS: ${customerLat.toFixed(4)}, ${customerLng.toFixed(4)}`;
+        document.getElementById('topLocationText').innerText = lbl;
+        document.getElementById('cartAddrInput').value = lbl;
+        closeLocModal(); showToast('GPS updated!');
+        if (openTrack || map) { initMap(); custMarker.setLatLng([customerLat, customerLng]); map.setView([customerLat, customerLng], 14); }
+      }, () => showToast('Allow GPS permission', true));
     };
 
-    window.goView = (view) => {
-      document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
-      document.getElementById('view-' + view).classList.remove('hidden');
-      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('text-brand-red'));
-      document.getElementById('nav-' + view)?.classList.add('text-brand-red');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (view === 'track') setTimeout(initMap, 100);
+    window.goView = (v) => {
+      document.querySelectorAll('.app-view').forEach(x=>x.classList.add('hidden'));
+      document.getElementById('view-'+v).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('text-brand-red'));
+      document.getElementById('nav-'+v)?.classList.add('text-brand-red');
+      window.scrollTo({top:0,behavior:'smooth'});
+      if (v==='track') setTimeout(initMap, 100);
     };
-
-    window.openCategoryFiltered = (view, cat) => {
-      if (view === 'food') foodCat = cat;
-      if (view === 'grocery') grocCat = cat;
-      if (view === 'shops') shopFilter = cat;
-      renderFoodScreen(); renderGroceryScreen(); renderShopsScreen(); goView(view);
-    };
+    window.openCategoryFiltered = (v,c) => { if(v==='food')foodCat=c; if(v==='grocery')grocCat=c; if(v==='shops')shopFilter=c; renderFoodScreen(); renderGroceryScreen(); renderShopsScreen(); goView(v); };
 
     function renderHomeShops() {
-      document.getElementById('homeShopsGrid').innerHTML = shops.slice(0, 4).map(s => `
-        <div onclick="goView('food')" class="cursor-pointer bg-white rounded-2xl overflow-hidden shadow-card border border-slate-100">
-          <div class="relative h-28"><img src="${s.banner}" class="w-full h-full object-cover"/></div>
-          <div class="p-3 space-y-1">
-            <h4 class="font-extrabold text-xs sm:text-sm truncate">${s.name}</h4>
-            <p class="text-[11px] text-amber-500 font-bold">★ ${s.rating||'4.7'} <span class="text-slate-400">(${s.reviews||'1k+'})</span></p>
-            <div class="flex items-center justify-between pt-1">
-              <span class="text-[10px] text-slate-400">⏱ ${s.time||'30 min'}</span>
-              <span class="px-2 py-0.5 rounded-full bg-brand-red text-white text-[9px] font-bold">Free Delivery</span>
-            </div>
-          </div>
-        </div>`).join('');
+      document.getElementById('homeShopsGrid').innerHTML = shops.slice(0,4).map(s => `<div onclick="goView('food')" class="cursor-pointer bg-white rounded-2xl overflow-hidden shadow-card border"><img src="${s.banner}" class="w-full h-28 object-cover"/><div class="p-3 space-y-1"><h4 class="font-extrabold text-xs truncate">${s.name}</h4><p class="text-[11px] text-amber-500 font-bold">★ ${s.rating||'4.7'}</p><div class="flex justify-between items-center pt-1"><span class="text-[10px] text-slate-400">⏱ ${s.time||'30m'}</span><span class="px-2 py-0.5 rounded-full bg-brand-red text-white text-[9px] font-bold">Fast</span></div></div></div>`).join('');
     }
-
     window.renderFoodScreen = () => {
-      const q = (document.getElementById('foodSearch').value || '').toLowerCase();
-      const cats = [['all','All'],['pizza','Pizza'],['burger','Burger'],['fast-food','Fast Food'],['bakery','Bakery']];
-      document.getElementById('foodFilterRow').innerHTML = cats.map(([k,n]) => `<button onclick="setFoodCat('${k}')" class="shrink-0 px-4 py-1.5 rounded-full text-xs font-bold ${foodCat===k?'bg-brand-red text-white':'bg-white border text-slate-600'}">${n}</button>`).join('');
-      document.getElementById('foodGrid').innerHTML = products.filter(p => p.group==='food' && (foodCat==='all'||p.category===foodCat) && p.name.toLowerCase().includes(q)).map(p => `
-        <div class="bg-white rounded-2xl overflow-hidden shadow-card border border-slate-100 p-2.5 space-y-2">
-          <img src="${p.img}" class="w-full h-28 object-cover rounded-xl"/>
-          <h4 class="font-bold text-xs truncate">${p.name}</h4>
-          <div class="flex items-center justify-between">
-            <div><p class="font-extrabold text-brand-navy text-xs">৳${p.price}</p><p class="text-[10px] text-amber-500 font-bold">★ ${p.rating||'4.7'}</p></div>
-            <button onclick="addCart('${p.id}')" class="px-3 py-1 rounded-full bg-brand-red text-white text-[11px] font-bold">Add +</button>
-          </div>
-        </div>`).join('');
+      const q = (document.getElementById('foodSearch').value||'').toLowerCase();
+      document.getElementById('foodFilterRow').innerHTML = [['all','All'],['pizza','Pizza'],['burger','Burger'],['fast-food','Fast Food']].map(([k,n])=>`<button onclick="setFoodCat('${k}')" class="shrink-0 px-4 py-1.5 rounded-full text-xs font-bold ${foodCat===k?'bg-brand-red text-white':'bg-white border'}">${n}</button>`).join('');
+      document.getElementById('foodGrid').innerHTML = products.filter(p=>p.group==='food'&&(foodCat==='all'||p.category===foodCat)&&p.name.toLowerCase().includes(q)).map(p=>`<div class="bg-white rounded-2xl shadow-card border p-2.5 space-y-2"><img src="${p.img}" class="w-full h-28 object-cover rounded-xl"/><h4 class="font-bold text-xs truncate">${p.name}</h4><div class="flex justify-between items-center"><span class="font-extrabold text-xs">৳${p.price}</span><button onclick="addCart('${p.id}')" class="px-3 py-1 rounded-full bg-brand-red text-white text-[11px] font-bold">Add +</button></div></div>`).join('');
     };
-
     window.renderGroceryScreen = () => {
-      const q = (document.getElementById('grocerySearch').value || '').toLowerCase();
-      document.getElementById('groceryGrid').innerHTML = products.filter(p => p.group==='grocery' && (grocCat==='all'||p.category===grocCat) && p.name.toLowerCase().includes(q)).map(p => `
-        <div class="bg-white rounded-2xl overflow-hidden shadow-card border border-slate-100 p-2.5 space-y-2">
-          <img src="${p.img}" class="w-full h-28 object-cover rounded-xl"/>
-          <h4 class="font-bold text-xs truncate">${p.name}</h4>
-          <div class="flex items-center justify-between">
-            <p class="font-extrabold text-brand-red text-xs">৳${p.price}</p>
-            <button onclick="addCart('${p.id}')" class="w-7 h-7 rounded-full bg-brand-red text-white font-extrabold flex items-center justify-center">+</button>
-          </div>
-        </div>`).join('');
+      const q = (document.getElementById('grocerySearch').value||'').toLowerCase();
+      document.getElementById('groceryGrid').innerHTML = products.filter(p=>p.group==='grocery'&&(grocCat==='all'||p.category===grocCat)&&p.name.toLowerCase().includes(q)).map(p=>`<div class="bg-white rounded-2xl shadow-card border p-2.5 space-y-2"><img src="${p.img}" class="w-full h-28 object-cover rounded-xl"/><h4 class="font-bold text-xs truncate">${p.name}</h4><div class="flex justify-between items-center"><span class="font-extrabold text-brand-red text-xs">৳${p.price}</span><button onclick="addCart('${p.id}')" class="w-7 h-7 rounded-full bg-brand-red text-white font-bold">+</button></div></div>`).join('');
     };
-
     window.renderShopsScreen = () => {
-      const q = (document.getElementById('shopsSearch').value || '').toLowerCase();
-      document.getElementById('allShopsGrid').innerHTML = shops.filter(s => (shopFilter==='all'||s.group===shopFilter||s.category===shopFilter) && s.name.toLowerCase().includes(q)).map(s => `
-        <div onclick="goView('${s.group==='grocery'?'grocery':'food'}')" class="cursor-pointer bg-white rounded-2xl overflow-hidden shadow-card border p-2.5 space-y-2">
-          <img src="${s.banner}" class="w-full h-24 object-cover rounded-xl"/>
-          <h4 class="font-bold text-xs truncate">${s.name}</h4>
-          <div class="flex justify-between text-[11px] font-bold"><span class="text-amber-500">★ ${s.rating||'4.6'}</span><span class="text-slate-400">›</span></div>
-        </div>`).join('');
+      const q = (document.getElementById('shopsSearch').value||'').toLowerCase();
+      document.getElementById('allShopsGrid').innerHTML = shops.filter(s=>(shopFilter==='all'||s.group===shopFilter||s.category===shopFilter)&&s.name.toLowerCase().includes(q)).map(s=>`<div onclick="goView('${s.group==='grocery'?'grocery':'food'}')" class="cursor-pointer bg-white rounded-2xl shadow-card border p-2.5 space-y-2"><img src="${s.banner}" class="w-full h-24 object-cover rounded-xl"/><h4 class="font-bold text-xs truncate">${s.name}</h4><span class="text-[11px] font-bold text-amber-500">★ ${s.rating||'4.6'}</span></div>`).join('');
     };
 
-    window.setFoodCat = (c) => { foodCat = c; renderFoodScreen(); };
-    window.setGrocCat = (c) => { grocCat = c; renderGroceryScreen(); };
-    window.setShopFilter = (f) => { shopFilter = f; renderShopsScreen(); };
+    window.setFoodCat = (c) => { foodCat=c; renderFoodScreen(); };
+    window.setGrocCat = (c) => { grocCat=c; renderGroceryScreen(); };
+    window.setShopFilter = (f) => { shopFilter=f; renderShopsScreen(); };
+    window.addCart = (id) => { const p=products.find(x=>x.id===id); const ex=cart.find(i=>i.p.id===id); if(ex)ex.qty++; else cart.push({p,qty:1}); syncCartUI(); showToast(`${p.name} added!`); };
+    window.qty = (id,d) => { cart=cart.map(i=>i.p.id===id?{...i,qty:i.qty+d}:i).filter(i=>i.qty>0); syncCartUI(); };
+    window.clearCart = () => { cart=[]; discount=0; syncCartUI(); };
+    window.applyCartCoupon = () => { if(document.getElementById('cartCouponInput').value.trim().toUpperCase()===promoCode){discount=promoPct;showToast(`${promoCode} applied!`);}else{discount=0;showToast(`Try ${promoCode}`,true);} syncCartUI(); };
+    window.claimPromo = () => { document.getElementById('cartCouponInput').value=promoCode; discount=promoPct; goView('cart'); syncCartUI(); };
 
-    window.addCart = (id) => {
-      const p = products.find(x => x.id === id);
-      const ex = cart.find(i => i.p.id === id);
-      if (ex) ex.qty++; else cart.push({ p, qty: 1 });
-      syncCartUI(); showToast(`${p.name} added!`);
+    window.onPayChange = (val) => {
+      const box = document.getElementById('trxBox');
+      if (val === 'cod') { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      const isB = val === 'bkash';
+      document.getElementById('payTargetTitle').innerText = isB ? 'Pay via bKash' : 'Pay via Nagad';
+      document.getElementById('payTargetNum').innerText = (isB ? payCfg.bkashNumber : payCfg.nagadNumber) || 'Not Configured';
+      document.getElementById('payTargetType').innerText = (isB ? payCfg.bkashType : payCfg.nagadType) || 'Personal';
     };
-    window.qty = (id, d) => { cart = cart.map(i => i.p.id===id ? {...i, qty:i.qty+d} : i).filter(i => i.qty>0); syncCartUI(); };
-    window.clearCart = () => { cart = []; discount = 0; syncCartUI(); };
-    window.applyCartCoupon = () => {
-      if (document.getElementById('cartCouponInput').value.trim().toUpperCase() === promoCode) { discount = promoPct; showToast(`${promoCode} applied!`); }
-      else { discount = 0; showToast(`Try code: ${promoCode}`, true); }
-      syncCartUI();
-    };
-    window.claimPromo = () => { document.getElementById('cartCouponInput').value = promoCode; discount = promoPct; showToast(`Code ${promoCode} claimed!`); goView('cart'); syncCartUI(); };
+    window.copyPayNum = () => { navigator.clipboard?.writeText(document.getElementById('payTargetNum').innerText); showToast('Number copied!'); };
 
     function syncCartUI() {
       const count = cart.reduce((s,i)=>s+i.qty,0);
       document.getElementById('fabCartBadge').innerText = count;
-      document.querySelectorAll('.cart-badge-sync').forEach(el => el.innerText = count);
+      document.querySelectorAll('.cart-badge-sync').forEach(el=>el.innerText=count);
       const box = document.getElementById('cartItemsBox'), sumBox = document.getElementById('cartSummaryBox');
-      if (!cart.length) { sumBox.classList.add('hidden'); box.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center text-xs text-slate-400 border">Your cart is empty. Add food or groceries!</div>`; return; }
+      if (!cart.length) { sumBox.classList.add('hidden'); box.innerHTML=`<div class="bg-white rounded-3xl p-10 text-center text-xs text-slate-400 border">Your cart is empty!</div>`; return; }
       sumBox.classList.remove('hidden');
-      box.innerHTML = cart.map(({p,qty}) => `
-        <div class="bg-white rounded-2xl p-3 border shadow-sm flex items-center gap-3">
-          <img src="${p.img}" class="w-16 h-16 rounded-xl object-cover"/>
-          <div class="flex-1 min-w-0"><h4 class="font-bold text-sm truncate">${p.name}</h4><p class="text-xs font-extrabold text-brand-red">৳${p.price*qty}</p></div>
-          <div class="flex items-center gap-2 bg-slate-100 px-2 py-1 rounded-full">
-            <button onclick="qty('${p.id}',-1)" class="font-bold px-1">-</button><span class="text-xs font-bold">${qty}</span><button onclick="qty('${p.id}',1)" class="font-bold px-1">+</button>
-          </div>
-        </div>`).join('');
+      box.innerHTML = cart.map(({p,qty})=>`<div class="bg-white rounded-2xl p-3 border shadow-sm flex items-center gap-3"><img src="${p.img}" class="w-16 h-16 rounded-xl object-cover"/><div class="flex-1 min-w-0"><h4 class="font-bold text-sm truncate">${p.name}</h4><p class="text-xs font-extrabold text-brand-red">৳${p.price*qty}</p></div><div class="flex items-center gap-2 bg-slate-100 px-2 py-1 rounded-full"><button onclick="qty('${p.id}',-1)" class="font-bold px-1">-</button><span class="text-xs font-bold">${qty}</span><button onclick="qty('${p.id}',1)" class="font-bold px-1">+</button></div></div>`).join('');
+      const delFee = Number(payCfg.deliveryFee ?? 40);
       const sub = cart.reduce((s,i)=>s+i.p.price*i.qty,0), disc = Math.round(sub*discount/100);
-      document.getElementById('cSub').innerText = '৳' + sub;
+      document.getElementById('cSub').innerText = '৳'+sub;
+      document.getElementById('cDelFee').innerText = '৳'+delFee;
       document.getElementById('cDiscRow').classList.toggle('hidden', disc===0);
-      document.getElementById('cDisc').innerText = '-৳' + disc;
-      document.getElementById('cTotal').innerText = '৳' + Math.max(0, sub + 40 - disc);
+      document.getElementById('cDisc').innerText = '-৳'+disc;
+      document.getElementById('cTotal').innerText = '৳'+Math.max(0, sub + delFee - disc);
     }
 
     window.placeRealOrder = async () => {
-      if (!user) { openAuth('login'); return showToast('Please log in to place order'); }
+      if (!user) { openAuth('login'); return showToast('Please log in first'); }
       const pm = document.getElementById('cartPaySelect').value;
-      if (pm !== 'cod') return showToast('Online gateway pending activation. Use Cash on Delivery.', true);
-      const sub = cart.reduce((s,i)=>s+i.p.price*i.qty,0), total = Math.max(0, sub + 40 - Math.round(sub*discount/100)), ordNo = 'SF-' + Math.floor(10000+Math.random()*90000);
+      const senderPhone = document.getElementById('senderPhoneInput').value.trim();
+      const trxId = document.getElementById('trxIdInput').value.trim().toUpperCase();
+      if (pm !== 'cod' && (senderPhone.length < 11 || trxId.length < 5)) {
+        return showToast('Enter valid Sender Number & TrxID!', true);
+      }
+      const delFee = Number(payCfg.deliveryFee ?? 40);
+      const sub = cart.reduce((s,i)=>s+i.p.price*i.qty,0), total = Math.max(0, sub + delFee - Math.round(sub*discount/100)), ordNo = 'SF-' + Math.floor(10000+Math.random()*90000);
       await addDoc(collection(db, 'orders'), {
         orderNumber: ordNo, customerId: user.uid, customerName: profile.fullName,
         sellerId: cart[0].p.sellerId || 'sample-seller',
         items: cart.map(i=>({ id:i.p.id, name:i.p.name, price:i.p.price, qty:i.qty })),
-        totalAmount: total, paymentMethod: 'cod', paymentStatus: 'unpaid', status: 'placed',
-        deliveryAddress: document.getElementById('cartAddrInput').value,
+        totalAmount: total, paymentMethod: pm,
+        senderPhone: pm === 'cod' ? '' : senderPhone,
+        trxId: pm === 'cod' ? '' : trxId,
+        paymentStatus: pm === 'cod' ? 'unpaid' : 'pending',
+        status: 'placed', deliveryAddress: document.getElementById('cartAddrInput').value,
         customerLat, customerLng, createdAt: new Date().toISOString()
       });
       cart = []; discount = 0; syncCartUI(); showToast(`Order ${ordNo} placed!`); goView('track');
@@ -752,8 +579,8 @@
     window.toggleSideMenu = (o) => document.getElementById('sideDrawer').classList.toggle('hidden', !o);
     window.openLocModal = () => document.getElementById('locModal').classList.remove('hidden');
     window.closeLocModal = () => document.getElementById('locModal').classList.add('hidden');
-    window.setLoc = (txt, lat, lng) => { customerLat = lat; customerLng = lng; document.getElementById('topLocationText').innerText = txt; document.getElementById('cartAddrInput').value = txt; closeLocModal(); showToast('Location updated'); };
-    window.openAuth = (m='login') => { authMode = m; const s = m==='signup'; document.getElementById('authTitle').innerText = s?'Create Account':'Log In'; document.getElementById('sUpFields').classList.toggle('hidden',!s); document.getElementById('authSwitchBtn').innerText = s?'Already have account? Log In':'New user? Create Account'; document.getElementById('authModal').classList.remove('hidden'); };
+    window.setLoc = (t,la,ln) => { customerLat=la; customerLng=ln; document.getElementById('topLocationText').innerText=t; document.getElementById('cartAddrInput').value=t; closeLocModal(); showToast('Location updated'); };
+    window.openAuth = (m='login') => { authMode=m; const s=m==='signup'; document.getElementById('authTitle').innerText=s?'Create Account':'Log In'; document.getElementById('sUpFields').classList.toggle('hidden',!s); document.getElementById('authSwitchBtn').innerText=s?'Already have account? Log In':'New user? Create Account'; document.getElementById('authModal').classList.remove('hidden'); };
     window.closeAuth = () => document.getElementById('authModal').classList.add('hidden');
     window.switchAuthMode = () => openAuth(authMode==='login'?'signup':'login');
     window.submitAuth = async (e) => {
@@ -761,21 +588,15 @@
       try {
         if (authMode==='signup') {
           const cred = await createUserWithEmailAndPassword(auth, document.getElementById('aEmail').value.trim(), document.getElementById('aPass').value);
-          await setDoc(doc(db, 'users', cred.user.uid), { uid: cred.user.uid, customerCode: 'SF-'+cred.user.uid.slice(0,6).toUpperCase(), fullName: document.getElementById('aName').value.trim()||'Customer', phone: document.getElementById('aPhone').value.trim(), email: document.getElementById('aEmail').value.trim(), role: 'customer', isVerified: true, isActive: true, createdAt: new Date().toISOString() });
+          await setDoc(doc(db, 'users', cred.user.uid), { uid:cred.user.uid, customerCode:'SF-'+cred.user.uid.slice(0,6).toUpperCase(), fullName:document.getElementById('aName').value.trim()||'Customer', phone:document.getElementById('aPhone').value.trim(), email:document.getElementById('aEmail').value.trim(), role:'customer', isVerified:true, isActive:true, createdAt:new Date().toISOString() });
         } else await signInWithEmailAndPassword(auth, document.getElementById('aEmail').value.trim(), document.getElementById('aPass').value);
         closeAuth(); showToast('Welcome!');
-      } catch (ex) { document.getElementById('authErr').innerText = ex.message; document.getElementById('authErr').classList.remove('hidden'); }
+      } catch (ex) { document.getElementById('authErr').innerText=ex.message; document.getElementById('authErr').classList.remove('hidden'); }
     };
-    window.openEditProfileModal = () => { if (!user) return openAuth('login'); document.getElementById('editProfModal').classList.remove('hidden'); };
+    window.openEditProfileModal = () => user ? document.getElementById('editProfModal').classList.remove('hidden') : openAuth('login');
     window.closeEditProfileModal = () => document.getElementById('editProfModal').classList.add('hidden');
-    window.saveProfile = async (e) => {
-      e.preventDefault();
-      await updateDoc(doc(db, 'users', user.uid), { fullName: document.getElementById('edName').value.trim(), phone: document.getElementById('edPhone').value.trim() });
-      document.getElementById('profDisplayName').innerText = document.getElementById('edName').value.trim();
-      document.getElementById('profDisplayPhone').innerText = document.getElementById('edPhone').value.trim();
-      closeEditProfileModal(); showToast('Profile saved!');
-    };
-    window.doLogout = async () => { await signOut(auth); showToast('Logged out'); };
+    window.saveProfile = async (e) => { e.preventDefault(); await updateDoc(doc(db,'users',user.uid), { fullName:document.getElementById('edName').value.trim(), phone:document.getElementById('edPhone').value.trim() }); closeEditProfileModal(); showToast('Saved!'); };
+    window.doLogout = () => signOut(auth);
 
     renderHomeShops(); renderFoodScreen(); renderGroceryScreen(); renderShopsScreen(); syncCartUI();
   </script>
